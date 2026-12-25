@@ -245,7 +245,7 @@ jobs:
           cred="${RUNNER_TEMP}/firebase-service-account.json"
           printf '%s' "${FIREBASE_SERVICE_ACCOUNT}" > "${cred}"
           export GOOGLE_APPLICATION_CREDENTIALS="${cred}"
-          npm install --prefix "${RUNNER_TEMP}/firebase" firebase-tools@14
+          npm install --prefix "${RUNNER_TEMP}/firebase" firebase-tools@15
           # https://firebase.google.com/docs/app-distribution/android/distribute-cli
           "${RUNNER_TEMP}/firebase/node_modules/.bin/firebase" appdistribution:distribute \
             app/build/outputs/apk/release/app-release.apk \

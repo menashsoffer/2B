@@ -125,12 +125,12 @@ jobs:
           path: |
             ~/.npm
             ~/.cache/firebase/emulators
-          key: firebase-tools-v2
+          key: firebase-tools-v3
 
       - name: Firestore rules emulator tests (no deployment)
         if: steps.rules.outputs.changed == 'true'
         run: |
-          npm install --prefix "${RUNNER_TEMP}/firebase" firebase-tools@14 firebase @firebase/rules-unit-testing
+          npm install --prefix "${RUNNER_TEMP}/firebase" firebase-tools@15 firebase @firebase/rules-unit-testing
           export PATH="${RUNNER_TEMP}/firebase/node_modules/.bin:${PATH}"
           export NODE_PATH="${RUNNER_TEMP}/firebase/node_modules"
           firebase emulators:exec --only firestore --project demo-no-project "node --test firestore.test.js"
