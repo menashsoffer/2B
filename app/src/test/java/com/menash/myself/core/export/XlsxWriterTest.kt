@@ -158,17 +158,30 @@ class XlsxWriterTest {
         assertEquals("A B", names[2])
         assertEquals("C D", names[3])
         assertEquals("E F", names[4])
-        assertEquals("א".repeat(30) + emoji, names[5])
+        assertEquals("א".repeat(30), names[5])
         assertFalse(hasLoneSurrogate(names[5]))
         assertFalse(hasLoneSurrogate(names[6]))
         assertFalse(hasLoneSurrogate(names[7]))
         assertTrue(names[7].endsWith(" (2)"))
-        assertTrue(names[6].codePointCount(0, names[6].length) <= 31)
-        assertTrue(names[7].codePointCount(0, names[7].length) <= 31)
+        assertTrue(names[6].length <= 31)
+        assertTrue(names[7].length <= 31)
         val workbook = unzip(bytes).getValue("xl/workbook.xml")
         assertTrue(workbook.contains("name=\"A\""))
         assertTrue(workbook.contains("name=\"A (2)\""))
         assertFalse(workbook.contains("\u0001"))
+    }
+
+    @Test
+    fun sheetNamesStayWithinExcelUtf16Limit() {
+        val emoji = "😀"
+        val cases = listOf("q".repeat(30) + emoji, emoji.repeat(20), emoji.repeat(16), emoji.repeat(16))
+        val names = readWorkbook(writeXlsx(cases.map { sheet(it, listOf("א"), emptyList()) })).sheets.map { it.name }
+        names.forEach { name ->
+            assertTrue(name.length <= 31)
+            assertFalse(hasLoneSurrogate(name))
+        }
+        assertEquals(names.size, names.map { it.lowercase() }.toSet().size)
+        assertTrue(names[2].contains(" (") && names[3].endsWith(" (3)"))
     }
 
     @Test
@@ -253,9 +266,7 @@ class XlsxWriterTest {
 
     private fun sheet(name: String, header: List<String>, rows: List<List<ExportCell?>>) =
         ExportSheet(name, header, rows)
-
     private fun text(cell: Cell?) = (cell as Cell.Text).value
-
     private fun number(cell: Cell?) = (cell as Cell.Number).value
 
     private fun hasLoneSurrogate(text: String): Boolean {

@@ -73,7 +73,7 @@ private fun uniqueSheetNames(rawNames: List<String>): List<String> {
         var n = 2
         while (!used.add(candidate.lowercase())) {
             val suffix = " ($n)"
-            val stem = trimSheetEdges(takeCodePoints(base, (31 - suffix.length).coerceAtLeast(0))).ifEmpty { "גיליון" }
+            val stem = trimSheetEdges(takeUtf16(base, (31 - suffix.length).coerceAtLeast(0))).ifEmpty { "גיליון" }
             candidate = stem + suffix
             n++
         }
@@ -85,14 +85,16 @@ private fun baseSheetName(name: String): String {
     val valid = sanitizeXml(name)
     val spaced = buildString { valid.forEach { append(if (it == '\t' || it == '\n' || it == '\r') ' ' else it) } }
     val replaced = buildString { spaced.forEach { append(if (it in ILLEGAL_SHEET_CHARS) ' ' else it) } }
-    val cut = takeCodePoints(replaced.trim(), 31)
+    val cut = takeUtf16(replaced.trim(), 31)
     return trimSheetEdges(cut).ifEmpty { "גיליון" }
 }
 
-private fun takeCodePoints(text: String, max: Int): String {
+/** Excel counts sheet names in UTF-16 units. Never leave a trailing high surrogate. */
+private fun takeUtf16(text: String, max: Int): String {
     if (max <= 0) return ""
-    if (text.codePointCount(0, text.length) <= max) return text
-    return text.substring(0, text.offsetByCodePoints(0, max))
+    if (text.length <= max) return text
+    val end = if (text[max - 1].isHighSurrogate()) max - 1 else max
+    return text.substring(0, end)
 }
 
 /** Drops leading and trailing spaces and apostrophes until the name is stable. */
