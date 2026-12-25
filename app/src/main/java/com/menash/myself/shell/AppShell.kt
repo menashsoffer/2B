@@ -47,6 +47,7 @@ import com.menash.myself.feature.money.ui.MoneyReselectBus
 import com.menash.myself.shell.MainViewModel
 import com.menash.myself.core.ui.UiEvent
 import com.menash.myself.feature.money.ui.hebrewMonthYear
+import com.menash.myself.feature.update.ui.UpdateHost
 import kotlinx.coroutines.launch
 
 @Composable
@@ -151,6 +152,8 @@ fun AppShell(
         )
         }
     }
+
+    UpdateHost()
 
     LaunchedEffect(session?.uid) {
         if (session != null) {

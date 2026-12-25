@@ -462,6 +462,15 @@ for (const collection of MONEY_COLLECTIONS) {
   });
 }
 
+test("Money charges: an update file writes hundreds of charges in one batch", async () => {
+  await setupHousehold();
+  const db = testEnv.authenticatedContext(ALICE_UID, { email: ALICE_EMAIL }).firestore();
+  const base = fixtures("charges").find((c) => !("date" in c.doc)).doc;
+  const batch = db.batch();
+  for (let i = 1; i <= 400; i++) batch.set(db.collection("households").doc("house_1").collection("charges").doc(`sheet-${i}`), { ...base, order: i });
+  await assertSucceeds(batch.commit());
+});
+
 test("Money charges: no negative or unreadable amounts, and the date stays in its year", async () => {
   await setupHousehold();
   const ref = moneyDb().collection("charges").doc("charge-1");
