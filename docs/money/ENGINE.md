@@ -86,10 +86,14 @@ Current values only, no projection (Menash's decision).
 - `ChargeYear.perKwh` = total / kWh, parking included, to 2 decimals HALF_UP, and null when nothing was charged. `average` = total / number of charges (Money division), null with no charges. `freeKwh` sums the kWh of charges whose total is zero.
 
 ## Now (`nowStatus`)
-- Input: bank accounts (signed balance, credit line, overdraft and credit rates), debts, and what is still to come this month (`incomeLeft`, `outLeft`, both from the plan minus what was imported). Null when there is no account.
-- Balance, overdraft (sum of negative parts), credit left (`creditLine + min(balance, 0)`, not below 0), and the accounts past their line.
-- Interest lines: overdraft (cost), positive balance with a credit rate (earned, negative), debts. Monthly = amount × percent ÷ 1200, rounded once to agorot, HALF_UP. Sorted most expensive first.
-- `expectedEnd = balance + incomeLeft − outLeft`, null when the month has no plan.
+
+- `nowStatus(accounts, debts, incomeLeft, outLeft): NowStatus?` returns null when `accounts` is empty, even with debts. `incomeLeft` and `outLeft` may be null but must not be negative (`require`).
+- `balance` is the signed sum of account balances and `oldestAsOf` the earliest `asOf`. `overdraft` = Σ max(0, −balance). `creditLeft` = Σ max(0, `creditLine` + min(balance, 0)). `overLimit` holds the ids of accounts whose −balance exceeds `creditLine`, in input order.
+- `expectedEnd = balance + incomeLeft − outLeft`, null when either input is null.
+- `RateLine(source, id, name, balance, annualPercent, monthly)`, where `balance` is the unsigned amount the rate applies to. `OVERDRAFT`: an account below zero, on −balance at `overdraftRatePercent` (a cost). `CREDIT_BALANCE`: an account above zero with `creditRatePercent > 0` (earned, negative `monthly`). `DEBT`: every `Debt` with balance > 0 at `annualInterestPercent`, name = `creditor`. An account at exactly zero gives no line.
+- An overdraft at 0% still gives a line with `monthly` 0 so the screen can show it. A 0% debt with a positive balance also gives a line. The Now screen hides the 0% lines that are not an overdraft.
+- `monthly` = `BigDecimal` of the agorot × percent ÷ 1200 (÷ 100 ÷ 12), rounded once to agorot, HALF_UP, never through `Double`. `rates` are sorted by `monthly` descending, ties by `name`; `monthlyInterest` is their sum, so earnings reduce it.
+- Sums and differences use `Math.addExact` / `subtractExact`; a `monthly` that does not fit in a `Long` throws.
 - The month screen adds bank balances, with their sign, to the liquid net worth.
 
 ## Rounding

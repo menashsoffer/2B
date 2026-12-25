@@ -494,6 +494,22 @@ test("Money bankAccounts: rejects a bad rate string, a non-integer balance and a
   await assertFails(ref.set(missingAsOf));
 });
 
+test("Money bankAccounts: updates, amount boundaries and a negative balance", async () => {
+  await setupHousehold();
+  const ref = moneyDb().collection("bankAccounts").doc("acct-1");
+  const base = fixtures("bankAccounts")[0].doc;
+  await assertSucceeds(ref.set(base));
+  await assertFails(ref.update({ creditRatePercent: "101" }));
+  await assertFails(ref.update({ balance: 1.5 }));
+  await assertSucceeds(ref.set({ ...base, balance: 100000000000 }));
+  await assertSucceeds(ref.set({ ...base, balance: -100000000000 }));
+  await assertSucceeds(ref.set({ ...base, creditLine: 100000000000 }));
+  await assertFails(ref.set({ ...base, balance: 100000000001 }));
+  await assertFails(ref.set({ ...base, balance: -100000000001 }));
+  await assertFails(ref.set({ ...base, creditLine: 100000000001 }));
+  await assertSucceeds(ref.set({ ...base, balance: -500000 }));
+});
+
 test("Money: settings documents and closed months only under their own ids", async () => {
   await setupHousehold();
   const house = moneyDb();

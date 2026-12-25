@@ -197,7 +197,8 @@ class FirestoreMoneyRepository(
     private companion object {
         /** Optional collections: a failing listener (e.g. before their rules are deployed) never blocks the rest. */
         val NEVER_BLOCK = setOf(
-            MoneyCollection.CHARGES, MoneyCollection.INVEST_TRADES, MoneyCollection.INVEST_FLOWS,
+            // Bank accounts too: never block the rest of the money, e.g. before its rules are deployed.
+            MoneyCollection.CHARGES, MoneyCollection.BANK_ACCOUNTS, MoneyCollection.INVEST_TRADES, MoneyCollection.INVEST_FLOWS,
             MoneyCollection.INVEST_EVENTS, MoneyCollection.CHOMESH_PAYMENTS, MoneyCollection.INVEST_QUOTE,
         )
     }
