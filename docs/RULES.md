@@ -34,7 +34,7 @@
 3. **ייצוג כספים ותאריכים:**
    - **כסף:** מיוצג תמיד כ-`Long` באגורות (או `BigDecimal`), לעולם לא כ-`Double`.
    - **תאריכים:** `java.time` עם אזור זמן `ZoneId.of("Asia/Jerusalem")`.
-   - מסמכי Firestore של הכסף שומרים אגורות כמספר שלם (`Long`). המסמכים הישנים (חלומות) שומרים `Double`, וההמרה ל-`Money` נעשית ב-mapper.
+   - מסמכי Firestore של הכסף שומרים אגורות כמספר שלם (`Long`). המסמכים הישנים (חלומות) שמרו `Double`; הקוד שקרא אותם נמחק ב-25/12/2026.
 4. **עברית ושפות:**
    - כל טקסט משתמש מוגדר ב-`res/values/strings.xml` (עברית).
    - אין מחרוזות מוקלדות ישירות בקוד (Hardcoded Strings) ואין מספרי קסם (Magic Numbers).
@@ -87,7 +87,7 @@
    - רכיבים משותפים (`component/`): `HeroCard`, `MetricCard`, `MoneyText` (עם פסיקי אלפים וסמל ₪ מיושר RTL), `Chip`, `PillTabs`, `ListRow`, `PrimaryButton`, `TextInput`, `SpaceBadge`, `SharedBadge`, `EmptyState`, `ErrorState`, `LoadingState`, `OfflineIndicator`, `FloatingNavBar`, `ProfileAvatar`, `ProgressBar`, `QuickAddButton`, `ScreenHeader`.
    - אף מסך אינו מגדיר סגנונות משל עצמו — הכל נגזר ממערכת העיצוב.
 2. **ניווט ב-5 לשוניות (`FloatingNavBar`, `shell/ShellTab.kt`):**
-   - בית, כסף, חלומות, קניות, מעקב. חלומות, קניות ומעקב הם עדיין מסכי placeholder.
+   - בית, כסף, אני.
    - אין FAB לכל מסך (`ShellAndViewModelGuardsTest`).
 3. **ניהול עומס קוגניטיבי:**
    - פעולה עיקרית אחת לכל מסך.
@@ -224,7 +224,7 @@ Explicit, confirmed account/household deletion is the approved exception to the 
 - Required deletion order: **subcollections → invites → household document LAST**. Membership checks require the household document to exist; deleting it first makes cleanup impossible using the client's own permissions. An owner-only query filtered by `householdId` enumerates all invites.
 - The owner sets `deleting: true` before draining. This freezes new household writes, joins, transfers and invitations while allowing reads and deletes. An interrupted deletion resumes with the same household; the marker cannot be unset. Queries fetch up to 500 documents; online transactions delete at most 500 at a time. Re-query the first page until empty, then delete the parent. No Cloud Functions or admin privileges.
 - Reads use `Source.SERVER`; deletions and membership changes use acknowledged transactions, which fail offline rather than queuing persistent-cache writes. An online check and Google reauthentication precede account deletion. Failure includes its step. No test or production Firebase config is introduced into git.
-- Legacy private paths are `users/{uid}/private/{tasks|dreams|inbox}/items`, as defined by `LifeHubRepository.privateCollection` and the three legacy data sources. Delete those children even when parent documents are missing, then private parent documents, fitness, user-owned `calculator_sync`, and the user's invite. Add any future private subcollection to this inventory too.
+- Legacy private paths are `users/{uid}/private/{tasks|dreams|inbox}/items`, as the deleted legacy screens wrote them (the code is gone since 25/12/2026, the data may remain). Delete those children even when parent documents are missing, then private parent documents, fitness, user-owned `calculator_sync`, and the user's invite. Add any future private subcollection to this inventory too.
 - After data cleanup: call `deleteUnsentReports` (the SDK returns void), delete the Firebase Auth user, and use the shared sign-out cleanup (credential state + household session). A persisted per-user pending flag suppresses `getOrCreateHousehold` while deleting/retrying. Server-confirmed household disappearance/removal otherwise clears the session and invokes the existing creation flow. Empty cache snapshots do not trigger creation.
 - Double confirmation applies to deleting a shared household: type `למחוק`, then explicitly confirm the other member's loss. Progress cannot be dismissed. Account deletion has a path-specific explanation and Google reauthentication.
 
@@ -243,5 +243,5 @@ Explicit, confirmed account/household deletion is the approved exception to the 
 | G6 | יתר הקוד | מדידה בלבד | מדידה בלבד |
 
 - פונקציות Compose מוחרגות ממדידת האחוזים. מסכים שיש להם תמונות ייחוס של Roborazzi נבדקים מולן. לוגיקה בתוך `LaunchedEffect` או `remember` בפונקציית Composable אינה נמדדת; לוגיקה עסקית צריכה להיות ב־ViewModel או בשכבת domain.
-- לפי קובצי `feature/*/ui/**/*Screen.kt` ותמונות הייחוס הקיימות, למסכים הבאים אין golden ייעודי: FileCatalog, InboxTriage, Dreams, Fitness, Household, Calendar, More, LifeHome, Tasks ו־MoneySubScreen. תמונות הרכיבים ו־HomeContent אינן הוכחה לכיסוי מלא של המסך.
+- לפי קובצי `feature/*/ui/**/*Screen.kt` ותמונות הייחוס הקיימות, למסכים הבאים אין golden ייעודי: Household ו־MoneySubScreen. תמונות הרכיבים ו־HomeContent אינן הוכחה לכיסוי מלא של המסך.
 - להרצה מקומית: `./gradlew testDebugUnitTest koverHtmlReportDebug`. הדוח נפתח מ־`app/build/reports/kover/htmlDebug/index.html`.

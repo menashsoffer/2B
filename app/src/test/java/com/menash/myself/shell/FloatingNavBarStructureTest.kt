@@ -2,7 +2,6 @@ package com.menash.myself.shell
 
 import android.content.Context
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -56,7 +55,7 @@ class FloatingNavBarStructureTest {
         val tabs = bar.children.filter { node ->
             node.config.getOrNull(SemanticsProperties.Role) == Role.Tab
         }
-        assertEquals(5, tabs.size)
+        assertEquals(4, tabs.size)
         tabs.forEachIndexed { index, tab ->
             assertEquals(expected[index].first, tab.collectTexts().single())
             val selected = tab.config.getOrNull(SemanticsProperties.Selected) == true
@@ -66,10 +65,10 @@ class FloatingNavBarStructureTest {
     }
 
     @Test
-    fun releaseBar_isHomeMoneyHoursLearningMe() {
+    fun bar_isHomeMoneyHoursLearningMe() {
         assertEquals(
             listOf(ShellRoute.Home, ShellRoute.Money, ShellRoute.Hours, ShellRoute.Learning, ShellRoute.Me),
-            com.menash.myself.shell.shellTabsFor(false).map { tab -> tab.route },
+            shellTabs.map { tab -> tab.route },
         )
     }
 }

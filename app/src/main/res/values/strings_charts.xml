@@ -2,7 +2,6 @@
 <resources>
     <!-- Generic charts (core/designsystem/component/charts) -->
     <string name="chart_missing">חסר</string>
-    <string name="chart_partial">עד עכשיו</string>
     <string name="chart_of_plan">%1$s מתוך %2$s</string>
     <string name="chart_over_plan">%1$s · חריגה של %2$s</string>
     <string name="chart_no_plan">%1$s · בלי תוכנית</string>

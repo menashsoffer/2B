@@ -33,7 +33,6 @@ fun HomeScreen(
     val appContainer = LocalAppContainer.current
     val viewModel: HomeViewModel = viewModel(
         factory = HomeViewModel.factory(
-            dreamRepository = appContainer.dreamRepository,
             errorReporter = appContainer.errorReporter,
             moneyRepository = appContainer.moneyRepository,
             usdRates = appContainer.usdRateFlow,

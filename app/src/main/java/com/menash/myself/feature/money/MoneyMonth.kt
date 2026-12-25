@@ -9,7 +9,6 @@ import com.menash.myself.feature.money.domain.Currency
 import com.menash.myself.feature.money.domain.ExpenseClass
 import com.menash.myself.feature.money.domain.MoneyItems
 import com.menash.myself.feature.money.domain.MonthPlan
-import com.menash.myself.feature.money.domain.amountFor
 import com.menash.myself.feature.money.domain.cushionMonths
 import com.menash.myself.feature.money.domain.forMonth
 import com.menash.myself.feature.money.domain.isStale

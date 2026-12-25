@@ -45,7 +45,7 @@ class HomeNoFakeNumberTest {
     fun emptyHome_onlyTheDateLineContainsADigit() {
         composeRule.setContent {
             MyApplicationTheme {
-                HomeContentAtFixedClock(dreamsActive = null)
+                HomeContentAtFixedClock()
             }
         }
         val dateLine = dateLineText(context)
@@ -58,26 +58,15 @@ class HomeNoFakeNumberTest {
     fun emptyHomeCards_haveNoDigit() {
         composeRule.setContent {
             MyApplicationTheme {
-                HomeContentAtFixedClock(dreamsActive = null)
+                HomeContentAtFixedClock()
             }
         }
         val money = context.getString(R.string.nav_money)
         val message = context.getString(R.string.home_money_message)
-        val dreams = context.getString(R.string.nav_dreams)
-        val shopping = context.getString(R.string.nav_shopping)
-        val tracking = context.getString(R.string.nav_tracking)
-        val noData = context.getString(R.string.home_no_data)
         assertEquals("כסף", money)
         assertEquals("יתחיל לעבוד אחרי שנגדיר את החודש הראשון", message)
-        assertEquals("חלומות", dreams)
-        assertEquals("קניות", shopping)
-        assertEquals("מעקב", tracking)
-        assertEquals("עוד אין נתונים", noData)
         listOf(
             hasText(money) and hasText(message),
-            hasText(dreams) and hasText(noData),
-            hasText(shopping) and hasText(noData),
-            hasText(tracking) and hasText(noData),
         ).forEach { matcher ->
             composeRule.onNode(matcher).fetchSemanticsNode().collectTexts().forEach { text ->
                 assertFalse("card text \"$text\" contains a digit", text.hasNumeralDigit())

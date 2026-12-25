@@ -3,7 +3,6 @@ package com.menash.myself.shell
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.LayoutDirection
@@ -57,7 +56,6 @@ private fun AppShellHomeAtFixedClock() {
             onSelectTab = {},
         ) { contentModifier ->
             HomeContentAtFixedClock(
-                dreamsActive = null,
                 modifier = contentModifier.fillMaxSize(),
             )
         }

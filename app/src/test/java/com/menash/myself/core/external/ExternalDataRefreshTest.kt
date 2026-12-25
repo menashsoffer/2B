@@ -2,7 +2,6 @@ package com.menash.myself.core.external
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
-import com.menash.myself.core.external.boi.BoiExchangeRateClient
 import com.menash.myself.core.external.boi.BoiRate
 import com.menash.myself.core.external.boi.BoiRateStore
 import com.menash.myself.core.external.boi.BoiStalenessPolicy

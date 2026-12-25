@@ -3,7 +3,6 @@ package com.menash.myself.feature.settings.ui
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.LocationCity
@@ -44,7 +43,6 @@ import java.time.format.DateTimeFormatter
 fun SettingsDialog(
     currentRate: Double,
     onDismiss: () -> Unit,
-    onOpenLegacyScreen: (String) -> Unit = {},
     exchangeRateRepository: ExchangeRateRepository = LocalAppContainer.current.exchangeRateRepository,
     hebcalRepository: HebcalRepository = LocalAppContainer.current.hebcalRepository,
     inDialogWindow: Boolean = true,
@@ -237,10 +235,7 @@ fun SettingsDialog(
             onDismissRequest = { showDesignGallery = false },
             properties = DialogProperties(usePlatformDefaultWidth = false),
         ) {
-            GalleryIndex(onClose = { showDesignGallery = false }, onOpenLegacy = { route ->
-                showDesignGallery = false
-                onOpenLegacyScreen(route)
-            })
+            GalleryIndex(onClose = { showDesignGallery = false })
         }
     }
 }

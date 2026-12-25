@@ -11,21 +11,21 @@ com.menash.myself
 ├── MainActivity.kt, MyselfApp.kt
 ├── shell/                     AppShell, AppNavHost, ShellTab, GalleryIndex, PlaceholderTab, MainViewModel
 ├── core/
-│   ├── auth/  calendar/  crash/  di/  time/  ui/
+│   ├── auth/  crash/  di/  time/  ui/
 │   ├── designsystem/          theme/, component/, gallery/
 │   ├── domain/                model/, search/, util/
 │   ├── external/              boi/, hebcal/
 │   └── data/                  account/, mapper/, model/, repository/(impl/), session/, legacy/
 ├── feature/
 │   ├── money/                 state + ViewModels; ui/, domain/, importer/, data/, search/
-│   └── account, home, me, life, more, settings, tasks, dreams, inbox, fitness, household, calendar, importcatalog
+│   └── account, home, me, settings, household
 │                              ViewModel(s) at the root (when present) + ui/
 └── e2e/stories/               סיפורים בדיוניים לבניית e2e ולבדיקות
 ```
 
 ## הלשוניות והניווט
 
-`shell/ShellTab.kt`: בית, כסף, חלומות, קניות, מעקב. בית וכסף בנויים; שלוש האחרות הן `PlaceholderTab`. המסכים הישנים (משימות, חלומות הישן, אינבוקס, כושר, יומן, קטלוג קבצים, משק בית) נשארו כ-routes נפרדים ב-`AppNavHost`. מגיעים אליהם רק מהגלריה הנסתרת (`GalleryIndex`): לחיצה ארוכה על שורת הגרסה בהגדרות.
+`shell/ShellTab.kt`: בית, כסף, אני. משק הבית הוא route נפרד ב-`AppNavHost`, נפתח מ"אני". המסכים הישנים (משימות, חלומות, אינבוקס, כושר, יומן, קטלוג קבצים) נמחקו ב-25/12/2026; הנתונים שלהם נשארו ב-Firestore, ומחיקת חשבון עדיין מוחקת אותם. בגרסת debug, לחיצה ארוכה על שורת הגרסה פותחת את גלריית מערכת העיצוב (`GalleryIndex`).
 
 ## זרימת נתונים
 

@@ -12,7 +12,6 @@
     <string name="goals_empty_title">עוד אין מטרות</string>
     <string name="goals_empty_detail">טיול, רכב, שיפוץ: מוסיפים מטרה ורואים מיד אם היא מסתדרת ומה אפשר לעשות אם לא.</string>
     <string name="goals_add">מטרה חדשה</string>
-    <string name="goals_back">חזרה</string>
     <string name="goals_goal_detail">%1$s עד %2$s</string>
     <string name="goals_goal_allocated">נצבר %1$s</string>
     <string name="goals_goal_cost">ועוד %1$s בחודש אחר כך</string>

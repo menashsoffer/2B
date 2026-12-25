@@ -3,12 +3,7 @@ package com.menash.myself.feature.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.menash.myself.core.data.repository.DreamRepository
 import com.menash.myself.core.data.session.ErrorReporter
-import com.menash.myself.core.domain.model.Dream
-import com.menash.myself.core.domain.model.UiState
-import com.menash.myself.core.domain.model.VisibilityFilter
-import com.menash.myself.core.domain.model.dreamsActiveValue
 import com.menash.myself.core.ui.BaseViewModel
 import com.menash.myself.feature.home.ui.HomeUiState
 import kotlinx.coroutines.flow.Flow
@@ -42,7 +37,6 @@ import java.time.LocalDate
 import java.time.YearMonth
 
 class HomeViewModel(
-    dreamRepository: DreamRepository,
     errorReporter: ErrorReporter,
     moneyRepository: MoneyRepository? = null,
     usdRates: Flow<BigDecimal?> = flowOf(null),
@@ -102,9 +96,8 @@ class HomeViewModel(
         }.onStart { emit(null) } // The money card never waits for the hours.
     }
 
-    val uiState: StateFlow<HomeUiState> = combine(observeDreams(dreamRepository), money, hoursMonth) { dreams, money, hoursMonth ->
+    val uiState: StateFlow<HomeUiState> = combine(money, hoursMonth) { money, hoursMonth ->
         HomeUiState(
-            dreamsActive = dreamsActiveValue(dreams),
             moneySurplus = money?.surplus,
             moneyLeftForCurrent = money?.open?.leftForCurrent,
             moneyCurrentBudget = money?.open?.currentBudget,
@@ -115,24 +108,8 @@ class HomeViewModel(
     }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
 
-    private fun observeDreams(dreamRepository: DreamRepository): Flow<UiState<List<Dream>>> {
-        return dreamRepository.observeDreams(listFilter = null, filter = VisibilityFilter.MINE_AND_BOTH)
-            .map { dreams ->
-                if (dreams.isEmpty()) UiState.Empty else UiState.Content(dreams)
-            }
-            .catch { error ->
-                if (error is Exception) {
-                    handleException("observeDreams", error)
-                    emit(UiState.Error(errorState.value.orEmpty()))
-                } else {
-                    throw error
-                }
-            }
-    }
-
     companion object {
         fun factory(
-            dreamRepository: DreamRepository,
             errorReporter: ErrorReporter,
             moneyRepository: MoneyRepository,
             usdRates: Flow<BigDecimal?>,
@@ -142,7 +119,7 @@ class HomeViewModel(
         ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                return HomeViewModel(dreamRepository, errorReporter, moneyRepository, usdRates, today, transactions,
+                return HomeViewModel(errorReporter, moneyRepository, usdRates, today, transactions,
                     compute = kotlinx.coroutines.Dispatchers.Default, hours = hours) as T
             }
         }
