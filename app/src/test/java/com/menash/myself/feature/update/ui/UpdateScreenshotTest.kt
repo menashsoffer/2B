@@ -7,6 +7,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.menash.myself.core.designsystem.theme.MyApplicationTheme
 import com.menash.myself.core.designsystem.theme.appColors
@@ -15,6 +16,8 @@ import com.menash.myself.feature.hours.domain.DayType
 import com.menash.myself.feature.hours.domain.HoursSettings
 import com.menash.myself.feature.hours.domain.WorkDay
 import com.menash.myself.feature.money.domain.CarCharge
+import com.menash.myself.feature.money.domain.InsuranceKind
+import com.menash.myself.feature.money.domain.InsurancePolicy
 import com.menash.myself.feature.update.Changes
 import com.menash.myself.feature.update.UpdatePlan
 import com.menash.myself.feature.update.UpdateUi
@@ -51,6 +54,17 @@ class UpdateScreenshotTest {
 
     private fun sheet(font: Float, ui: UpdateUi) = composeRule.captureR2Screen(darkTheme = false, fontScale = font) {
         Box(Modifier.fillMaxSize().background(MaterialTheme.appColors.card)) { UpdateContent(ui, {}, {}) }
+    }
+
+    @Test fun policiesAreCounted() {
+        val policies = (1..3).map {
+            InsurancePolicy("p$it", InsuranceKind.HEALTH, "חברה לדוגמה", "", listOf("דנה"), Money(100), emptySet(), null, LocalDate.of(2026, 12, 25))
+        }
+        composeRule.setContent {
+            MyApplicationTheme { UpdateContent(UpdateUi(plan = UpdatePlan(policies = Changes(policies, replaced = 1))), {}, {}) }
+        }
+        composeRule.onNodeWithText("פוליסות ביטוח").assertExists()
+        composeRule.onNodeWithText("חדשות: 2 · יוחלפו: 1").assertExists()
     }
 
     @Test fun buttonsAnswer() {

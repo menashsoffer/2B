@@ -69,14 +69,17 @@ class UpdateViewModel(
         combine(money.observe(), hours.observe(), saving) { money, hours, saving ->
             UpdateUi(
                 signedIn = hours.signedIn,
-                plan = saving.plan ?: if (isReady(file, money, hours)) planUpdate(file, money.charges, hours.days, hours.settings, money.investments) else null,
+                plan = saving.plan ?: if (isReady(file, money, hours)) plan(file, money, hours) else null,
                 saving = saving.plan != null,
                 saveError = saving.error,
             )
         }
 
+    private fun plan(file: UpdateFile, money: MoneyData, hours: HoursData) =
+        planUpdate(file, money.charges, hours.days, hours.settings, money.investments, money.insurancePolicies)
+
     private fun isReady(file: UpdateFile, money: MoneyData, hours: HoursData) =
-        hours.ready && ((file.charges.isEmpty() && file.investments.isEmpty) || money.householdReady)
+        hours.ready && ((file.charges.isEmpty() && file.investments.isEmpty && file.policies.isEmpty()) || money.householdReady)
 
     fun apply() {
         val plan = ui.value?.takeUnless { it.saving }?.plan ?: return
@@ -110,6 +113,7 @@ class UpdateViewModel(
                     listOfNotNull(quote?.let(MoneyEntry::InvestmentQuoteEntry))
                 entries.chunked(BATCH).forEach { part -> launch { money.saveAll(part) } }
             }
+            plan.policies.write.chunked(BATCH).forEach { part -> launch { money.saveAll(part.map(MoneyEntry::InsurancePolicyEntry)) } }
             plan.days.write.forEach { day ->
                 launch { hours.write(HoursUpdate(newId(), day.date, HoursSource.CLAUDE, at, stored[day.date], day)) }
             }

@@ -8,6 +8,9 @@ import com.menash.myself.feature.hours.domain.WorkDay
 import com.menash.myself.feature.money.ImportInbox
 import com.menash.myself.feature.money.domain.CarCharge
 import com.menash.myself.feature.money.domain.ChargeSource
+import com.menash.myself.feature.money.domain.Coverage
+import com.menash.myself.feature.money.domain.InsuranceKind
+import com.menash.myself.feature.money.domain.InsurancePolicy
 import com.menash.myself.feature.money.domain.afterTaxIls
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -129,6 +132,29 @@ class UpdateFileTest {
         assertTrue(changed.days.write.isEmpty())
         assertNull(changed.settings)
         assertTrue(planUpdate(file, file.charges, file.days.associateBy { it.date }, file.settings).isEmpty)
+    }
+
+    @Test fun readsAndPlansInsurancePolicies() {
+        fun policy(kind: String = "HEALTH", coverages: String = "\"TRANSPLANTS\"", id: String = "demo-1") = listOf<Any>(
+            "insurancePolicy", id,
+            """{"kind":"$kind","insurer":"חברה לדוגמה","name":"תוכנית","note":"","insured":["דנה"],"monthlyPremium":1250,
+                "coverages":[$coverages],"renewsOn":"2027-11-30","lastUpdated":"2026-12-25"}""",
+        )
+        val expected = InsurancePolicy(
+            "demo-1", InsuranceKind.HEALTH, "חברה לדוגמה", "תוכנית", listOf("דנה"), Money(1_250),
+            setOf(Coverage.TRANSPLANTS), LocalDate.of(2027, 11, 30), LocalDate.of(2026, 12, 25),
+        )
+        val file = (read(head, policy()) as ReadUpdate.Ready).file
+        assertEquals(listOf(expected), file.policies)
+        val fresh = planUpdate(file, emptyList(), emptyMap(), HoursSettings())
+        assertEquals(1, fresh.policies.added)
+        assertTrue(!fresh.isEmpty)
+        val changed = planUpdate(file, emptyList(), emptyMap(), HoursSettings(), policies = listOf(expected.copy(note = "אחר")))
+        assertEquals(1, changed.policies.replaced)
+        assertTrue(planUpdate(file, emptyList(), emptyMap(), HoursSettings(), policies = file.policies).isEmpty)
+        assertEquals(ReadUpdate.Unreadable, read(head, policy(), policy()))
+        assertEquals(ReadUpdate.Unreadable, read(head, policy(kind = "PET")))
+        assertEquals(ReadUpdate.Unreadable, read(head, policy(coverages = "\"TRANSPLANTS\",\"PETS\"")))
     }
 
     @Test fun readsAndPlansInvestments() {

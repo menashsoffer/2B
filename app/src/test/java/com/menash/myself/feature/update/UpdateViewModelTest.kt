@@ -1,6 +1,7 @@
 package com.menash.myself.feature.update
 
 import com.menash.myself.core.data.session.DefaultErrorReporter
+import com.menash.myself.core.domain.model.Money
 import com.menash.myself.core.ui.UiEvent
 import com.menash.myself.core.ui.UiEvents
 import com.menash.myself.feature.hours.data.HoursData
@@ -15,6 +16,8 @@ import com.menash.myself.feature.money.FakeMoneyRepository
 import com.menash.myself.feature.money.data.MoneyData
 import com.menash.myself.feature.money.data.MoneyEntry
 import com.menash.myself.feature.money.domain.CarCharge
+import com.menash.myself.feature.money.domain.InsuranceKind
+import com.menash.myself.feature.money.domain.InsurancePolicy
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.awaitCancellation
@@ -134,6 +137,20 @@ class UpdateViewModelTest {
         assertNotNull(vm.ui.value!!.plan)
         hours.state.value = HoursData(signedIn = false)
         assertFalse(vm.ui.value!!.signedIn)
+    }
+
+    @Test fun policiesWaitForTheHouseholdAndAreSaved() = runTest(dispatcher) {
+        val policy = InsurancePolicy(
+            "demo-1", InsuranceKind.HEALTH, "חברה לדוגמה", "", listOf("דנה"), Money(1_250), emptySet(), null, day.date,
+        )
+        money.data.value = MoneyData()
+        val vm = model()
+        inbox.offer(ReadUpdate.Ready(UpdateFile(policies = listOf(policy))))
+        assertNull(vm.ui.value!!.plan)
+        money.data.value = MoneyData(householdReady = true)
+        vm.apply()
+        assertEquals(listOf(MoneyEntry.InsurancePolicyEntry(policy)), money.saved)
+        assertNull(vm.ui.value)
     }
 
     @Test fun anUnreadableFileIsShownAndDismissed() {

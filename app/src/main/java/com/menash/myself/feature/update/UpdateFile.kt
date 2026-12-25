@@ -4,12 +4,14 @@ import com.menash.myself.feature.hours.data.HoursDocuments
 import com.menash.myself.feature.hours.domain.HoursSettings
 import com.menash.myself.feature.hours.domain.WorkDay
 import com.menash.myself.feature.money.data.ChargeDocuments
+import com.menash.myself.feature.money.data.InsuranceDocuments
 import com.menash.myself.feature.money.data.InvestmentDocuments
 import com.menash.myself.feature.money.data.MoneyDoc
 import com.menash.myself.feature.money.domain.AccountEvent
 import com.menash.myself.feature.money.domain.CarCharge
 import com.menash.myself.feature.money.domain.CashFlow
 import com.menash.myself.feature.money.domain.ChomeshPayment
+import com.menash.myself.feature.money.domain.InsurancePolicy
 import com.menash.myself.feature.money.domain.InvestmentData
 import com.menash.myself.feature.money.domain.InvestmentQuote
 import com.menash.myself.feature.money.domain.Trade
@@ -28,6 +30,7 @@ data class UpdateFile(
     val settings: HoursSettings? = null,
     /** Portfolio rows; [InvestmentData.quote] is null when the file brings no prices. */
     val investments: InvestmentData = InvestmentData(),
+    val policies: List<InsurancePolicy> = emptyList(),
 )
 
 sealed interface ReadUpdate {
@@ -69,6 +72,7 @@ private fun rows(sheet: Sheet): UpdateFile {
     val events = mutableListOf<AccountEvent>()
     val payments = mutableListOf<ChomeshPayment>()
     var quote: InvestmentQuote? = null
+    val policies = mutableListOf<InsurancePolicy>()
     for (row in 1 until sheet.rows.size) {
         val kind = sheet.text(row, 0) ?: continue
         val id = requireNotNull(sheet.text(row, 1)) { "Missing id" }
@@ -82,12 +86,21 @@ private fun rows(sheet: Sheet): UpdateFile {
             "investEvent" -> events += InvestmentDocuments.event(id, MoneyDoc(data))
             "chomeshPayment" -> payments += InvestmentDocuments.payment(id, MoneyDoc(data))
             "investQuote" -> quote = InvestmentDocuments.quote(id, data)
+            "insurancePolicy" -> policies += policy(id, data)
             else -> throw IllegalArgumentException("Unknown kind")
         }
     }
     require(charges.distinctBy { it.id }.size == charges.size && days.distinctBy { it.date }.size == days.size) { "Repeated id" }
-    require(listOf(trades.map { it.id }, flows.map { it.id }, events.map { it.id }, payments.map { it.id }).all { it.distinct().size == it.size }) { "Repeated id" }
-    return UpdateFile(charges, days, settings, InvestmentData(trades, flows, events, payments, quote))
+    require(listOf(trades.map { it.id }, flows.map { it.id }, events.map { it.id }, payments.map { it.id }, policies.map { it.id }).all { it.distinct().size == it.size }) { "Repeated id" }
+    return UpdateFile(charges, days, settings, InvestmentData(trades, flows, events, payments, quote), policies)
+}
+
+/** Stored documents drop a kind or coverage this version does not know. A file must not, or an overlap would go missing unseen. */
+private fun policy(id: String, data: Map<String, Any?>): InsurancePolicy {
+    val policy = InsuranceDocuments.policy(id, data)
+    require(policy.kind.name == data["kind"]) { "Unknown insurance kind" }
+    require(policy.coverages.size == (data["coverages"] as List<*>).size) { "Unknown or repeated coverage" }
+    return policy
 }
 
 private fun Sheet.text(row: Int, col: Int): String? = (cell(row, col) as? Cell.Text)?.value

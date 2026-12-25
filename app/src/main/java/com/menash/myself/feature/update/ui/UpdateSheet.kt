@@ -117,6 +117,13 @@ private fun PlanRows(plan: UpdatePlan) {
             plan.investments.quote?.let { stringResource(R.string.update_investments_quote, it.asOf.toString()) },
         ),
     )
+    if (plan.policies.write.isNotEmpty()) PlanRow(
+        R.string.update_policies,
+        listOfNotNull(
+            plan.policies.added.takeIf { it > 0 }?.let { stringResource(R.string.update_charges_new, it) },
+            plan.policies.replaced.takeIf { it > 0 }?.let { stringResource(R.string.update_charges_replaced, it) },
+        ),
+    )
 }
 
 @Composable
