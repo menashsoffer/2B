@@ -18,4 +18,7 @@
     <string name="update_apply">להכניס</string>
     <string name="update_later">לא עכשיו</string>
     <string name="update_close">סגירה</string>
+    <string name="update_investments">תיק השקעות</string>
+    <string name="update_investments_rows">שורות: %1$d</string>
+    <string name="update_investments_quote">מחירים ליום %1$s</string>
 </resources>

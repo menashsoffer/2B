@@ -69,14 +69,14 @@ class UpdateViewModel(
         combine(money.observe(), hours.observe(), saving) { money, hours, saving ->
             UpdateUi(
                 signedIn = hours.signedIn,
-                plan = saving.plan ?: if (isReady(file, money, hours)) planUpdate(file, money.charges, hours.days, hours.settings) else null,
+                plan = saving.plan ?: if (isReady(file, money, hours)) planUpdate(file, money.charges, hours.days, hours.settings, money.investments) else null,
                 saving = saving.plan != null,
                 saveError = saving.error,
             )
         }
 
     private fun isReady(file: UpdateFile, money: MoneyData, hours: HoursData) =
-        hours.ready && (file.charges.isEmpty() || money.householdReady)
+        hours.ready && ((file.charges.isEmpty() && file.investments.isEmpty) || money.householdReady)
 
     fun apply() {
         val plan = ui.value?.takeUnless { it.saving }?.plan ?: return
@@ -104,6 +104,12 @@ class UpdateViewModel(
         val at = millis()
         coroutineScope {
             plan.charges.write.chunked(BATCH).forEach { part -> launch { money.saveAll(part.map(MoneyEntry::ChargeEntry)) } }
+            with(plan.investments) {
+                val entries = trades.write.map(MoneyEntry::TradeEntry) + flows.write.map(MoneyEntry::CashFlowEntry) +
+                    events.write.map(MoneyEntry::AccountEventEntry) + payments.write.map(MoneyEntry::ChomeshPaymentEntry) +
+                    listOfNotNull(quote?.let(MoneyEntry::InvestmentQuoteEntry))
+                entries.chunked(BATCH).forEach { part -> launch { money.saveAll(part) } }
+            }
             plan.days.write.forEach { day ->
                 launch { hours.write(HoursUpdate(newId(), day.date, HoursSource.CLAUDE, at, stored[day.date], day)) }
             }

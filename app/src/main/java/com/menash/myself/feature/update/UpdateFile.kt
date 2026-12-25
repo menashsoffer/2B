@@ -4,8 +4,15 @@ import com.menash.myself.feature.hours.data.HoursDocuments
 import com.menash.myself.feature.hours.domain.HoursSettings
 import com.menash.myself.feature.hours.domain.WorkDay
 import com.menash.myself.feature.money.data.ChargeDocuments
+import com.menash.myself.feature.money.data.InvestmentDocuments
 import com.menash.myself.feature.money.data.MoneyDoc
+import com.menash.myself.feature.money.domain.AccountEvent
 import com.menash.myself.feature.money.domain.CarCharge
+import com.menash.myself.feature.money.domain.CashFlow
+import com.menash.myself.feature.money.domain.ChomeshPayment
+import com.menash.myself.feature.money.domain.InvestmentData
+import com.menash.myself.feature.money.domain.InvestmentQuote
+import com.menash.myself.feature.money.domain.Trade
 import com.menash.myself.feature.money.importer.Cell
 import com.menash.myself.feature.money.importer.ImportException
 import com.menash.myself.feature.money.importer.Sheet
@@ -19,6 +26,8 @@ data class UpdateFile(
     val charges: List<CarCharge> = emptyList(),
     val days: List<WorkDay> = emptyList(),
     val settings: HoursSettings? = null,
+    /** Portfolio rows; [InvestmentData.quote] is null when the file brings no prices. */
+    val investments: InvestmentData = InvestmentData(),
 )
 
 sealed interface ReadUpdate {
@@ -55,6 +64,11 @@ private fun rows(sheet: Sheet): UpdateFile {
     val charges = mutableListOf<CarCharge>()
     val days = mutableListOf<WorkDay>()
     var settings: HoursSettings? = null
+    val trades = mutableListOf<Trade>()
+    val flows = mutableListOf<CashFlow>()
+    val events = mutableListOf<AccountEvent>()
+    val payments = mutableListOf<ChomeshPayment>()
+    var quote: InvestmentQuote? = null
     for (row in 1 until sheet.rows.size) {
         val kind = sheet.text(row, 0) ?: continue
         val id = requireNotNull(sheet.text(row, 1)) { "Missing id" }
@@ -63,11 +77,17 @@ private fun rows(sheet: Sheet): UpdateFile {
             "charge" -> charges += ChargeDocuments.charge(id, MoneyDoc(data))
             "day" -> days += HoursDocuments.day(LocalDate.parse(id).toString(), data)
             "hoursSettings" -> settings = HoursDocuments.settings(data)
+            "investTrade" -> trades += InvestmentDocuments.trade(id, MoneyDoc(data))
+            "investFlow" -> flows += InvestmentDocuments.flow(id, MoneyDoc(data))
+            "investEvent" -> events += InvestmentDocuments.event(id, MoneyDoc(data))
+            "chomeshPayment" -> payments += InvestmentDocuments.payment(id, MoneyDoc(data))
+            "investQuote" -> quote = InvestmentDocuments.quote(id, data)
             else -> throw IllegalArgumentException("Unknown kind")
         }
     }
     require(charges.distinctBy { it.id }.size == charges.size && days.distinctBy { it.date }.size == days.size) { "Repeated id" }
-    return UpdateFile(charges, days, settings)
+    require(listOf(trades.map { it.id }, flows.map { it.id }, events.map { it.id }, payments.map { it.id }).all { it.distinct().size == it.size }) { "Repeated id" }
+    return UpdateFile(charges, days, settings, InvestmentData(trades, flows, events, payments, quote))
 }
 
 private fun Sheet.text(row: Int, col: Int): String? = (cell(row, col) as? Cell.Text)?.value

@@ -8,6 +8,7 @@ import com.menash.myself.feature.hours.domain.WorkDay
 import com.menash.myself.feature.money.ImportInbox
 import com.menash.myself.feature.money.domain.CarCharge
 import com.menash.myself.feature.money.domain.ChargeSource
+import com.menash.myself.feature.money.domain.afterTaxIls
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -128,5 +129,28 @@ class UpdateFileTest {
         assertTrue(changed.days.write.isEmpty())
         assertNull(changed.settings)
         assertTrue(planUpdate(file, file.charges, file.days.associateBy { it.date }, file.settings).isEmpty)
+    }
+
+    @Test fun readsAndPlansInvestments() {
+        val rows = listOf(
+            listOf<Any>("investTrade", "t002", """{"symbol":"ETF1","kind":"LONG_TERM","buyDate":"2026-02-03","buyCostCents":400000,"buyFeesCents":0,"quantity":"10"}"""),
+            listOf<Any>("investTrade", "t003", """{"symbol":"STK1","kind":"TRADING","buyDate":"2026-03-04","buyCostCents":250000,"buyFeesCents":0,"quantity":"12.5",
+                "saleDate":"2026-03-20","saleProceedsCents":275000,"saleFeesCents":0,"taxIls":6000,"usdIlsAtSale":"3.61"}"""),
+            listOf<Any>("investFlow", "f002", """{"date":"2026-01-15","ils":2000000,"usdCents":550000}"""),
+            listOf<Any>("investEvent", "e002", """{"date":"2026-04-30","kind":"DIVIDEND","ils":4250,"symbol":"ETF1"}"""),
+            listOf<Any>("chomeshPayment", "p001", """{"date":"2026-07-01","amount":15000}"""),
+            listOf<Any>("investQuote", "quote", """{"asOf":"2026-10-20","prices":{"ETF1":"44.12"},"cashCents":100,"usdIls":"3.4","benchmarks":{}}"""),
+        )
+        val file = (read(head, *rows.toTypedArray()) as ReadUpdate.Ready).file
+        assertEquals(2, file.investments.trades.size)
+        // 250 $ × 3.61 = 902.50 ₪, minus 60 ₪ tax
+        assertEquals(Money(84_250), file.investments.trades[1].afterTaxIls())
+        val fresh = planUpdate(file, emptyList(), emptyMap(), HoursSettings())
+        assertEquals(5, fresh.investments.rows)
+        assertTrue(fresh.investments.quote != null && !fresh.isEmpty)
+        val again = planUpdate(file, emptyList(), emptyMap(), HoursSettings(), file.investments)
+        assertTrue(again.isEmpty)
+        assertEquals(ReadUpdate.Unreadable, read(head, rows[0], rows[0]))
+        assertEquals(ReadUpdate.Unreadable, read(head, listOf("investEvent", "e9", """{"date":"2026-04-30","kind":"BONUS","ils":1}""")))
     }
 }
