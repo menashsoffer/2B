@@ -30,8 +30,11 @@ import com.menash.myself.feature.money.domain.ExpenseClass
 import com.menash.myself.feature.money.domain.FixedExpense
 import com.menash.myself.feature.money.domain.Goal
 import com.menash.myself.feature.money.domain.Frequency
+import com.menash.myself.feature.money.domain.Coverage
 import com.menash.myself.feature.money.domain.Income
 import com.menash.myself.feature.money.domain.InstallmentPurchase
+import com.menash.myself.feature.money.domain.InsuranceKind
+import com.menash.myself.feature.money.domain.InsurancePolicy
 import com.menash.myself.feature.money.domain.MoneyItems
 import com.menash.myself.feature.money.domain.PeriodicBudget
 import com.menash.myself.feature.money.domain.Saving
@@ -131,6 +134,24 @@ object MoneySamples {
         BankAccount(
             "acct-over-limit", "עו\"ש נוסף", Money(-800_000), LocalDate.of(2026, 10, 15),
             creditLine = shekels(5_000), overdraftRatePercent = BigDecimal("9"),
+        ),
+    )
+
+    /** Made-up policies: health for two people with a renewal date, and car cover with an empty note. */
+    val insurancePolicies = listOf(
+        InsurancePolicy(
+            "ins-health", InsuranceKind.HEALTH, "הראל לדוגמה", "בריאות דנה",
+            listOf("דנה", "ילד 1"), shekels(180),
+            setOf(Coverage.SURGERY_ABROAD, Coverage.SURGERY_ISRAEL, Coverage.DRUGS_OUTSIDE_BASKET),
+            LocalDate.of(2027, 3, 1), LocalDate.of(2026, 10, 20),
+            note = "פוליסה מומצאת",
+        ),
+        InsurancePolicy(
+            "ins-car", InsuranceKind.CAR_COMPREHENSIVE, "ביטוח ישיר לדוגמה", "רכב",
+            listOf("דנה"), shekels(220),
+            setOf(Coverage.CAR_DAMAGE, Coverage.CAR_THIRD_PARTY),
+            renewsOn = null, lastUpdated = LocalDate.of(2026, 9, 1),
+            note = "",
         ),
     )
 

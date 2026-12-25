@@ -184,6 +184,7 @@ class FirestoreMoneyRepository(
             pensionFunds = entries.filterIsInstance<MoneyEntry.PensionFundEntry>().map { it.value },
             charges = entries.filterIsInstance<MoneyEntry.ChargeEntry>().map { it.value },
             bankAccounts = entries.filterIsInstance<MoneyEntry.BankAccountEntry>().map { it.value },
+            insurancePolicies = entries.filterIsInstance<MoneyEntry.InsurancePolicyEntry>().map { it.value },
             investments = InvestmentData(
                 trades = entries.filterIsInstance<MoneyEntry.TradeEntry>().map { it.value }.sortedWith(compareBy({ it.buyDate }, { it.id })),
                 flows = entries.filterIsInstance<MoneyEntry.CashFlowEntry>().map { it.value }.sortedWith(compareBy({ it.date }, { it.id })),
@@ -197,7 +198,7 @@ class FirestoreMoneyRepository(
     private companion object {
         /** Optional collections: a failing listener (e.g. before their rules are deployed) never blocks the rest. */
         val NEVER_BLOCK = setOf(
-            MoneyCollection.CHARGES, MoneyCollection.BANK_ACCOUNTS,
+            MoneyCollection.CHARGES, MoneyCollection.BANK_ACCOUNTS, MoneyCollection.INSURANCE_POLICIES,
             MoneyCollection.INVEST_TRADES, MoneyCollection.INVEST_FLOWS,
             MoneyCollection.INVEST_EVENTS, MoneyCollection.CHOMESH_PAYMENTS, MoneyCollection.INVEST_QUOTE,
         )

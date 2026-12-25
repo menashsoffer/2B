@@ -7,7 +7,7 @@ object DeletionCollections {
     val money = listOf(
         "cards", "incomes", "fixedExpenses", "subscriptions", "variableBudgets",
         "installments", "periodicBudgets", "debts", "savings", "assets", "categories",
-        "transactions", "merchantMemory", "sourceClosures", "goals", "donations", "tithe", "averagesSettings", "closedMonths", "pensionFunds", "car", "charges", "bankAccounts",
+        "transactions", "merchantMemory", "sourceClosures", "goals", "donations", "tithe", "averagesSettings", "closedMonths", "pensionFunds", "car", "charges", "bankAccounts", "insurancePolicies",
         "investTrades", "investFlows", "investEvents", "chomeshPayments", "investQuote",
     )
     val household = money + listOf("tasks", "dreams", "inbox")

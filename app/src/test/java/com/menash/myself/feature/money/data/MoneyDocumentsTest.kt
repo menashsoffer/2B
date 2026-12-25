@@ -6,6 +6,9 @@ import com.menash.myself.feature.money.domain.AmountChange
 import com.menash.myself.feature.money.domain.AmountHistory
 import com.menash.myself.feature.money.domain.BankAccount
 import com.menash.myself.feature.money.domain.Category
+import com.menash.myself.feature.money.domain.Coverage
+import com.menash.myself.feature.money.domain.InsuranceKind
+import com.menash.myself.feature.money.domain.InsurancePolicy
 import com.menash.myself.feature.money.domain.ExpenseClass
 import com.menash.myself.feature.money.domain.Income
 import com.menash.myself.feature.money.domain.defaultCategories
@@ -155,6 +158,43 @@ class MoneyDocumentsTest {
         assertEquals(-250_000L, encoded["balance"])
         assertEquals("6.25", encoded["overdraftRatePercent"])
         assertFalse("the document id is not stored in the body", "id" in encoded)
+    }
+
+    @Test
+    fun insurancePolicy_roundTripsTwoPeopleAndThreeCoverages() {
+        val policy = InsurancePolicy(
+            "ins-health", InsuranceKind.HEALTH, "הראל לדוגמה", "בריאות דנה",
+            listOf("דנה", "ילד 1"), Money(18_000),
+            setOf(Coverage.DRUGS_OUTSIDE_BASKET, Coverage.SURGERY_ISRAEL, Coverage.SURGERY_ABROAD),
+            java.time.LocalDate.of(2027, 3, 1), java.time.LocalDate.of(2026, 10, 20),
+            note = "פוליסה מומצאת",
+        )
+        val entry = MoneyEntry.InsurancePolicyEntry(policy)
+        assertRoundTrip(entry)
+        val encoded = MoneyDocuments.encode(entry)
+        assertEquals(listOf("SURGERY_ISRAEL", "SURGERY_ABROAD", "DRUGS_OUTSIDE_BASKET"), encoded["coverages"])
+        assertEquals(1L, encoded["v"])
+        assertFalse("the document id is not stored in the body", "id" in encoded)
+    }
+
+    @Test
+    fun insurancePolicy_unknownKindBecomesOther() {
+        val encoded = MoneyDocuments.encode(MoneyEntry.InsurancePolicyEntry(MoneySamples.insurancePolicies[0]))
+        val decoded = MoneyDocuments.decode(
+            MoneyCollection.INSURANCE_POLICIES, "ins-health", encoded + ("kind" to "HACKED"),
+        ) as MoneyEntry.InsurancePolicyEntry
+        assertEquals(InsuranceKind.OTHER, decoded.value.kind)
+    }
+
+    @Test
+    fun insurancePolicy_unknownCoverageIsDropped() {
+        val encoded = MoneyDocuments.encode(MoneyEntry.InsurancePolicyEntry(MoneySamples.insurancePolicies[0]))
+        val decoded = MoneyDocuments.decode(
+            MoneyCollection.INSURANCE_POLICIES,
+            "ins-health",
+            encoded + ("coverages" to listOf("SURGERY_ISRAEL", "HACKED", "SURGERY_ABROAD")),
+        ) as MoneyEntry.InsurancePolicyEntry
+        assertEquals(setOf(Coverage.SURGERY_ISRAEL, Coverage.SURGERY_ABROAD), decoded.value.coverages)
     }
 
     @Test
