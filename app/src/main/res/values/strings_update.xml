@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="update_title">נתונים חדשים מ-Claude</string>
-    <string name="update_subtitle">זה מה שייכנס ל-2B אחרי שתאשר.</string>
+    <string name="update_subtitle">זה מה שייכנס לאפליקציה אחרי שתאשר.</string>
     <string name="update_loading">בודק מה כבר שמור…</string>
-    <string name="update_nothing">הכול כבר נמצא ב-2B. אין מה להוסיף.</string>
-    <string name="update_unreadable">אי אפשר לקרוא את הקובץ, ושום דבר לא נכנס. כדאי לעדכן את 2B ולפתוח אותו שוב.</string>
+    <string name="update_nothing">הכול כבר נמצא באפליקציה. אין מה להוסיף.</string>
+    <string name="update_unreadable">אי אפשר לקרוא את הקובץ, ושום דבר לא נכנס. כדאי לעדכן את האפליקציה ולפתוח את הקובץ שוב.</string>
     <string name="update_signed_out">כדי להכניס את הנתונים צריך להתחבר, בלשונית אני.</string>
     <string name="update_charges">טעינות רכב</string>
     <string name="update_charges_new">חדשות: %1$d</string>

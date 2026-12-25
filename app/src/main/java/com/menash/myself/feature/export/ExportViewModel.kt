@@ -66,7 +66,7 @@ class ExportViewModel(
                     return@launch
                 }
                 val bytes = withContext(work) { writeXlsx(sheets) }
-                mutableState.value = ExportState.Ready("2B-${today()}.xlsx", bytes)
+                mutableState.value = ExportState.Ready("Matzpen-${today()}.xlsx", bytes)
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
