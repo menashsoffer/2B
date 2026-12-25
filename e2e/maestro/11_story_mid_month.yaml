@@ -8,7 +8,7 @@ tags: [smoke]
 - extendedWaitUntil:
     visible: {id: nav_money}
     timeout: 120000
-- tapOn: {id: nav_money}
+- runFlow: subflows/open_month.yaml
 - extendedWaitUntil:
     visible: {id: money_status_value}
     timeout: 120000

@@ -10,8 +10,7 @@ tags: [smoke]
     visible:
       id: nav_money
     timeout: 120000
-- tapOn:
-    id: nav_money
+- runFlow: subflows/open_month.yaml
 # The month header only shows once the household exists (otherwise money_no_household).
 - extendedWaitUntil:
     visible:

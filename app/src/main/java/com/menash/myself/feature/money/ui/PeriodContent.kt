@@ -40,6 +40,7 @@ import com.menash.myself.core.designsystem.component.MoneyFigure
 import com.menash.myself.core.designsystem.component.PillTabs
 import com.menash.myself.core.designsystem.component.RankedBar
 import com.menash.myself.core.designsystem.theme.AppType
+import com.menash.myself.core.designsystem.theme.AreaTone
 import com.menash.myself.core.designsystem.theme.Spacing
 import com.menash.myself.core.designsystem.theme.appColors
 import com.menash.myself.core.domain.model.Money
@@ -186,7 +187,7 @@ private fun MonthBars(months: List<YearMonth>, flows: List<MonthFlow>, modifier:
                     } else {
                         Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.Bottom) {
                             Bar(flow.income.agorot.toFloat() / top, colors.accent)
-                            Bar(flow.expenses.agorot.toFloat() / top, if (flow.expenses > flow.income) colors.danger else colors.accentSoft)
+                            Bar(flow.expenses.agorot.toFloat() / top, if (flow.expenses > flow.income) colors.danger else AreaTone.Amber.color)
                         }
                     }
                 }
