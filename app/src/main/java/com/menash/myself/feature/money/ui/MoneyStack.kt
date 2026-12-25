@@ -24,6 +24,7 @@ import com.menash.myself.feature.money.MonthCloseUi
 import com.menash.myself.feature.money.MonthCloseViewModel
 import com.menash.myself.feature.money.MonthSummaryUi
 import com.menash.myself.feature.money.MonthSummaryViewModel
+import com.menash.myself.feature.money.InsuranceViewModel
 import com.menash.myself.feature.money.PensionViewModel
 import com.menash.myself.feature.money.PeriodViewModel
 import com.menash.myself.feature.money.SubscriptionsViewModel
@@ -61,6 +62,7 @@ class MoneyNavInputs(
     val chargingOpen: Boolean = false,
     val nowOpen: Boolean = false,
     val investmentsOpen: Boolean = false,
+    val insuranceOpen: Boolean = false,
 ) {
     fun frames(): List<MoneyFrame> = buildList {
         if (goalsOpen) add(MoneyFrame(MoneyPlace.Goals))
@@ -70,6 +72,7 @@ class MoneyNavInputs(
         if (nowOpen) add(MoneyFrame(MoneyPlace.Now))
         if (investmentsOpen) add(MoneyFrame(MoneyPlace.Investments))
         if (pensionOpen) add(MoneyFrame(MoneyPlace.Pension))
+        if (insuranceOpen) add(MoneyFrame(MoneyPlace.Insurance))
         if (subscriptionsOpen) add(MoneyFrame(MoneyPlace.Subscriptions))
         if (periodOpen) add(MoneyFrame(MoneyPlace.Period))
         if (close.open) add(MoneyFrame(MoneyPlace.Close, month = close.view?.month?.toString()))
@@ -95,6 +98,7 @@ class MoneyNavVms(
     val charging: ChargingViewModel,
     val now: NowViewModel? = null,
     val investments: InvestmentsViewModel? = null,
+    val insurance: InsuranceViewModel? = null,
 ) {
     fun closeAll() {
         import.close()
@@ -107,6 +111,7 @@ class MoneyNavVms(
         charging.close()
         now?.close()
         investments?.close()
+        insurance?.close()
         pension.close()
         close.close()
         subscriptions.close()
@@ -123,6 +128,7 @@ class MoneyNavVms(
             MoneyPlace.Now -> now?.open()
             MoneyPlace.Investments -> investments?.open()
             MoneyPlace.Pension -> pension.open()
+            MoneyPlace.Insurance -> insurance?.open()
             MoneyPlace.Subscriptions -> subscriptions.open()
             MoneyPlace.Period -> period.open()
             MoneyPlace.Close -> close.open(month)
@@ -277,22 +283,4 @@ private fun transactionFrame(ui: TransactionsUi): MoneyFrame {
 private fun replayTransactions(transactions: TransactionsViewModel, month: YearMonth?, filter: String?) {
     if (month == null || filter == "SEARCH") transactions.openSearch()
     else transactions.open(month, runCatching { LineFilter.valueOf(filter ?: "ALL") }.getOrDefault(LineFilter.ALL))
-}
-
-private fun MoneyPlace?.toMoneyDestination(): MoneyDestination = when (this) {
-    null -> MoneyDestination.Root
-    MoneyPlace.Goals -> MoneyDestination.Goals
-    MoneyPlace.Tithe -> MoneyDestination.Tithe
-    MoneyPlace.Car -> MoneyDestination.Car
-    MoneyPlace.Charging -> MoneyDestination.Charging
-    MoneyPlace.Now -> MoneyDestination.Now
-    MoneyPlace.Investments -> MoneyDestination.Investments
-    MoneyPlace.Pension -> MoneyDestination.Pension
-    MoneyPlace.Subscriptions -> MoneyDestination.Subscriptions
-    MoneyPlace.Period -> MoneyDestination.Period
-    MoneyPlace.Close -> MoneyDestination.Close
-    MoneyPlace.Summary -> MoneyDestination.Summary
-    MoneyPlace.Transactions -> MoneyDestination.Transactions
-    MoneyPlace.Trend -> MoneyDestination.Trend
-    MoneyPlace.Import -> MoneyDestination.Import
 }

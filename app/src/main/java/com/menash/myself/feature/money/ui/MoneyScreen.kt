@@ -40,12 +40,12 @@ import com.menash.myself.feature.money.MonthRowKind
 import com.menash.myself.feature.money.data.MoneyEntry
 import com.menash.myself.feature.money.MoneyViewModel
 import com.menash.myself.feature.money.PensionViewModel
+import com.menash.myself.feature.money.InsuranceViewModel
 import com.menash.myself.feature.money.TitheViewModel
 import com.menash.myself.feature.money.TransactionsViewModel
 import com.menash.myself.shell.TabRootBack
 import com.menash.myself.feature.money.importer.LineFilter
 import java.time.YearMonth
-
 
 @Composable
 fun MoneyScreen(modifier: Modifier = Modifier) {
@@ -105,6 +105,8 @@ fun MoneyScreen(modifier: Modifier = Modifier) {
         factory = PensionViewModel.factory(appContainer.moneyRepository, TodayProvider::today, appContainer.errorReporter, appContainer.uiEvents)
     )
     val pensionUi by pensionViewModel.ui.collectAsStateWithLifecycle()
+    val insuranceViewModel: InsuranceViewModel = viewModel(factory = InsuranceViewModel.factory(appContainer.moneyRepository, TodayProvider::today, appContainer.errorReporter, appContainer.uiEvents))
+    val insuranceUi by insuranceViewModel.ui.collectAsStateWithLifecycle()
     val subsViewModel: SubscriptionsViewModel = viewModel(
         factory = SubscriptionsViewModel.factory(
             appContainer.moneyRepository, appContainer.transactionRepository, appContainer.usdRateFlow,
@@ -145,8 +147,8 @@ fun MoneyScreen(modifier: Modifier = Modifier) {
             appContainer.uiEvents.clearUnassigned()
         }
     }
-    OpenTaskFromInbox(appContainer.monthTaskInbox, transactionsViewModel, closeViewModel, titheViewModel, listOf(importViewModel::close, transactionsViewModel::close, trendViewModel::close, summaryViewModel::close, goalsViewModel::close, titheViewModel::close, carViewModel::close, chargingViewModel::close, nowViewModel::close, investViewModel::close, pensionViewModel::close, closeViewModel::close, subsViewModel::close, periodViewModel::close))
-    val navVms = MoneyNavVms(transactionsViewModel, closeViewModel, summaryViewModel, trendViewModel, goalsViewModel, titheViewModel, carViewModel, pensionViewModel, subsViewModel, periodViewModel, importViewModel, chargingViewModel, nowViewModel, investViewModel)
+    OpenTaskFromInbox(appContainer.monthTaskInbox, transactionsViewModel, closeViewModel, titheViewModel, listOf(importViewModel::close, transactionsViewModel::close, trendViewModel::close, summaryViewModel::close, goalsViewModel::close, titheViewModel::close, carViewModel::close, chargingViewModel::close, nowViewModel::close, investViewModel::close, pensionViewModel::close, insuranceViewModel::close, closeViewModel::close, subsViewModel::close, periodViewModel::close))
+    val navVms = MoneyNavVms(transactionsViewModel, closeViewModel, summaryViewModel, trendViewModel, goalsViewModel, titheViewModel, carViewModel, pensionViewModel, subsViewModel, periodViewModel, importViewModel, chargingViewModel, nowViewModel, investViewModel, insuranceViewModel)
     val blocked = { shareBlocked(viewModel, goalsViewModel, titheViewModel, pensionViewModel, carViewModel, closeViewModel, importViewModel, chargingViewModel, nowViewModel) }
     SharedImportEffect(appContainer.importInbox, blocked, navVms::closeAll, viewModel::dismissEditor, ::importUris, remember { shareBlockedFlow(viewModel, goalsViewModel, titheViewModel, pensionViewModel, carViewModel, closeViewModel, importViewModel, chargingViewModel, nowViewModel) })
 
@@ -155,7 +157,7 @@ fun MoneyScreen(modifier: Modifier = Modifier) {
 
     var scrollTick by remember { mutableIntStateOf(0) }
     val destination = rememberMoneyDestination(
-        inputs = MoneyNavInputs(importOpen, transactionsUi, goalsUi.open, titheUi.open, carUi.open, pensionUi.open, closeUi, subsUi.open, periodUi.open, summaryUi, trendUi, chargingUi.open, nowUi.open, investUi.open),
+        inputs = MoneyNavInputs(importOpen, transactionsUi, goalsUi.open, titheUi.open, carUi.open, pensionUi.open, closeUi, subsUi.open, periodUi.open, summaryUi, trendUi, chargingUi.open, nowUi.open, investUi.open, insuranceUi.open),
         vms = navVms,
         shownMonth = viewModel.shownMonth,
         onRestoreMonth = viewModel::showMonth,
@@ -190,6 +192,7 @@ fun MoneyScreen(modifier: Modifier = Modifier) {
         MoneyDestination.Charging -> ChargingScreen(rememberShownState(chargingUi, chargingUi.open), chargingViewModel, modifier)
         MoneyDestination.Investments -> InvestmentsContent(state.money?.bigPicture?.investments, investViewModel::close, modifier)
         MoneyDestination.Now -> NowScreen(state.money?.bigPicture?.now ?: NowView(emptyList(), null, null, null), nowViewModel, modifier)
+        MoneyDestination.Insurance -> InsuranceScreen(rememberShownState(insuranceUi, insuranceUi.open), insuranceViewModel, modifier)
         MoneyDestination.Pension -> PensionScreen(rememberShownState(pensionUi, pensionUi.open), pensionViewModel, TodayProvider.today(), modifier)
         // The close screen sits under transactions and import, which it opens; a stale balance opens the item sheet here.
         MoneyDestination.Close -> MonthCloseScreen(
@@ -252,6 +255,7 @@ fun MoneyScreen(modifier: Modifier = Modifier) {
                 onNow = nowViewModel::open,
                 onInvestments = investViewModel::open,
                 onPension = pensionViewModel::open,
+                onInsurance = insuranceViewModel::open,
                 onSubscriptions = subsViewModel::open,
                 onPeriod = periodViewModel::open,
                 onMonthSummary = summaryViewModel::open,
@@ -272,6 +276,7 @@ fun MoneyScreen(modifier: Modifier = Modifier) {
         MoneyDestination.Car -> CarOverlays(carUi, carViewModel)
         MoneyDestination.Charging -> ChargingOverlays(chargingUi, chargingViewModel, TodayProvider.today())
         MoneyDestination.Now -> NowOverlays(nowUi, nowViewModel)
+        MoneyDestination.Insurance -> InsuranceOverlays(insuranceUi, insuranceViewModel)
         MoneyDestination.Pension -> PensionOverlays(pensionUi, pensionViewModel, TodayProvider.today())
         MoneyDestination.Close -> MonthCloseOverlays(closeUi, closeViewModel)
         else -> Unit

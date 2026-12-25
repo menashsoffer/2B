@@ -9,6 +9,7 @@ enum class MoneyPlace {
     Now,
     Investments,
     Pension,
+    Insurance,
     Subscriptions,
     Period,
     Close,
