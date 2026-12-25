@@ -77,6 +77,15 @@ object MoneyFixtures {
         "free" to MoneyEntry.ChargeEntry(MoneySamples.charges[1]),
         "undated-from-sheet" to MoneyEntry.ChargeEntry(MoneySamples.charges[3]),
 
+        "open-long-term" to MoneyEntry.TradeEntry(MoneySamples.trades[0]),
+        "sold" to MoneyEntry.TradeEntry(MoneySamples.trades[1]),
+        "deposit" to MoneyEntry.CashFlowEntry(MoneySamples.investFlows[0]),
+        "withdrawal" to MoneyEntry.CashFlowEntry(MoneySamples.investFlows[1]),
+        "dividend" to MoneyEntry.AccountEventEntry(MoneySamples.investEvents[0]),
+        "fee" to MoneyEntry.AccountEventEntry(MoneySamples.investEvents[1]),
+        "paid" to MoneyEntry.ChomeshPaymentEntry(MoneySamples.chomeshPayments[0]),
+        "quote" to MoneyEntry.InvestmentQuoteEntry(MoneySamples.investQuote),
+
         "positive" to MoneyEntry.BankAccountEntry(MoneySamples.bankAccounts[0]),
         "overdraft" to MoneyEntry.BankAccountEntry(MoneySamples.bankAccounts[1]),
         "over-limit" to MoneyEntry.BankAccountEntry(MoneySamples.bankAccounts[2]),

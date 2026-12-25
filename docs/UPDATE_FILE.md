@@ -8,6 +8,11 @@
 | סוג | מזהה | מבנה ה-JSON |
 |---|---|---|
 | `charge` | מזהה קבוע לטעינה | `ChargeDocuments` |
+| `investTrade` | מזהה קבוע לעסקה | `InvestmentDocuments.trade` |
+| `investFlow` | מזהה קבוע להפקדה/משיכה | `InvestmentDocuments.flow` |
+| `investEvent` | מזהה קבוע לשורת חשבון | `InvestmentDocuments.event` |
+| `chomeshPayment` | מזהה קבוע לתשלום חומש | `InvestmentDocuments.payment` |
+| `investQuote` | `quote` | `InvestmentDocuments.quote` (מחירים, מזומן ושער ליום אחד) |
 | `day` | תאריך, `2026-12-02` | `HoursDocuments`, יום |
 | `hoursSettings` | `current` | `HoursDocuments`, הגדרות |
 

@@ -55,6 +55,15 @@ fun BigPictureContent(picture: BigPicture, actions: MoneyActions) {
             leadingIcon = Icons.Outlined.AccountBalance,
             testTag = "money_now_entry",
         )
+        picture.investments?.let { invest ->
+            AmountRow(
+                title = stringResource(R.string.invest_entry),
+                detail = stringResource(R.string.invest_entry_detail, formatMoney(invest.chomesh.balance)),
+                amount = invest.returns?.let { formatMoney(it.valueIls) },
+                action = RowAction.Open(actions.onInvestments),
+                testTag = "money_investments_entry",
+            )
+        }
     }
     MoneySurface(testTag = "money_net_worth") {
         Column(

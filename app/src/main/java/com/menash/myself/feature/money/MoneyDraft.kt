@@ -172,6 +172,8 @@ fun draftOf(entry: MoneyEntry, month: YearMonth, today: LocalDate): ItemDraft {
         is MoneyEntry.GoalEntry -> error("Goals have their own sheet")
         is MoneyEntry.ChargeEntry -> error("Charges have their own sheet")
         is MoneyEntry.BankAccountEntry -> error("Bank accounts have their own screen")
+        is MoneyEntry.TradeEntry, is MoneyEntry.CashFlowEntry, is MoneyEntry.AccountEventEntry,
+        is MoneyEntry.ChomeshPaymentEntry, is MoneyEntry.InvestmentQuoteEntry -> error("Investments come from the update file")
         is MoneyEntry.DonationEntry, is MoneyEntry.TitheEntry -> error("Maaser has its own screen")
         is MoneyEntry.AveragesSettingsEntry -> error("Averages have their own settings")
         is MoneyEntry.ClosedMonthEntry -> error("A closed month is written by the month close only")

@@ -8,6 +8,7 @@ object DeletionCollections {
         "cards", "incomes", "fixedExpenses", "subscriptions", "variableBudgets",
         "installments", "periodicBudgets", "debts", "savings", "assets", "categories",
         "transactions", "merchantMemory", "sourceClosures", "goals", "donations", "tithe", "averagesSettings", "closedMonths", "pensionFunds", "car", "charges", "bankAccounts",
+        "investTrades", "investFlows", "investEvents", "chomeshPayments", "investQuote",
     )
     val household = money + listOf("tasks", "dreams", "inbox")
     // LifeHubRepository.privateCollection + Task/Dream/InboxFirestoreDataSource, and HoursDocuments:
