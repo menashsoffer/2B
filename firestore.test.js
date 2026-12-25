@@ -518,6 +518,31 @@ test("Money insurancePolicies: rejects an unknown coverage, an empty insured lis
   await assertFails(ref.set({ ...base, coverages: [...base.coverages, "HACKED"] }));
   await assertFails(ref.set({ ...base, insured: [] }));
   await assertFails(ref.set({ ...base, monthlyPremium: 1.5 }));
+
+  await assertSucceeds(ref.set(base));
+  await assertSucceeds(ref.update({ note: "עודכן לדוגמה" }));
+  await assertFails(ref.update({ monthlyPremium: 1.5 }));
+
+  await assertSucceeds(ref.set({ ...base, monthlyPremium: 1000000000 }));
+  await assertFails(ref.set({ ...base, monthlyPremium: 1000000001 }));
+
+  const tenInsured = ["דנה", "ילד 1", "ילד 2", "ילד 3", "ילד 4", "ילד 5", "ילד 6", "ילד 7", "ילד 8", "ילד 9"];
+  await assertSucceeds(ref.set({ ...base, insured: tenInsured }));
+  await assertFails(ref.set({ ...base, insured: [...tenInsured, "ילד 10"] }));
+  await assertFails(ref.set({ ...base, insured: [] }));
+
+  await assertFails(ref.set({
+    ...base,
+    coverages: [
+      "SURGERY_ISRAEL", "SURGERY_ABROAD", "TRANSPLANTS", "DRUGS_OUTSIDE_BASKET", "SPECIALISTS", "TESTS",
+      "ALTERNATIVE_MEDICINE", "DENTAL", "CRITICAL_ILLNESS", "LONG_TERM_CARE", "DEATH", "DISABILITY",
+      "CAR_THIRD_PARTY", "CAR_DAMAGE", "HOME", "TRAVEL_MEDICAL", "SURGERY_ISRAEL",
+    ],
+  }));
+
+  await assertFails(ref.set({ ...base, insurer: "א".repeat(81) }));
+  await assertFails(ref.set({ ...base, name: "ב".repeat(81) }));
+  await assertFails(ref.set({ ...base, note: "ג".repeat(501) }));
 });
 
 test("Money: settings documents and closed months only under their own ids", async () => {
