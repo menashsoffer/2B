@@ -9,15 +9,15 @@ import com.menash.myself.core.designsystem.theme.tabular
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
+/** The figures are Fredoka, which has no tabular digits; columns of amounts stay Rubik with tnum. */
 class AppTypeNumberCompactTest {
 
     @Test
-    fun numberCompact_is28SpTabularAtTheNumberLineHeightRatio() {
+    fun numberCompact_is28SpAtTheNumberLineHeightRatio() {
         val number = AppType.number
         val compact = AppType.numberCompact
         assertEquals(28.sp, compact.fontSize)
         assertEquals(33.6.sp, compact.lineHeight)
-        assertEquals("tnum", compact.fontFeatureSettings)
         assertEquals(number.fontFeatureSettings, compact.fontFeatureSettings)
         assertEquals(FontWeight.Medium, compact.fontWeight)
         assertEquals(number.fontFamily, compact.fontFamily)

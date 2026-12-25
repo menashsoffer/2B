@@ -3,6 +3,7 @@ package com.menash.myself.core.designsystem.component.charts
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import com.menash.myself.core.designsystem.theme.LiquidColors
 import com.menash.myself.core.designsystem.theme.appColors
 
 /**
@@ -17,7 +18,7 @@ fun ChartTone.color(): Color {
     val colors = MaterialTheme.appColors
     return when (this) {
         ChartTone.Accent -> colors.accent
-        ChartTone.Strong -> colors.accentStrong
+        ChartTone.Strong -> LiquidColors.bottom
         ChartTone.Soft -> colors.accentSoft
         ChartTone.Warning -> colors.warning
         ChartTone.Danger -> colors.danger

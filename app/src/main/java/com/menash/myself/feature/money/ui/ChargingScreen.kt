@@ -26,6 +26,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -195,7 +196,11 @@ fun ChargeForm(
             label = stringResource(R.string.charging_field_place),
             modifier = Modifier.testTag("charging_field_place"),
         )
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s8), verticalArrangement = Arrangement.spacedBy(Spacing.s8)) {
+        FlowRow(
+            itemVerticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(Spacing.s8),
+            verticalArrangement = Arrangement.spacedBy(Spacing.s8),
+        ) {
             val date = draft.date
             Chip(text = date?.format(dayFormat) ?: stringResource(R.string.charging_no_date), variant = ChipVariant.Success)
             if (date != null) Chip(text = stringResource(R.string.tithe_day_back), onClick = { onChange { it.copy(date = date.minusDays(1)) } })
