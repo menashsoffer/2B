@@ -4,7 +4,6 @@ import com.google.firebase.firestore.DocumentId
 import com.google.firebase.firestore.ServerTimestamp
 import com.google.firebase.Timestamp
 
-/** The households/{hid} document as Firestore stores it. */
 data class Household(
     @DocumentId val id: String = "",
     val name: String = "הבית שלנו",

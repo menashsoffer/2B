@@ -118,6 +118,13 @@ class HomeMoneyHeroTest {
     }
 
     @Test
+    fun factory_createsTheHomeViewModel() {
+        val vm = HomeViewModel.factory(DefaultErrorReporter(), FakeMoneyRepository(MoneySamples.filled),
+            MutableStateFlow(MoneySamples.rate), { MoneySamples.today }).create(HomeViewModel::class.java)
+        org.junit.Assert.assertNotNull(vm.uiState)
+    }
+
+    @Test
     fun heroLeadsWithLeftForCurrentAndShowsSteps() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         var tapped: com.menash.myself.feature.money.MonthTask? = null

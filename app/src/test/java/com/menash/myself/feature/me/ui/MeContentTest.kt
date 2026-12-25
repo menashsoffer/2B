@@ -8,7 +8,9 @@ import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
 import com.menash.myself.core.data.repository.ExchangeRateRepository
 import com.menash.myself.core.data.repository.HebcalRepository
 import com.menash.myself.core.designsystem.theme.MyApplicationTheme
@@ -152,6 +154,45 @@ class MeContentTest {
         assertEquals(emptyList<Double?>(), rateRepo.manualRateCalls)
         assertEquals(0, rateRepo.clearManualRateCalls)
         assertEquals(0, hebcalRepo.selectCityCalls)
+    }
+
+    @Test
+    fun versionLongPress_opensTheDesignGallery() {
+        composeRule.setContent {
+            MyApplicationTheme {
+                MeScreen(
+                    session = null,
+                    onRequestSignIn = {},
+                    onSignedOut = {},
+                    onOpenHousehold = {},
+                    exchangeRateRepository = FakeExchangeRateRepository(null),
+                    hebcalRepository = FakeHebcalRepository(),
+                    dialogsInWindow = false,
+                )
+            }
+        }
+        composeRule.onNodeWithTag("me_version_line").performTouchInput { longClick() }
+        composeRule.onNodeWithTag("gallery_design_system").assertExists()
+    }
+
+    @Test
+    fun preferencesVersionLongPress_opensTheDesignGallery() {
+        composeRule.setContent {
+            MyApplicationTheme {
+                MeScreen(
+                    session = null,
+                    onRequestSignIn = {},
+                    onSignedOut = {},
+                    onOpenHousehold = {},
+                    exchangeRateRepository = FakeExchangeRateRepository(null),
+                    hebcalRepository = FakeHebcalRepository(),
+                    dialogsInWindow = false,
+                )
+            }
+        }
+        composeRule.onNodeWithTag("account_settings").performClick()
+        composeRule.onNodeWithTag("settings_version_line").performTouchInput { longClick() }
+        composeRule.onNodeWithTag("gallery_design_system").assertExists()
     }
 
     @Test
