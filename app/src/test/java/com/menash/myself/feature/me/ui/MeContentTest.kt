@@ -12,18 +12,14 @@ import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import com.menash.myself.core.data.repository.ExchangeRateRepository
-import com.menash.myself.core.data.repository.HebcalRepository
 import com.menash.myself.core.designsystem.theme.MyApplicationTheme
 import com.menash.myself.core.external.boi.BoiRate
-import com.menash.myself.core.external.hebcal.HebcalData
-import com.menash.myself.core.external.hebcal.IsraeliCity
 import com.menash.myself.feature.settings.ui.SettingsDialog
 import com.menash.myself.testing.DarkQualifiers
 import com.menash.myself.testing.LightQualifiers
 import com.menash.myself.testing.SampleName
 import com.menash.myself.testing.captureR2Screen
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.yield
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -93,7 +89,6 @@ class MeContentTest {
                 isManualOverride = true,
             ),
         )
-        val hebcalRepo = FakeHebcalRepository()
 
         composeRule.setContent {
             MyApplicationTheme {
@@ -103,7 +98,6 @@ class MeContentTest {
                     onSignedOut = {},
                     onOpenHousehold = {},
                     exchangeRateRepository = rateRepo,
-                    hebcalRepository = hebcalRepo,
                     dialogsInWindow = false,
                 )
             }
@@ -134,7 +128,6 @@ class MeContentTest {
                 isManualOverride = true,
             ),
         )
-        val hebcalRepo = FakeHebcalRepository()
         composeRule.setContent {
             MyApplicationTheme {
                 MeScreen(
@@ -143,7 +136,6 @@ class MeContentTest {
                     onSignedOut = {},
                     onOpenHousehold = {},
                     exchangeRateRepository = rateRepo,
-                    hebcalRepository = hebcalRepo,
                     dialogsInWindow = false,
                 )
             }
@@ -153,7 +145,6 @@ class MeContentTest {
         composeRule.waitForIdle()
         assertEquals(emptyList<Double?>(), rateRepo.manualRateCalls)
         assertEquals(0, rateRepo.clearManualRateCalls)
-        assertEquals(0, hebcalRepo.selectCityCalls)
     }
 
     @Test
@@ -166,7 +157,6 @@ class MeContentTest {
                     onSignedOut = {},
                     onOpenHousehold = {},
                     exchangeRateRepository = FakeExchangeRateRepository(null),
-                    hebcalRepository = FakeHebcalRepository(),
                     dialogsInWindow = false,
                 )
             }
@@ -185,7 +175,6 @@ class MeContentTest {
                     onSignedOut = {},
                     onOpenHousehold = {},
                     exchangeRateRepository = FakeExchangeRateRepository(null),
-                    hebcalRepository = FakeHebcalRepository(),
                     dialogsInWindow = false,
                 )
             }
@@ -206,7 +195,6 @@ class MeContentTest {
                 isManualOverride = true,
             ),
         )
-        val hebcalRepo = FakeHebcalRepository()
         val restorationTester = StateRestorationTester(composeRule)
 
         restorationTester.setContent {
@@ -217,7 +205,6 @@ class MeContentTest {
                     onSignedOut = {},
                     onOpenHousehold = {},
                     exchangeRateRepository = rateRepo,
-                    hebcalRepository = hebcalRepo,
                     dialogsInWindow = false,
                 )
             }
@@ -275,7 +262,6 @@ private fun PreferencesShot() {
                 isManualOverride = false,
             ),
         ),
-        hebcalRepository = FakeHebcalRepository(),
         inDialogWindow = false,
     )
 }
@@ -308,12 +294,4 @@ private class FakeExchangeRateRepository(initial: BoiRate?) : ExchangeRateReposi
 
     override suspend fun fetchHistoricalRate(date: LocalDate): Result<BoiRate> =
         Result.failure(UnsupportedOperationException())
-}
-
-private class FakeHebcalRepository : HebcalRepository {
-    override val hebcalDataFlow: StateFlow<HebcalData?> = MutableStateFlow(null)
-    override val selectedCityFlow: StateFlow<IsraeliCity?> = MutableStateFlow(null)
-    var selectCityCalls = 0
-    override suspend fun selectCity(city: IsraeliCity) { selectCityCalls++ }
-    override suspend fun refreshDataIfNeeded(): Result<HebcalData?> = Result.success(null)
 }

@@ -10,19 +10,16 @@
 - **מנועים בלי מסך**: סיכום שנה (`YearSummary*.kt`), כיול תכנון (`PlanCalibration*.kt`) ו-`reconcileCards` (`importer/ImportMerge.kt`) נבדקים, אבל אף מסך עוד לא קורא להם.
 - **ייבוא**: אין דוגמה אמיתית של "תשלום N מתוך M"; סך השורה של כאל אולי משמיט שורות מט"ח. מקור: `docs/money/IMPORT.md`, "Not verified yet".
 
-## 2. בנק ישראל ו-Hebcal
+## 2. בנק ישראל
 
 מקור: `docs/BACKLOG_STEP8.md` (אוחד לכאן ב-31/10).
 
 - להסיר את ברירות המחדל של `BoiRate.rate` / `rateDate` (0.0 ו"היום").
-- `SettingsDialog` מחזיק `DropdownMenu` כפול לבחירת עיר; צריך להשתמש ב-`CityPickerDialog`.
 - `ErrorMapper` צריך להחזיר `@StringRes` ולסווג שגיאות רשת לפי סוג החריגה בלבד.
-- חיפוש עיר חי ב-Hebcal (היום 14 ערים קבועות).
 - `MainViewModel`: לטפל ב-`Result` של הרענון בהפעלה במקום `runCatching`.
 - הצגת השער עם 4 ספרות אחרי הנקודה ובידוד bidi.
-- דגימות API אמיתיות מוקלטות (BOI אחרון, BOI חלון, Hebcal).
-- לתעד ב-`RULES.md`: לוח העבודה של ה-worker, חלון 10 הימים בלי fallback, Hebcal `d=on`.
-- אזהרת KSP "ApplicationManager.getApplication() is null" בכל build ב-CI, לא קטלנית (https://github.com/google/ksp/issues/2763).
+- דגימות API אמיתיות מוקלטות (BOI אחרון, BOI חלון).
+- לתעד ב-`RULES.md`: לוח העבודה של ה-worker, חלון 10 הימים בלי fallback.
 - **חגים וערבי חג**: `BoiStalenessPolicy` ו-`BoiSyncWorker` לא מכירים את לוח החגים. כל שני–חמישי משתמש ב-15:30/15:45, כל שישי ב-12:30/12:45; חג באמצע השבוע נחשב יום פרסום, וערב חג לא עובר לשעון של שישי. בחלון `2026-09-01..2026-10-26` היו פערים ב-2026-09-11 (שישי) וב-2026-09-21 (שני) שלא אומתו מול לוח חגים.
 
 ## 3. חוב קוד (מתוך סקירת בריאות הקוד, 31/10)
@@ -31,7 +28,6 @@
 - כ-30 מחרוזות (משק בית, העדפות) עדיין נקראות `ui_str_NNN` בלי שם עם משמעות.
 - חוקי הכסף בודקים מפות ורשימות מקוננות (היסטוריית סכומים, מפות החודש הסגור, שדות הרכב) רק לפי סוג וגודל, לא כל ערך בפנים.
 - הבדיקה של מסמכים קיימים (`tools/check-money-docs.js`) לא מבחינה בין 5 ל-5.0, כי ה-Admin SDK קורא את שניהם כמספר.
-- Room משמש רק לשורת הגדרות אחת (`app_settings`: `usdToIlsRate` שאף מסך לא קורא, ותאריך גיבוי היסטורי). אפשרות הגיבוי המקומית הוסרה כי לא כללה נתוני כסף.
 - בדיקות שקוראות קוד מקור (`ShellAndViewModelGuardsTest`, `LayerBoundariesTest`, `NightBlueGuardTest`) תלויות בנתיבי קבצים, ונשברות כשמזיזים קבצים.
 
 - Money sub-screen headers currently scroll with their content; a pinned header is planned for a later UX batch.

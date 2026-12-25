@@ -7,7 +7,6 @@ plugins {
   alias(libs.plugins.kover)
   alias(libs.plugins.android.application)
   alias(libs.plugins.kotlin.compose)
-  alias(libs.plugins.google.devtools.ksp)
   alias(libs.plugins.google.services)
   alias(libs.plugins.firebase.crashlytics)
   alias(libs.plugins.roborazzi)
@@ -155,8 +154,6 @@ kover {
         classes("*ComposableSingletons*")
         // Dependency factories are generated code.
         classes("*_Factory*")
-        // Room generates implementation classes.
-        classes("*_Impl*")
       }
     }
     // Targets: domain 85% line / 75% branch; import 85% line / 75% branch;
@@ -208,8 +205,6 @@ dependencies {
   implementation(libs.androidx.lifecycle.runtime.ktx)
   implementation(libs.androidx.lifecycle.viewmodel.compose)
   implementation(libs.androidx.navigation.compose)
-  implementation(libs.androidx.room.ktx)
-  implementation(libs.androidx.room.runtime)
   implementation(libs.firebase.firestore)
   implementation(libs.firebase.crashlytics)
 
@@ -237,5 +232,4 @@ dependencies {
   androidTestImplementation(libs.androidx.runner)
   debugImplementation(libs.androidx.compose.ui.test.manifest)
   debugImplementation(libs.androidx.compose.ui.tooling)
-  "ksp"(libs.androidx.room.compiler)
 }
