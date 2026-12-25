@@ -24,6 +24,7 @@ data class MoneyActions(
     val onCloseMonth: () -> Unit = {},
     val onCar: () -> Unit = {},
     val onCharging: () -> Unit = {},
+    val onNow: () -> Unit = {},
     val onPension: () -> Unit = {},
     val onSubscriptions: () -> Unit = {},
     val onPeriod: () -> Unit = {},

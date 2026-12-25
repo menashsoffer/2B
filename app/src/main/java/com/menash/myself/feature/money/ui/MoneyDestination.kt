@@ -9,6 +9,7 @@ sealed class MoneyDestination(val depth: Int) {
     data object Tithe : MoneyDestination(1)
     data object Car : MoneyDestination(1)
     data object Charging : MoneyDestination(1)
+    data object Now : MoneyDestination(1)
     data object Pension : MoneyDestination(1)
     data object Close : MoneyDestination(1)
     data object Subscriptions : MoneyDestination(1)
@@ -34,6 +35,7 @@ data class MoneyOpenFlags(
     val summary: Boolean = false,
     val trend: Boolean = false,
     val charging: Boolean = false,
+    val now: Boolean = false,
 )
 
 fun moneyDestination(flags: MoneyOpenFlags): MoneyDestination = when {
@@ -45,6 +47,7 @@ fun moneyDestination(flags: MoneyOpenFlags): MoneyDestination = when {
     flags.tithe -> MoneyDestination.Tithe
     flags.car -> MoneyDestination.Car
     flags.charging -> MoneyDestination.Charging
+    flags.now -> MoneyDestination.Now
     flags.pension -> MoneyDestination.Pension
     flags.close -> MoneyDestination.Close
     flags.subscriptions -> MoneyDestination.Subscriptions

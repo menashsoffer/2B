@@ -3,6 +3,7 @@ package com.menash.myself.feature.money.ui
 import com.menash.myself.feature.money.CarSheet
 import com.menash.myself.feature.money.CarViewModel
 import com.menash.myself.feature.money.ChargingViewModel
+import com.menash.myself.feature.money.NowViewModel
 import com.menash.myself.feature.money.GoalsViewModel
 import com.menash.myself.feature.money.ImportUi
 import com.menash.myself.feature.money.ImportViewModel
@@ -29,6 +30,7 @@ fun shareBlocked(
     close: MonthCloseViewModel,
     import: ImportViewModel,
     charging: ChargingViewModel,
+    now: NowViewModel? = null,
 ): Boolean {
     val sheets = tithe.ui.value.sheets
     return shareBlocked(
@@ -44,7 +46,7 @@ fun shareBlocked(
         },
         closeBalances = close.ui.value.blocksShare(),
         importWork = import.ui.value.blocksShare(),
-        chargeEditor = charging.ui.value.editor?.dirty == true,
+        chargeEditor = charging.ui.value.editor?.dirty == true || now?.ui?.value?.editor?.dirty == true,
     )
 }
 
@@ -58,9 +60,10 @@ fun shareBlockedFlow(
     close: MonthCloseViewModel,
     import: ImportViewModel,
     charging: ChargingViewModel,
+    now: NowViewModel? = null,
 ): Flow<Boolean> = combine(
-    listOf<Flow<Any?>>(month.editor, goals.ui, tithe.ui, pension.ui, car.ui, close.ui, import.ui, charging.ui),
-) { shareBlocked(month, goals, tithe, pension, car, close, import, charging) }.distinctUntilChanged()
+    listOfNotNull<Flow<Any?>>(month.editor, goals.ui, tithe.ui, pension.ui, car.ui, close.ui, import.ui, charging.ui, now?.ui),
+) { shareBlocked(month, goals, tithe, pension, car, close, import, charging, now) }.distinctUntilChanged()
 
 fun shareBlocked(
     monthDirty: Boolean,

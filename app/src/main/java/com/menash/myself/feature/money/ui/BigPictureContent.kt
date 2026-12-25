@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AccountBalance
 import androidx.compose.material.icons.outlined.Autorenew
 import androidx.compose.material.icons.outlined.DirectionsCar
 import androidx.compose.material.icons.outlined.EvStation
@@ -39,6 +40,22 @@ import java.time.format.DateTimeFormatter
 fun BigPictureContent(picture: BigPicture, actions: MoneyActions) {
     val colors = MaterialTheme.appColors
     val dateFormat = DateTimeFormatter.ofPattern("d.M.yyyy")
+    MoneySurface(testTag = "money_now") {
+        val now = picture.now.status
+        AmountRow(
+            title = stringResource(R.string.now_entry),
+            detail = if (now == null) {
+                stringResource(R.string.now_entry_start)
+            } else {
+                stringResource(R.string.now_entry_detail, now.oldestAsOf.format(dateFormat), formatMoney(now.monthlyInterest))
+            },
+            amount = now?.let { formatMoney(it.balance) },
+            amountColor = if (now != null && now.balance.isNegative()) colors.danger else null,
+            action = RowAction.Open(actions.onNow),
+            leadingIcon = Icons.Outlined.AccountBalance,
+            testTag = "money_now_entry",
+        )
+    }
     MoneySurface(testTag = "money_net_worth") {
         Column(
             modifier = Modifier.padding(horizontal = Spacing.s16, vertical = Spacing.s8),

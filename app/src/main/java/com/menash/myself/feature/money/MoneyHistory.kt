@@ -6,6 +6,7 @@ enum class MoneyPlace {
     Tithe,
     Car,
     Charging,
+    Now,
     Pension,
     Subscriptions,
     Period,

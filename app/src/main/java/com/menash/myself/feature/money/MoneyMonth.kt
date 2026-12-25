@@ -96,6 +96,8 @@ data class BigPicture(
     val worth: List<WorthPoint> = emptyList(),
     val averagesFrom: YearMonth? = null,
     val averagesCurrentMonth: YearMonth? = null,
+    /** Today's accounts, overdraft and interest ("עכשיו"). Built against today's month; the view model keeps the current month's. */
+    val now: NowView = NowView(emptyList(), null, null, null),
 )
 
 /** [month] is the month shown; [current] is today's month. The big picture is always today's. */
@@ -174,6 +176,7 @@ fun buildMoneyMonth(
             totalWorth = totalWorth(liquidWorth, pension),
             flows = monthFlows(data.closedMonths, transactions, memory, data.categories, YearMonth.from(today)),
             worth = worthHistory(data.closedMonths, liquidWorth, YearMonth.from(today)),
+            now = buildNowView(data.bankAccounts, data.items.debts, view.takeIf { month == YearMonth.from(today) }, today),
         ),
     )
 }
