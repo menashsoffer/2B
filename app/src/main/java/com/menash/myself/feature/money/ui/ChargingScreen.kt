@@ -162,7 +162,7 @@ fun ChargeForm(
                 places.forEach { place ->
                     Chip(
                         text = place.name,
-                        variant = if (draft.place == place.name) ChipVariant.Success else ChipVariant.Default,
+                        variant = if (draft.place == place.name) ChipVariant.Selected else ChipVariant.Default,
                         onClick = { onChange { it.copy(place = place.name, price = place.price) } },
                     )
                 }

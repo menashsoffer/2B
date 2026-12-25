@@ -61,7 +61,7 @@ class HomeContentScreenshotTest {
 
     @Test
     fun homeRelease_light_font10() {
-        org.junit.Assert.assertEquals(listOf("home", "money", "me"),
+        org.junit.Assert.assertEquals(listOf("home", "money", "hours", "me"),
             com.menash.myself.shell.shellTabsFor(false).map { it.route })
         composeRule.captureR2Screen(darkTheme = false, fontScale = 1.0f) {
             HomeContent(

@@ -1,6 +1,7 @@
 package com.menash.myself.feature.hours
 
 import com.menash.myself.feature.hours.domain.DayType
+import com.menash.myself.feature.hours.domain.HoursSettings
 import com.menash.myself.feature.hours.domain.Punch
 import com.menash.myself.feature.hours.domain.WorkDay
 import org.junit.Assert.assertEquals
@@ -8,6 +9,7 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 import java.time.LocalDate
 import java.time.LocalTime
+import java.time.YearMonth
 
 class HoursDraftTest {
     private val today = LocalDate.of(2026, 12, 23)
@@ -55,6 +57,23 @@ class HoursDraftTest {
         assertEquals(510, typed.manualMinutes)
         assertEquals("8:30", dayDraftOf(today, typed).total)
         assertEquals(listOf(PunchDraft()), dayDraftOf(today, null).punches)
+    }
+
+    @Test
+    fun settings_comeBackAsTyped_andBadOnesAreRefused() {
+        val month = YearMonth.of(2026, 12)
+        val base = HoursSettings(monthlyTargets = mapOf(month to 9_000, month.plusMonths(1) to 60))
+        val draft = settingsDraftOf(base, month)
+        assertEquals("150:00", draft.monthTarget)
+        assertEquals(base, buildSettings(draft, base, month))
+        val cleared = buildSettings(draft.copy(monthTarget = "", breakMinutes = "30", annual = "2100"), base, month)!!
+        assertEquals(mapOf(month.plusMonths(1) to 60), cleared.monthlyTargets)
+        assertEquals(30, cleared.breakMinutes)
+        assertEquals(2_100 * 60, cleared.annualMinutes)
+        listOf(
+            draft.copy(monthTarget = "0"), draft.copy(annual = ""), draft.copy(daily = "0"), draft.copy(daily = "25"),
+            draft.copy(breakMinutes = "x"), draft.copy(quota = "1:70"), draft.copy(from = "x"), draft.copy(from = "20:00"),
+        ).forEach { assertNull(it.toString(), buildSettings(it, base, month)) }
     }
 
     @Test

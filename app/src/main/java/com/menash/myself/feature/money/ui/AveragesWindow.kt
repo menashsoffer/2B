@@ -31,9 +31,9 @@ fun AveragesWindowPicker(from: YearMonth?, current: YearMonth, onChange: (YearMo
     Text(averagesWindowCaption(from), style = AppType.caption, color = MaterialTheme.appColors.textSecondary,
         modifier = Modifier.testTag("averages_caption"))
     FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s8), verticalArrangement = Arrangement.spacedBy(Spacing.s8)) {
-        Chip(text = stringResource(R.string.averages_twelve_choice), variant = if (from == null) ChipVariant.Success else ChipVariant.Default,
+        Chip(text = stringResource(R.string.averages_twelve_choice), variant = if (from == null) ChipVariant.Selected else ChipVariant.Default,
             onClick = { onChange(null) }, modifier = Modifier.testTag("averages_twelve"))
-        Chip(text = stringResource(R.string.averages_month_choice), variant = if (from != null) ChipVariant.Success else ChipVariant.Default,
+        Chip(text = stringResource(R.string.averages_month_choice), variant = if (from != null) ChipVariant.Selected else ChipVariant.Default,
             onClick = { if (from == null) onChange(current.minusMonths(12)) }, modifier = Modifier.testTag("averages_choose_month"))
         if (from != null) {
             Chip(text = hebrewMonthYear(from), variant = ChipVariant.Success)

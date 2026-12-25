@@ -60,4 +60,14 @@
     <string name="hours_error_length">מספר שעות לא ברור. אפשר לכתוב 8:30</string>
     <string name="hours_error_empty">צריך כניסה ויציאה, או סך שעות</string>
     <string name="hours_error_changed">היום הזה עודכן בינתיים ממקום אחר. שמירה נוספת תחליף את העדכון ההוא.</string>
+    <string name="hours_settings">הגדרות השעות</string>
+    <string name="hours_settings_detail">יעד מהתלוש, תקן יומי, הפסקה ומכסת שעות נוספות</string>
+    <string name="hours_settings_month">היעד של %1$s לפי התלוש (ריק: לפי החישוב)</string>
+    <string name="hours_settings_annual">תקן שנתי בשעות</string>
+    <string name="hours_settings_daily">שעות ביום רגיל</string>
+    <string name="hours_settings_break">הפסקה בדקות, שיורדת מכל יום</string>
+    <string name="hours_settings_quota">מכסת שעות נוספות בחודש</string>
+    <string name="hours_settings_from">נספר משעה</string>
+    <string name="hours_settings_to">ועד שעה</string>
+    <string name="hours_settings_error">אחד השדות לא ברור. שעות כותבים 173 או 173:20</string>
 </resources>

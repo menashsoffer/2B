@@ -55,9 +55,10 @@ fun HoursScreen() {
     val ui by viewModel.ui.collectAsStateWithLifecycle()
     HoursContent(
         ui = ui,
-        actions = HoursActions(onMonth = viewModel::moveMonth, onClock = viewModel::clock, onDay = viewModel::edit, onUndo = viewModel::undo),
+        actions = HoursActions(onMonth = viewModel::moveMonth, onClock = viewModel::clock, onDay = viewModel::edit, onUndo = viewModel::undo, onSettings = viewModel::editSettings),
     )
     ui.editor?.let { DaySheet(it, viewModel) }
+    ui.settings?.let { SettingsSheet(it, viewModel) }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -108,7 +109,7 @@ fun DayForm(editor: DayEditor, onChange: ((DayDraft) -> DayDraft) -> Unit, onSav
             DayType.entries.forEach { type ->
                 Chip(
                     text = stringResource(typeLabel(type)),
-                    variant = if (draft.type == type) ChipVariant.Success else ChipVariant.Default,
+                    variant = if (draft.type == type) ChipVariant.Selected else ChipVariant.Default,
                     onClick = { onChange { it.copy(type = type) } },
                     modifier = Modifier.testTag("hours_type_${type.name}"),
                 )
@@ -177,7 +178,7 @@ private fun WorkFields(draft: DayDraft, onChange: ((DayDraft) -> DayDraft) -> Un
     if (fast) {
         Chip(
             text = stringResource(R.string.hours_short_fast),
-            variant = if (draft.shortFast) ChipVariant.Success else ChipVariant.Default,
+            variant = if (draft.shortFast) ChipVariant.Selected else ChipVariant.Default,
             onClick = { onChange { it.copy(shortFast = !it.shortFast) } },
             modifier = Modifier.testTag("hours_short_fast"),
         )

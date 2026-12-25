@@ -61,6 +61,7 @@ data class HoursUi(
     val clockBusy: Boolean = false,
     val claude: List<ClaudeUpdate> = emptyList(),
     val editor: DayEditor? = null,
+    val settings: SettingsEditor? = null,
 ) {
     val isCurrentMonth: Boolean get() = month?.month == YearMonth.from(today)
 }
@@ -80,10 +81,11 @@ class HoursViewModel(
     /** Null follows the calendar, so the screen moves on by itself when a month ends. */
     private val picked = MutableStateFlow<YearMonth?>(null)
     private val editor = MutableStateFlow<DayEditor?>(null)
+    private val settings = MutableStateFlow<SettingsEditor?>(null)
     private val clockBusy = MutableStateFlow(false)
     private val data: StateFlow<HoursData> = hours.observe().stateIn(viewModelScope, SharingStarted.Eagerly, HoursData())
 
-    val ui: StateFlow<HoursUi> = combine(data, picked, editor, days, clockBusy) { data, month, editor, day, busy ->
+    val ui: StateFlow<HoursUi> = combine(data, picked, combine(editor, settings, ::Pair), days, clockBusy) { data, month, (editor, settings), day, busy ->
         HoursUi(
             signedIn = data.signedIn,
             ready = data.ready,
@@ -95,6 +97,7 @@ class HoursViewModel(
             claude = data.updates.filter { it.source == HoursSource.CLAUDE && !it.undone }.take(SHOWN_UPDATES)
                 .map { ClaudeUpdate(it, planUndo(it, data.days[it.date]) is UndoPlan.Restore) },
             editor = editor,
+            settings = settings,
         )
     }.stateIn(viewModelScope, SharingStarted.Eagerly, HoursUi())
 
@@ -148,6 +151,35 @@ class HoursViewModel(
 
     fun dismiss() {
         if (editor.value?.saving != true) editor.value = null
+    }
+
+    fun editSettings() {
+        val month = ui.value.month?.month ?: return
+        settings.value = SettingsEditor(month, settingsDraftOf(data.value.settings, month))
+    }
+
+    fun updateSettings(transform: (SettingsDraft) -> SettingsDraft) {
+        settings.update { if (it == null || it.saving) it else it.copy(draft = transform(it.draft), invalid = false) }
+    }
+
+    fun saveSettings() {
+        val current = settings.value?.takeUnless { it.saving } ?: return
+        val built = buildSettings(current.draft, data.value.settings, current.month)
+        if (built == null) {
+            settings.value = current.copy(invalid = true)
+            return
+        }
+        settings.value = current.copy(saving = true, saveError = null)
+        safeLaunch("saveHoursSettings", onError = { error ->
+            settings.update { it?.copy(saving = false, saveError = ErrorMapper.toFriendlyMessage(error)) }
+        }, reportError = false) {
+            send { hours.saveSettings(built) }
+            settings.value = null
+        }
+    }
+
+    fun dismissSettings() {
+        if (settings.value?.saving != true) settings.value = null
     }
 
     fun undo(update: HoursUpdate) {

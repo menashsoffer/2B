@@ -38,7 +38,7 @@ fun dayDraftOf(date: LocalDate, day: WorkDay?): DayDraft = if (day == null) DayD
     shortFast = day.shortFast,
 )
 
-private fun typedMinutes(minutes: Int): String = "%d:%02d".format(java.util.Locale.ROOT, minutes / 60, minutes % 60)
+internal fun typedMinutes(minutes: Int): String = "%d:%02d".format(java.util.Locale.ROOT, minutes / 60, minutes % 60)
 
 private val typed = Regex("""(\d{1,2})(?::?(\d{2}))?""")
 
@@ -49,7 +49,7 @@ internal fun parseMinutes(text: String): Int? {
     return if (rest > 59) null else (hours.toInt() * 60 + rest).takeIf { it <= 24 * 60 }
 }
 
-private fun parseTime(text: String): LocalTime? = parseMinutes(text)?.takeIf { it < 24 * 60 }?.let { LocalTime.of(it / 60, it % 60) }
+internal fun parseTime(text: String): LocalTime? = parseMinutes(text)?.takeIf { it < 24 * 60 }?.let { LocalTime.of(it / 60, it % 60) }
 
 /** Only a work day keeps its hours; an exit may be missing only today, on the last entry. */
 fun buildDay(draft: DayDraft, today: LocalDate): DayResult {

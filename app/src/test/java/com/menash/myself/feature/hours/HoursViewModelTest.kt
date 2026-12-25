@@ -7,6 +7,7 @@ import com.menash.myself.feature.hours.data.HoursSource
 import com.menash.myself.feature.hours.data.HoursUpdate
 import com.menash.myself.feature.hours.data.UndoPlan
 import com.menash.myself.feature.hours.domain.DayType
+import com.menash.myself.feature.hours.domain.HoursSettings
 import com.menash.myself.feature.hours.domain.Punch
 import com.menash.myself.feature.hours.domain.WorkDay
 import kotlinx.coroutines.Dispatchers
@@ -34,6 +35,10 @@ private class FakeHoursRepository(data: HoursData) : HoursRepository {
     var fail = false
     override fun observe() = state
     override suspend fun write(update: HoursUpdate) = put(update, update.after)
+    override suspend fun saveSettings(settings: HoursSettings) {
+        if (fail) error("offline")
+        state.update { it.copy(settings = settings) }
+    }
     override suspend fun undo(plan: UndoPlan.Restore) = put(plan.original, plan.restore)
     private fun put(log: HoursUpdate, day: WorkDay?) {
         if (fail) error("offline")
@@ -157,6 +162,28 @@ class HoursViewModelTest {
         assertFalse(vm.ui.value.editor!!.saving)
         vm.clock()
         assertFalse(vm.ui.value.clockBusy)
+    }
+
+    @Test
+    fun settings_areSaved_andMoveTheTarget() {
+        val repo = FakeHoursRepository(HoursData(ready = true))
+        val vm = viewModel(repo)
+        vm.editSettings()
+        vm.updateSettings { it.copy(monthTarget = "x") }
+        vm.saveSettings()
+        assertTrue(vm.ui.value.settings!!.invalid)
+        vm.updateSettings { it.copy(monthTarget = "150:30") }
+        repo.fail = true
+        vm.saveSettings()
+        assertNotNull(vm.ui.value.settings!!.saveError)
+        repo.fail = false
+        vm.saveSettings()
+        assertNull(vm.ui.value.settings)
+        assertEquals(9_030.0, vm.ui.value.month!!.target, 0.001)
+        vm.editSettings()
+        assertEquals("150:30", vm.ui.value.settings!!.draft.monthTarget)
+        vm.dismissSettings()
+        assertNull(vm.ui.value.settings)
     }
 
     @Test

@@ -38,6 +38,9 @@ enum class ChipVariant {
     Default,
     Success,
     Warning,
+
+    /** The picked one of several chips. Filled, so it never looks like the others. */
+    Selected,
 }
 
 @Composable
@@ -63,6 +66,10 @@ fun Chip(
         ChipVariant.Warning -> {
             background = colors.warningSoft
             content = colors.warning
+        }
+        ChipVariant.Selected -> {
+            background = colors.accent
+            content = colors.onAccent
         }
     }
     val visualModifier = Modifier

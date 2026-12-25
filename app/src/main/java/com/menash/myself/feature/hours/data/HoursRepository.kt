@@ -22,6 +22,8 @@ interface HoursRepository {
     /** Writes the update's day and the update itself together, so the log can never miss a write. */
     suspend fun write(update: HoursUpdate)
 
+    suspend fun saveSettings(settings: HoursSettings)
+
     /** Puts the day back and marks the update undone, in one write. */
     suspend fun undo(plan: UndoPlan.Restore)
 }

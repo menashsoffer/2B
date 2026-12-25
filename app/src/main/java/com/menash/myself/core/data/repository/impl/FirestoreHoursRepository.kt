@@ -1,5 +1,6 @@
 package com.menash.myself.core.data.repository.impl
 
+import com.google.android.gms.tasks.Task
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.auth
@@ -76,13 +77,22 @@ class FirestoreHoursRepository(private val db: () -> FirebaseFirestore) : HoursR
 
     /** The day and its log line go in one batch, so neither exists without the other. */
     private suspend fun commit(action: String, log: HoursUpdate, day: WorkDay?) {
-        try {
-            val uid = requireUid()
+        attempt(action) { uid ->
             val batch = db().batch()
             val target = items(uid, HoursDocuments.DAYS).document(dayId(log.date))
             if (day == null) batch.delete(target) else batch.set(target, HoursDocuments.encode(day))
             batch.set(items(uid, HoursDocuments.UPDATES).document(log.id), HoursDocuments.encode(log))
-            awaitFirestoreWrite(batch.commit()) { reportError(action, it) }
+            batch.commit()
+        }
+    }
+
+    override suspend fun saveSettings(settings: HoursSettings) = attempt("saveHoursSettings") { uid ->
+        items(uid, HoursDocuments.SETTINGS).document(HoursDocuments.SETTINGS_ID).set(HoursDocuments.encode(settings))
+    }
+
+    private suspend fun attempt(action: String, write: (uid: String) -> Task<Void>) {
+        try {
+            awaitFirestoreWrite(write(requireUid())) { reportError(action, it) }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {

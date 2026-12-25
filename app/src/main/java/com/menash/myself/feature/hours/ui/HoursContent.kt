@@ -57,6 +57,7 @@ data class HoursActions(
     val onClock: () -> Unit = {},
     val onDay: (LocalDate) -> Unit = {},
     val onUndo: (HoursUpdate) -> Unit = {},
+    val onSettings: () -> Unit = {},
 )
 
 /** "שעות" full screen: the month in a vessel that fills up to its target, the clock, and every day. */
@@ -98,6 +99,14 @@ fun HoursContent(ui: HoursUi, actions: HoursActions, modifier: Modifier = Modifi
         val shown = month.days.filter { it.target > 0 || it.report != null || (it.calendar != null && it.date.dayOfWeek.value !in 5..6) }
         days(R.string.hours_until_today, shown.filter { it.date <= ui.today }.asReversed(), ui.today, actions.onDay)
         days(R.string.hours_later, shown.filter { it.date > ui.today }, ui.today, actions.onDay)
+        item("settings") {
+            MoneySurface {
+                AmountRow(
+                    title = stringResource(R.string.hours_settings), amount = null, detail = stringResource(R.string.hours_settings_detail),
+                    action = RowAction.Open(actions.onSettings), testTag = "hours_settings",
+                )
+            }
+        }
     }
 }
 

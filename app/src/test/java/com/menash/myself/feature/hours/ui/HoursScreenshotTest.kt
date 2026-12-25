@@ -13,6 +13,8 @@ import com.menash.myself.core.designsystem.theme.appColors
 import com.menash.myself.feature.hours.ClaudeUpdate
 import com.menash.myself.feature.hours.DayEditor
 import com.menash.myself.feature.hours.HoursUi
+import com.menash.myself.feature.hours.SettingsEditor
+import com.menash.myself.feature.hours.settingsDraftOf
 import com.menash.myself.feature.hours.data.HoursSource
 import com.menash.myself.feature.hours.data.HoursUpdate
 import com.menash.myself.feature.hours.dayDraftOf
@@ -61,6 +63,12 @@ class HoursScreenshotTest {
     @Test fun hours_font13() = screen(1.3f, filled)
     @Test fun hoursEstimate_font10() = screen(1.0f, HoursUi(ready = true, today = today, month = calculator.month(YearMonth.of(2027, 4), emptyMap(), today)))
     @Test fun hoursSignedOut_font10() = screen(1.0f, HoursUi(signedIn = false, today = today))
+    @Test fun hoursSettings_font10() = composeRule.captureR2Screen(darkTheme = false, fontScale = 1.0f) {
+        val month = YearMonth.of(2026, 12)
+        Box(Modifier.fillMaxSize().background(MaterialTheme.appColors.card)) {
+            SettingsForm(SettingsEditor(month, settingsDraftOf(HoursSettings(), month)), onChange = {}, onSave = {})
+        }
+    }
     @Test fun hoursForm_font10() = form(1.0f)
     @Test fun hoursForm_font13() = form(1.3f)
 
