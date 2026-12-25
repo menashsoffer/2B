@@ -151,14 +151,12 @@ class PaletteGuardTest {
         "java/com/menash/myself/core/auth/SignInScreen.kt",
         "java/com/menash/myself/feature/household/ui/HouseholdCardComponents.kt",
         "java/com/menash/myself/feature/household/ui/HouseholdScreen.kt",
-        "java/com/menash/myself/feature/settings/ui/CityPickerDialog.kt",
         "java/com/menash/myself/feature/settings/ui/SettingsDialog.kt",
     )
 
     private val fontSizeAllowList = setOf(
         "java/com/menash/myself/core/auth/SignInScreen.kt",
         "java/com/menash/myself/feature/household/ui/HouseholdCardComponents.kt",
-        "java/com/menash/myself/feature/settings/ui/CityPickerDialog.kt",
         "java/com/menash/myself/feature/settings/ui/SettingsDialog.kt",
     )
 }
