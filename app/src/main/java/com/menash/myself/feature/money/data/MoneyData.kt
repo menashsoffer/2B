@@ -3,6 +3,7 @@ package com.menash.myself.feature.money.data
 import com.menash.myself.feature.money.CarPlan
 import java.time.YearMonth
 import com.menash.myself.feature.money.domain.Asset
+import com.menash.myself.feature.money.domain.BankAccount
 import com.menash.myself.feature.money.domain.CarCharge
 import com.menash.myself.feature.money.domain.Card
 import com.menash.myself.feature.money.domain.Category
@@ -45,6 +46,8 @@ enum class MoneyCollection(val path: String) {
     PENSION_FUNDS("pensionFunds"),
     /** One document per charge of the electric car. */
     CHARGES("charges"),
+    /** One document per current account (עו"ש). */
+    BANK_ACCOUNTS("bankAccounts"),
 }
 
 /** Everything the money pillar stores for one household. [householdReady] is false while no household is active. */
@@ -68,6 +71,8 @@ data class MoneyData(
     val pensionFunds: List<PensionFund> = emptyList(),
     /** The charging log. It explains the car's cost and is not added to expenses: the card lines already are. */
     val charges: List<CarCharge> = emptyList(),
+    /** Current accounts. [BankAccount.balance] may be negative: below zero is an overdraft. */
+    val bankAccounts: List<BankAccount> = emptyList(),
 )
 
 /** One stored document: an engine value and the collection it lives in. */
@@ -146,6 +151,10 @@ sealed interface MoneyEntry {
     data class ChargeEntry(val value: CarCharge) : MoneyEntry {
         override val id get() = value.id
         override val collection get() = MoneyCollection.CHARGES
+    }
+    data class BankAccountEntry(val value: BankAccount) : MoneyEntry {
+        override val id get() = value.id
+        override val collection get() = MoneyCollection.BANK_ACCOUNTS
     }
     data class CategoryEntry(val value: Category) : MoneyEntry {
         override val id get() = value.id

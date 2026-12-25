@@ -77,6 +77,10 @@ object MoneyFixtures {
         "free" to MoneyEntry.ChargeEntry(MoneySamples.charges[1]),
         "undated-from-sheet" to MoneyEntry.ChargeEntry(MoneySamples.charges[3]),
 
+        "positive" to MoneyEntry.BankAccountEntry(MoneySamples.bankAccounts[0]),
+        "overdraft" to MoneyEntry.BankAccountEntry(MoneySamples.bankAccounts[1]),
+        "over-limit" to MoneyEntry.BankAccountEntry(MoneySamples.bankAccounts[2]),
+
         "no-interest" to MoneyEntry.DebtEntry(MoneySamples.studyLoan),
         "mortgage" to MoneyEntry.DebtEntry(
             MoneySamples.studyLoan.copy(id = "debt-home", balance = big, annualInterestPercent = BigDecimal("4.25"), remainingPayments = 360),
