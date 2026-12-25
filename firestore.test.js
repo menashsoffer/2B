@@ -333,7 +333,7 @@ const FIXTURES_DIR = path.join(__dirname, "firestore-fixtures", "money");
 const MONEY_COLLECTIONS = [
   "cards", "incomes", "fixedExpenses", "subscriptions", "variableBudgets",
   "installments", "periodicBudgets", "debts", "savings", "assets", "categories",
-  "transactions", "merchantMemory", "sourceClosures", "goals", "donations", "tithe", "averagesSettings", "closedMonths", "pensionFunds", "car",
+  "transactions", "merchantMemory", "sourceClosures", "goals", "donations", "tithe", "averagesSettings", "closedMonths", "pensionFunds", "car", "charges",
 ];
 
 function fixtures(collection) {
@@ -404,24 +404,24 @@ const REQUIRED = {
   cards: "name", incomes: "titheRate", fixedExpenses: "klass", subscriptions: "renewalDate", variableBudgets: "amounts",
   installments: "total", periodicBudgets: "categoryId", debts: "creditor", savings: "accumulated", assets: "liquid",
   categories: "klass", goals: "allocated", donations: "submittedForTaxRefund", tithe: "startMonth", closedMonths: "closedOn",
-  car: "fields", pensionFunds: "feeOnBalance", transactions: "status", merchantMemory: "key", sourceClosures: "closedFrom",
+  car: "fields", pensionFunds: "feeOnBalance", transactions: "status", merchantMemory: "key", sourceClosures: "closedFrom", charges: "kwh",
 };
 // A number field, pushed past its allowed range (agorot beyond ±₪100M, or a day / count / horizon too big).
 const OUT_OF_RANGE = {
   cards: "billingDay", installments: "total", periodicBudgets: "annualAmount", debts: "balance", savings: "accumulated",
   assets: "balance", goals: "amount", donations: "amount", tithe: "opening", closedMonths: "actualIncomes",
-  pensionFunds: "value", transactions: "charge", car: "horizonYears",
+  pensionFunds: "value", transactions: "charge", car: "horizonYears", charges: "parking",
 };
 // A month ("yyyy-MM") or a date ("yyyy-MM-dd") field.
 const MONTH_OR_DATE = {
   installments: "firstMonth", periodicBudgets: "yearStartMonth", savings: "maturity", goals: "targetMonth", tithe: "startMonth",
   subscriptions: "renewalDate", debts: "asOf", assets: "lastUpdated", donations: "date", closedMonths: "closedOn",
-  averagesSettings: "averagesFrom", pensionFunds: "lastUpdated", transactions: "date", sourceClosures: "closedFrom",
+  averagesSettings: "averagesFrom", pensionFunds: "lastUpdated", transactions: "date", sourceClosures: "closedFrom", charges: "date",
 };
 // An enum field and a value the app never writes.
 const ENUM = {
   incomes: "titheRate", fixedExpenses: "frequency", subscriptions: "currency", variableBudgets: "klass", assets: "kind",
-  categories: "klass", pensionFunds: "kind", transactions: "status",
+  categories: "klass", pensionFunds: "kind", transactions: "status", charges: "source",
 };
 
 function wrongType(doc) {
@@ -455,6 +455,16 @@ for (const collection of MONEY_COLLECTIONS) {
     if (ENUM[collection]) await deny("unknown enum", { ...base, [ENUM[collection]]: "HACKED" });
   });
 }
+
+test("Money charges: no negative or unreadable amounts, and the date stays in its year", async () => {
+  await setupHousehold();
+  const ref = moneyDb().collection("charges").doc("charge-1");
+  const base = fixtures("charges").find((c) => "date" in c.doc).doc;
+  await assertFails(ref.set({ ...base, kwh: "-5" }));
+  await assertFails(ref.set({ ...base, pricePerKwh: "1e5" }));
+  await assertFails(ref.set({ ...base, parking: -100 }));
+  await assertFails(ref.set({ ...base, year: base.year + 1 }));
+});
 
 test("Money: settings documents and closed months only under their own ids", async () => {
   await setupHousehold();

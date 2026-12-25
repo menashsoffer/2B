@@ -129,7 +129,9 @@ class FirestoreMoneyRepository(
         val listener = collection(hid, collection).addSnapshotListener { snapshot, error ->
             if (error != null) {
                 reportError("observeMoney:${collection.path}", error)
-                if (failOnError) close(error)
+                // The charging log never blocks the rest of the money, e.g. before its rules are deployed.
+                if (collection == MoneyCollection.CHARGES) trySend(emptyList())
+                else if (failOnError) close(error)
                 return@addSnapshotListener
             }
             val docs = snapshot?.documents?.map { doc -> RawDoc(doc.id, doc.data.orEmpty()) }.orEmpty()
@@ -179,6 +181,7 @@ class FirestoreMoneyRepository(
             closedMonths = entries.filterIsInstance<MoneyEntry.ClosedMonthEntry>().map { it.value }.sortedBy { it.month },
             car = entries.filterIsInstance<MoneyEntry.CarEntry>().firstOrNull()?.value,
             pensionFunds = entries.filterIsInstance<MoneyEntry.PensionFundEntry>().map { it.value },
+            charges = entries.filterIsInstance<MoneyEntry.ChargeEntry>().map { it.value },
         )
     }
 }

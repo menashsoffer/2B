@@ -73,6 +73,10 @@ object MoneyFixtures {
 
         "holidays" to MoneyEntry.PeriodicBudgetEntry(MoneySamples.holidays),
 
+        "with-parking" to MoneyEntry.ChargeEntry(MoneySamples.charges[0]),
+        "free" to MoneyEntry.ChargeEntry(MoneySamples.charges[1]),
+        "undated-from-sheet" to MoneyEntry.ChargeEntry(MoneySamples.charges[3]),
+
         "no-interest" to MoneyEntry.DebtEntry(MoneySamples.studyLoan),
         "mortgage" to MoneyEntry.DebtEntry(
             MoneySamples.studyLoan.copy(id = "debt-home", balance = big, annualInterestPercent = BigDecimal("4.25"), remainingPayments = 360),

@@ -80,7 +80,7 @@ service cloud.firestore {
     function isMoneyCollection(name) {
       return name in ['cards', 'incomes', 'fixedExpenses', 'subscriptions', 'variableBudgets',
                       'installments', 'periodicBudgets', 'debts', 'savings', 'assets', 'categories',
-                      'transactions', 'merchantMemory', 'sourceClosures', 'goals', 'donations', 'tithe', 'averagesSettings', 'closedMonths', 'pensionFunds', 'car'];
+                      'transactions', 'merchantMemory', 'sourceClosures', 'goals', 'donations', 'tithe', 'averagesSettings', 'closedMonths', 'pensionFunds', 'car', 'charges'];
     }
 
     // One validator per money collection, generated from and tested against the app's own writers:
@@ -114,6 +114,11 @@ service cloud.firestore {
 
     function isDecimal(x) {
       return x is string && x.matches('^-?[0-9]{1,9}([.][0-9]{1,12})?$');
+    }
+
+    // A price or a quantity: never negative, below 10,000.
+    function isAmount(x) {
+      return x is string && x.matches('^[0-9]{1,4}([.][0-9]{1,6})?$');
     }
 
     function isIntIn(x, low, high) {
@@ -232,6 +237,15 @@ service cloud.firestore {
              isDate(d.date) && isAgorot(d.amount) && isText(d.organisation, 200) && d.submittedForTaxRefund is bool && optRef(d, 'matchedLineId');
     }
 
+    // One charge of the electric car. "date" is missing on charges from the old spreadsheet.
+    function isValidCharge(d) {
+      return d.keys().hasOnly(['year', 'date', 'order', 'pricePerKwh', 'kwh', 'parking', 'place', 'source', 'v']) &&
+             d.keys().hasAll(['year', 'order', 'pricePerKwh', 'kwh', 'parking', 'place', 'source']) &&
+             isIntIn(d.year, 2000, 2100) && (!('date' in d) || (isDate(d.date) && d.date[0:4] == string(d.year))) &&
+             d.order is int && d.order >= 0 && isAmount(d.pricePerKwh) && isAmount(d.kwh) &&
+             isAgorot(d.parking) && d.parking >= 0 && isText(d.place, 100) && d.source in ['APP', 'SHEET', 'CLAUDE'];
+    }
+
     function isValidTithe(docId, d) {
       return docId == 'settings' &&
              d.keys().hasOnly(['startMonth', 'opening', 'portfolioAssetId', 'depositsBefore', 'fromFirstData', 'v']) &&
@@ -322,6 +336,7 @@ service cloud.firestore {
         (collection == 'closedMonths' && isValidClosedMonth(docId, d)) ||
         (collection == 'car' && isValidCar(docId, d)) ||
         (collection == 'pensionFunds' && isValidPensionFund(d)) ||
+        (collection == 'charges' && isValidCharge(d)) ||
         (collection == 'transactions' && isValidTransaction(d)) ||
         (collection == 'merchantMemory' && isValidMerchantMemory(d)) ||
         (collection == 'sourceClosures' && isValidSourceClosure(d))
