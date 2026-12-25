@@ -20,7 +20,7 @@ enum class Coverage {
 }
 
 /**
- * One insurance policy. [insured] are the people it covers, by first name as typed ("מנש", "מורן", "ילד 1").
+ * One insurance policy. [insured] are the people it covers, by first name as typed ("דנה", "יואב", "ילד 1").
  * [monthlyPremium] is today's monthly cost; a yearly policy is entered divided by 12.
  * [renewsOn] is the next renewal or end date, when known. [lastUpdated] is when the details were checked.
  */
