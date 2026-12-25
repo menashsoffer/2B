@@ -27,7 +27,7 @@ jobs:
           java-version: "21"
 
       - name: Install Firebase CLI and packages
-        run: npm install --prefix "${RUNNER_TEMP}/firebase" firebase-tools@14 firebase firebase-admin @firebase/rules-unit-testing
+        run: npm install --prefix "${RUNNER_TEMP}/firebase" firebase-tools@15 firebase firebase-admin @firebase/rules-unit-testing
 
       - name: Check live money documents against these rules
         env:
