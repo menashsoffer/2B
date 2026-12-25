@@ -38,6 +38,8 @@ data class MonthRowItem(val entry: MoneyEntry, val name: String, val monthly: Mo
 
 data class MonthRow(val kind: MonthRowKind, val total: Money, val items: List<MonthRowItem>, val actual: Money? = null, val actualKnown: Boolean = true)
 
+private const val TOP_CATEGORIES = 8
+
 /** One stacked-bar segment; the bar draws segments in proportion to [amount]. */
 data class BarSegment(val kind: MonthRowKind?, val amount: Money)
 
@@ -80,6 +82,11 @@ data class BigPicture(
     val savings: List<MoneyEntry.SavingEntry>,
     /** Stored "האם אפשר?" goals; the entry row says how many. */
     val goalCount: Int = 0,
+    /** The first goal, for its tile. */
+    val goal: com.menash.myself.feature.money.domain.Goal? = null,
+    val subscriptions: SubscriptionsSummary = SubscriptionsSummary(0, null, 0),
+    /** The newest year of car charging; null while none is stored. */
+    val charging: com.menash.myself.feature.money.domain.ChargeYear? = null,
     /** Signed maaser balance (positive is still owed); null until the count has a start month. */
     val titheBalance: Money? = null,
     /** The closed-months average saving; null until a month is closed. */
@@ -130,6 +137,7 @@ fun buildMoneyMonth(
     // a recurring amount created later must not turn an older imported month into a zero plan.
     val items = active.copy(subscriptions = active.subscriptions.filter { it.id !in missingIds })
     val plan = monthPlan(month, items, rate)
+    val usual = usualSpending(transactions, month, memory, data.categories)
     val view = when (plan) {
         // A month whose only items are USD subscriptions without a rate stays a set-up month, with the chip.
         MonthPlan.Empty -> {
@@ -141,7 +149,7 @@ fun buildMoneyMonth(
                     com.menash.myself.feature.money.importer.toTransactions(transactions, memory), rate).categories
                 val unassigned = com.menash.myself.feature.money.domain.sumMoney(lines.lines.filter { it.unassigned }.mapNotNull { it.row.charge })
                 MonthView.ActualOnly(lines.income, lines.spent, unassigned.takeUnless { it.isZero() }, lines.lines.size,
-                    topCategories(actuals, data.categories), data.closedMonths.any { it.month == month })
+                    topCategories(actuals, data.categories, TOP_CATEGORIES, usual), data.closedMonths.any { it.month == month })
             }
         }
         is MonthPlan.Planned -> MonthView.Planned(
@@ -151,7 +159,7 @@ fun buildMoneyMonth(
             bar = bar(plan),
             usdRateMissing = missingUsd.isNotEmpty(),
         ).let { withActuals(it, data.copy(items = items), month, rate, transactions, memory) }
-            .let { it.copy(top = topCategories(it.categoryActuals, data.categories)) }
+            .let { it.copy(top = topCategories(it.categoryActuals, data.categories, TOP_CATEGORIES, usual)) }
             .let { it.copy(status = monthStatus(it, data.closedMonths.lastOrNull { c -> c.month == month }, transactions, month)) }
     }
     val planned = (view as? MonthView.Planned)?.plan
@@ -180,6 +188,9 @@ fun buildMoneyMonth(
             debts = data.items.debts.map { MoneyEntry.DebtEntry(it) },
             savings = data.items.savings.map { MoneyEntry.SavingEntry(it) },
             goalCount = data.goals.size,
+            goal = data.goals.firstOrNull(),
+            subscriptions = subscriptionsView(data, today, rate, transactions, memory).let { SubscriptionsSummary(it.rows.size, it.monthlyTotal, it.unlisted.size) },
+            charging = com.menash.myself.feature.money.domain.chargeYears(data.charges).firstOrNull(),
             titheBalance = titheFromImports(data, month, transactions, memory)?.balance,
             monthlySaving = closed.monthlySaving,
             cushionFromClosed = closedCushion != null,

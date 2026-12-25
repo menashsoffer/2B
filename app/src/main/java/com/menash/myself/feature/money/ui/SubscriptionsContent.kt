@@ -19,6 +19,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import com.menash.myself.R
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import com.menash.myself.core.designsystem.component.GroupTitle
 import com.menash.myself.core.designsystem.component.LoadingState
 import com.menash.myself.core.designsystem.component.ErrorState
 import com.menash.myself.core.designsystem.component.FloatingNavBarDefaults
@@ -78,7 +81,7 @@ fun SubscriptionsContent(ui: SubscriptionsUi, actions: SubscriptionsActions, mod
                             titleStyle = AppType.title,
                         )
                     }
-                    SectionHeader(stringResource(R.string.subs_listed), onAdd = actions.onAdd)
+                    GroupTitle(stringResource(R.string.subs_listed), actionIcon = Icons.Outlined.Add, actionLabel = stringResource(R.string.money_add), actionTag = "subs_add", onAction = actions.onAdd)
                     MoneySurface(testTag = "subs_rows") {
                         if (view.rows.isEmpty()) AmountRow(title = stringResource(R.string.money_none_yet), amount = null)
                         view.rows.forEach { row -> SubscriptionLine(row, actions) }

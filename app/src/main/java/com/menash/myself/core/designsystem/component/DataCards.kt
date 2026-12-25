@@ -59,12 +59,14 @@ fun DataCard(
     background: Color = MaterialTheme.appColors.card,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val place = remember { CardPlace() }
+    val click = onClick?.let { expandingClick(place, it) }
     Column(
         modifier = modifier
             .fillMaxWidth()
             .clip(AppShapes.card)
             .background(background)
-            .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
+            .then(if (click != null) Modifier.placedIn(place).clickable(role = Role.Button, onClick = click) else Modifier)
             .padding(horizontal = 18.dp, vertical = Spacing.s16),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         content = content,

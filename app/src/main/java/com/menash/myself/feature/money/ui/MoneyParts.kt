@@ -3,7 +3,6 @@ package com.menash.myself.feature.money.ui
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -19,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
-import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -37,12 +35,14 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.menash.myself.R
 import com.menash.myself.core.designsystem.component.MoneyFormatter
+import com.menash.myself.core.designsystem.component.quietCurrency
 import com.menash.myself.core.designsystem.theme.AppShapes
 import com.menash.myself.core.designsystem.theme.AppType
 import com.menash.myself.core.designsystem.theme.LiquidColors
@@ -66,7 +66,7 @@ fun hebrewMonthYear(month: YearMonth): String = "${hebrewMonthName(month.month)}
 
 fun formatMoney(money: Money): String = MoneyFormatter.format(money)
 
-/** Card surface of the new screens: radius 20, card colour, one hairline border. */
+/** Card surface for lists of rows. The colour alone separates it from the background. */
 @Composable
 fun MoneySurface(
     modifier: Modifier = Modifier,
@@ -79,7 +79,6 @@ fun MoneySurface(
             .fillMaxWidth()
             .clip(AppShapes.card)
             .background(colors.card)
-            .border(1.dp, colors.cardBorder, AppShapes.card)
             .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
             .padding(vertical = Spacing.s8),
         content = content,
@@ -90,15 +89,15 @@ fun MoneySurface(
 fun SectionTitle(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
-        style = AppType.caption,
-        color = MaterialTheme.appColors.textSecondary,
-        modifier = modifier.padding(start = Spacing.s8, top = Spacing.s8),
+        style = AppType.section,
+        color = MaterialTheme.appColors.textPrimary,
+        modifier = modifier.padding(start = Spacing.s4, top = Spacing.s8).semantics { heading() },
     )
 }
 
 /**
- * What tapping a row does. Every kind has its own mark at the end of the row, so a row that leads
- * somewhere never looks like a row that only shows a number (a row with no action has no mark and no ripple).
+ * What tapping a row does. A row that leads to another screen, or unfolds, has a mark at its end. A row that
+ * opens its own item has none: a pencil on every line of a list hides the numbers.
  */
 sealed interface RowAction {
     val onClick: () -> Unit
@@ -106,7 +105,7 @@ sealed interface RowAction {
     /** Opens another screen or a list: a forward chevron (‹ in Hebrew). */
     class Open(override val onClick: () -> Unit) : RowAction
 
-    /** Opens the edit sheet of this item: a pencil. */
+    /** Opens the edit sheet of this item. */
     class Edit(override val onClick: () -> Unit) : RowAction
 
     /** Shows or hides the rows under this one, in place: a chevron that turns. */
@@ -128,6 +127,7 @@ fun AmountRow(
     detail: String? = null,
     titleStyle: androidx.compose.ui.text.TextStyle = AppType.body,
     amountColor: Color? = null,
+    detailColor: Color? = null,
     action: RowAction? = null,
     onClickLabel: String? = null,
     leadingIcon: ImageVector? = null,
@@ -171,12 +171,12 @@ fun AmountRow(
                 overflow = TextOverflow.Ellipsis,
             )
             if (detail != null) {
-                Text(text = detail, style = AppType.caption, color = colors.textSecondary)
+                Text(text = detail, style = AppType.caption, color = detailColor ?: colors.textSecondary)
             }
         }
         if (amount != null) {
             Text(
-                text = amount,
+                text = quietCurrency(amount, colors.textSecondary),
                 style = titleStyle.tabular(),
                 color = amountColor ?: colors.textPrimary,
             )
@@ -192,14 +192,12 @@ private fun RowActionMark(action: RowAction) {
     when (action) {
         is RowAction.Open -> Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = tint,
             modifier = Modifier.size(20.dp).testTag("row_mark_open"))
-        is RowAction.Edit -> Icon(Icons.Outlined.Edit, contentDescription = null, tint = tint,
-            modifier = Modifier.size(18.dp).testTag("row_mark_edit"))
         is RowAction.Expand -> {
             val rotation = animateFloatAsState(if (action.expanded) 180f else 0f, tween(Motion.duration(Motion.medium), easing = Motion.easing), label = "expand")
             Icon(Icons.Outlined.ExpandMore, contentDescription = null, tint = tint,
                 modifier = Modifier.size(20.dp).rotate(rotation.value).testTag("row_mark_expand"))
         }
-        is RowAction.Choose -> Unit
+        is RowAction.Edit, is RowAction.Choose -> Unit
     }
 }
 

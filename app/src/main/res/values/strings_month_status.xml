@@ -13,5 +13,5 @@
     <string name="status_spent_so_far">הוצאנו עד עכשיו</string>
     <string name="status_no_import">עוד לא יובאו תנועות לחודש הזה</string>
     <string name="status_left_actual">נשאר בפועל</string>
-    <string name="status_closed_on">נסגר ב-%1$s · הכנסה %2$s · הוצאה %3$s</string>
+    <string name="status_closed_day">נסגר ב-%1$s</string>
 </resources>

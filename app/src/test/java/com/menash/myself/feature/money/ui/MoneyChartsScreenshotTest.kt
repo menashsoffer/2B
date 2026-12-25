@@ -95,10 +95,10 @@ class MoneyChartsScreenshotTest {
     @Test @Config(sdk = [36], qualifiers = DarkQualifiers)
     fun monthCharts_dark_font13() = shoot(dark = true, font = 1.3f) { MonthCharts(planned, MoneyActions()) }
 
-    @Test fun bigPictureCharts_light_font10() = shoot(dark = false, font = 1.0f) { BigPictureCharts(picture) }
+    @Test fun bigPictureCharts_light_font10() = shoot(dark = false, font = 1.0f) { HubContent(picture, MoneyActions()) }
 
     @Test @Config(sdk = [36], qualifiers = DarkQualifiers)
-    fun bigPictureCharts_dark_font13() = shoot(dark = true, font = 1.3f) { BigPictureCharts(picture) }
+    fun bigPictureCharts_dark_font13() = shoot(dark = true, font = 1.3f) { HubContent(picture, MoneyActions()) }
 
     @Test
     fun tappingBars_opensTheRightPlaces() {

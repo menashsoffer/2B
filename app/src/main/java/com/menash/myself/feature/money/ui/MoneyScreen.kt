@@ -3,6 +3,7 @@ import android.net.Uri
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.CompositionLocalProvider
+import com.menash.myself.core.designsystem.component.LocalExpandOrigin
 import com.menash.myself.core.designsystem.theme.Motion
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -152,7 +153,7 @@ fun MoneyScreen(modifier: Modifier = Modifier) {
     val blocked = { shareBlocked(viewModel, goalsViewModel, titheViewModel, pensionViewModel, carViewModel, closeViewModel, importViewModel, chargingViewModel, nowViewModel) }
     SharedImportEffect(appContainer.importInbox, blocked, navVms::closeAll, viewModel::dismissEditor, ::importUris, remember { shareBlockedFlow(viewModel, goalsViewModel, titheViewModel, pensionViewModel, carViewModel, closeViewModel, importViewModel, chargingViewModel, nowViewModel) })
 
-    var selectedTab by rememberSaveable { mutableIntStateOf(MoneyTabMonth) }; var expanded by remember { mutableStateOf(emptySet<MonthRowKind>()) }
+    var selectedTab by rememberSaveable { mutableIntStateOf(MoneyTabBigPicture) }; var expanded by remember { mutableStateOf(emptySet<MonthRowKind>()) }
     var picking by remember { mutableStateOf(false) }
 
     var scrollTick by remember { mutableIntStateOf(0) }
@@ -161,17 +162,16 @@ fun MoneyScreen(modifier: Modifier = Modifier) {
         vms = navVms,
         shownMonth = viewModel.shownMonth,
         onRestoreMonth = viewModel::showMonth,
-        onScrollTop = { scrollTick++ },
+        onScrollTop = { selectedTab = MoneyTabBigPicture; scrollTick++ },
         dirty = blocked,
         onDiscard = viewModel::dismissEditor,
     )
-    TabRootBack(enabled = destination == MoneyDestination.Root)
+    TabRootBack(enabled = destination == MoneyDestination.Root && selectedTab == MoneyTabBigPicture)
     val duration = Motion.duration(Motion.medium)
-    val enter = Motion.slideIn(duration)
-    val exit = Motion.slideOut(duration)
+    val origin = LocalExpandOrigin.current
     AnimatedContent(targetState = destination, transitionSpec = {
-        if (targetState.depth > initialState.depth) enter togetherWith Motion.fadeOut(duration)
-        else Motion.fadeIn(duration) togetherWith exit
+        if (targetState.depth > initialState.depth) Motion.growFrom(origin.transform, duration) togetherWith Motion.fadeOut(duration)
+        else Motion.fadeIn(duration) togetherWith Motion.shrinkTo(origin.transform, duration)
     }, label = "money_destination") { displayed ->
         CompositionLocalProvider(LocalMoneyBackActive provides (displayed == destination)) {
     when (displayed) {

@@ -52,9 +52,10 @@ class AmountRowActionTest {
         assertEquals(1, opened)
     }
 
-    @Test fun editRowShowsPencil() {
+    @Test fun editRowIsClickableWithoutAPencil() {
         show(RowAction.Edit {})
-        assertOnlyMark("row_mark_edit")
+        rule.onNodeWithTag("row").assertHasClickAction()
+        assertOnlyMark(null)
     }
 
     @Test fun expandRowShowsTurningChevronAndState() {

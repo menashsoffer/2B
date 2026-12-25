@@ -30,7 +30,8 @@ import androidx.compose.ui.unit.dp
 import com.menash.myself.R
 import com.menash.myself.core.designsystem.component.Chip
 import com.menash.myself.core.designsystem.component.ChipVariant
-import com.menash.myself.core.designsystem.component.ProgressBar
+import com.menash.myself.core.designsystem.component.LevelBar
+import com.menash.myself.core.designsystem.component.MoneyFigure
 import com.menash.myself.core.designsystem.theme.AppType
 import com.menash.myself.core.designsystem.theme.Spacing
 import com.menash.myself.core.designsystem.theme.appColors
@@ -91,15 +92,13 @@ internal fun MonthStatusHeadline(status: MonthStatus, onAddCurrent: () -> Unit =
         when (status) {
             is MonthStatus.Open -> {
                 Caption(stringResource(R.string.status_left_for_current))
-                Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(Spacing.s8)) {
-                    BigAmount(status.leftForCurrent)
-                    Caption(stringResource(R.string.status_of_budget, formatMoney(status.currentBudget)))
-                }
+                BigAmount(status.leftForCurrent)
+                Caption(stringResource(R.string.status_of_budget, formatMoney(status.currentBudget)))
                 UnassignedLine(status.unassigned, onTransactions)
                 val budget = status.currentBudget.agorot
-                val progress = if (budget > 0) status.currentSpent.agorot.toFloat() / budget else 0f
-                ProgressBar(
-                    progress = progress,
+                // What is left, so the liquid drains as the month is spent.
+                LevelBar(
+                    level = if (budget > 0) status.leftForCurrent.agorot.toFloat() / budget else 0f,
                     color = when (status.usage) {
                         UsageLevel.NORMAL -> colors.accent
                         UsageLevel.NEAR -> colors.warning
@@ -129,12 +128,8 @@ internal fun MonthStatusHeadline(status: MonthStatus, onAddCurrent: () -> Unit =
             is MonthStatus.Closed -> {
                 Caption(stringResource(R.string.status_left_actual))
                 BigAmount(status.left)
-                Caption(
-                    stringResource(
-                        R.string.status_closed_on,
-                        status.closedOn.format(closedFormat), formatMoney(status.income), formatMoney(status.expenses),
-                    ),
-                )
+                InAndOut(status.income, status.expenses)
+                Caption(stringResource(R.string.status_closed_day, status.closedOn.format(closedFormat)))
             }
         }
     }
@@ -147,13 +142,7 @@ private fun Caption(text: String) {
 
 @Composable
 private fun BigAmount(amount: Money) {
-    val colors = MaterialTheme.appColors
-    Text(
-        text = formatMoney(amount),
-        style = AppType.number,
-        color = if (amount.isNegative()) colors.danger else colors.textPrimary,
-        modifier = Modifier.testTag("money_status_value"),
-    )
+    MoneyFigure(amount, Modifier.testTag("money_status_value"))
 }
 
 @Composable
