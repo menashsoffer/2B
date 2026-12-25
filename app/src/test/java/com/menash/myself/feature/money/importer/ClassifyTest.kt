@@ -103,6 +103,22 @@ class ClassifyTest {
     }
 
     @Test
+    fun ownAccountLineWithoutTransferWordingStaysOutOfTheBudget() {
+        // The bank names some moves between the household's accounts without "העברה": a deposit, or another bank's name.
+        val bank = parse("hapoalim_oct.xlsx").rows.first()
+        val moneyIn = bank.copy(id = "own-in", description = "בנק אחר דנה לוי", operation = "בנק אחר", charge = Money(-50_000))
+        val moneyOut = bank.copy(id = "own-out", description = "הפקדת פקדון", operation = "הפקדת פקדון", charge = Money(70_000))
+        assertEquals(RowKind.INCOME, classify(moneyIn))
+        assertEquals(RowKind.EXPENSE, classify(moneyOut))
+
+        val memory = ImportMemory(ownTransfers = setOf(moneyIn, moneyOut).map { ImportIds.merchantKey(it.description) }.toSet())
+        val rows = listOf(moneyIn, moneyOut).map { StoredTransaction(it) }
+        assertEquals(listOf(RowKind.OWN_TRANSFER, RowKind.OWN_TRANSFER), rows.map { classify(it.row, memory) })
+        assertTrue(toTransactions(rows, memory).isEmpty())
+        assertEquals(Money.ZERO, actualIncome(rows, YearMonth.from(moneyIn.chargeDate ?: moneyIn.date), memory))
+    }
+
+    @Test
     fun transferCountsUntilMarked() {
         val rows = stored("hapoalim_oct.xlsx")
         assertTrue(toTransactions(rows).any { it.merchant == "העברה ב-bit דנה לוי" })
