@@ -16,6 +16,7 @@ import com.menash.myself.core.designsystem.theme.MyApplicationTheme
 import com.menash.myself.feature.money.CarViewModel
 import com.menash.myself.feature.money.CategoryTrendUi
 import com.menash.myself.feature.money.CategoryTrendViewModel
+import com.menash.myself.feature.money.ChargingViewModel
 import com.menash.myself.feature.money.FakeMoneyRepository
 import com.menash.myself.feature.money.FakeTransactionRepository
 import com.menash.myself.feature.money.GoalsViewModel
@@ -174,5 +175,6 @@ private fun reselectVms(): MoneyNavVms {
         SubscriptionsViewModel(money, transactions, rate, today, error),
         PeriodViewModel(money, rate, today, error),
         ImportViewModel(transactions, money, error),
+        ChargingViewModel(money, today, error),
     )
 }

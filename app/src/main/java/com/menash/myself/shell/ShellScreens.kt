@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import com.menash.myself.core.auth.AuthSession
 import com.menash.myself.core.auth.SignInScreen
 import com.menash.myself.feature.home.ui.HomeScreen
+import com.menash.myself.feature.hours.ui.HoursScreen
 import com.menash.myself.feature.me.ui.MeScreen
 import com.menash.myself.feature.money.ui.MoneyScreen
 
@@ -22,6 +23,7 @@ class ShellScreens(
         onOpenHousehold: () -> Unit,
     ) -> Unit,
     val signIn: @Composable (onSuccess: () -> Unit, onClose: () -> Unit) -> Unit,
+    val hours: @Composable () -> Unit = { HoursScreen() },
 )
 
 fun defaultShellScreens(): ShellScreens = ShellScreens(

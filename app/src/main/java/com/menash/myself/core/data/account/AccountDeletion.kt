@@ -7,12 +7,12 @@ object DeletionCollections {
     val money = listOf(
         "cards", "incomes", "fixedExpenses", "subscriptions", "variableBudgets",
         "installments", "periodicBudgets", "debts", "savings", "assets", "categories",
-        "transactions", "merchantMemory", "sourceClosures", "goals", "donations", "tithe", "averagesSettings", "closedMonths", "pensionFunds", "car",
+        "transactions", "merchantMemory", "sourceClosures", "goals", "donations", "tithe", "averagesSettings", "closedMonths", "pensionFunds", "car", "charges",
     )
     val household = money + listOf("tasks", "dreams", "inbox")
-    // LifeHubRepository.privateCollection + Task/Dream/InboxFirestoreDataSource:
-    // users/{uid}/private/{tasks|dreams|inbox}/items/{id} (including missing parent docs).
-    val privateKinds = listOf("tasks", "dreams", "inbox")
+    // LifeHubRepository.privateCollection + Task/Dream/InboxFirestoreDataSource, and HoursDocuments:
+    // users/{uid}/private/{kind}/items/{id} (including missing parent docs).
+    val privateKinds = listOf("tasks", "dreams", "inbox", "attendance", "attendanceSettings", "hoursUpdates")
 }
 
 data class AccountHousehold(

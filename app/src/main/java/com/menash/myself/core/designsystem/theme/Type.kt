@@ -15,29 +15,40 @@ val Rubik = FontFamily(
     Font(R.font.rubik, FontWeight.Bold),
 )
 
+/** Round and heavy, for titles and large figures. It has no tabular figures, so columns of amounts stay in [Rubik]. */
+val Fredoka = FontFamily(
+    Font(R.font.fredoka_medium, FontWeight.Medium),
+    Font(R.font.fredoka_semibold, FontWeight.SemiBold),
+)
+
 /**
- * Text styles for new screens. [number] and [numberCompact] are card figures with tabular figures.
+ * Text styles for new screens. [hero], [number] and [numberCompact] are large single figures.
  * [numberCompact] keeps [number]'s line-height ratio (48/40).
  */
 object AppType {
+    /** The one figure a liquid vessel holds. */
+    val hero = TextStyle(
+        fontFamily = Fredoka,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 60.sp,
+        lineHeight = 68.sp,
+    )
     val number = TextStyle(
-        fontFamily = Rubik,
+        fontFamily = Fredoka,
         fontWeight = FontWeight.Medium,
         fontSize = 40.sp,
         lineHeight = 48.sp,
-        fontFeatureSettings = "tnum",
     )
 
     /** Half-width metric figure. 28sp, same 1.2 line-height ratio as [number]. */
     val numberCompact = TextStyle(
-        fontFamily = Rubik,
+        fontFamily = Fredoka,
         fontWeight = FontWeight.Medium,
         fontSize = 28.sp,
         lineHeight = 33.6.sp,
-        fontFeatureSettings = "tnum",
     )
     val title = TextStyle(
-        fontFamily = Rubik,
+        fontFamily = Fredoka,
         fontWeight = FontWeight.Medium,
         fontSize = 20.sp,
         lineHeight = 28.sp,
@@ -87,13 +98,13 @@ val AppTypography = materialDefaults.copy(
  */
 object TypographyTokens {
     val HeadlineLarge = TextStyle(
-        fontFamily = Rubik,
-        fontWeight = FontWeight.Bold,
+        fontFamily = Fredoka,
+        fontWeight = FontWeight.SemiBold,
         fontSize = 28.sp,
         lineHeight = 36.sp,
     )
     val HeadlineMedium = TextStyle(
-        fontFamily = Rubik,
+        fontFamily = Fredoka,
         fontWeight = FontWeight.SemiBold,
         fontSize = 22.sp,
         lineHeight = 28.sp,

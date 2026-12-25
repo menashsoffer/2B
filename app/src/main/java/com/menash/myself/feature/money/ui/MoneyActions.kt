@@ -23,6 +23,7 @@ data class MoneyActions(
     val onTithe: () -> Unit = {},
     val onCloseMonth: () -> Unit = {},
     val onCar: () -> Unit = {},
+    val onCharging: () -> Unit = {},
     val onPension: () -> Unit = {},
     val onSubscriptions: () -> Unit = {},
     val onPeriod: () -> Unit = {},

@@ -7,6 +7,7 @@ import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
@@ -88,7 +89,7 @@ private fun ColorScheme.withPaletteSurfaces(roles: Palette): ColorScheme = copy(
     outlineVariant = roles.cardBorder,
     inverseSurface = roles.textPrimary,
     inverseOnSurface = roles.card,
-    scrim = roles.textPrimary.copy(alpha = 0.32f),
+    scrim = Color.Black.copy(alpha = 0.6f),
 )
 
 private val AppMaterialShapes = Shapes(
@@ -104,12 +105,14 @@ fun MyApplicationTheme(
     content: @Composable () -> Unit
 ) {
     val palette = if (darkTheme) ActivePalette.dark else ActivePalette.light
+    // The palette decides, not the phone: a dark family stays dark in light mode.
+    val dark = palette.background.luminance() < 0.5f
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
         LocalAppColors provides palette,
     ) {
         MaterialTheme(
-            colorScheme = palette.toColorScheme(darkTheme),
+            colorScheme = palette.toColorScheme(dark),
             typography = AppTypography,
             shapes = AppMaterialShapes,
             content = content,

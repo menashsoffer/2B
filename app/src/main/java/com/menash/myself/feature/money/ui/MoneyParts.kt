@@ -45,6 +45,7 @@ import com.menash.myself.R
 import com.menash.myself.core.designsystem.component.MoneyFormatter
 import com.menash.myself.core.designsystem.theme.AppShapes
 import com.menash.myself.core.designsystem.theme.AppType
+import com.menash.myself.core.designsystem.theme.LiquidColors
 import com.menash.myself.core.designsystem.theme.Motion
 import com.menash.myself.core.designsystem.theme.Spacing
 import com.menash.myself.core.designsystem.theme.appColors
@@ -220,7 +221,7 @@ fun rowLabel(kind: MonthRowKind?): String = stringResource(
 private fun segmentColor(kind: MonthRowKind?): Color {
     val colors = MaterialTheme.appColors
     return when (kind) {
-        MonthRowKind.FIXED -> colors.accentStrong
+        MonthRowKind.FIXED -> LiquidColors.bottom
         MonthRowKind.CURRENT -> colors.accent
         MonthRowKind.PERIODIC -> colors.warning
         MonthRowKind.INSTALLMENTS -> colors.textSecondary

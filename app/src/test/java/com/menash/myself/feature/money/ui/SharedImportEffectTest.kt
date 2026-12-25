@@ -8,6 +8,7 @@ import androidx.compose.ui.test.performClick
 import com.menash.myself.core.data.session.DefaultErrorReporter
 import com.menash.myself.core.designsystem.theme.MyApplicationTheme
 import com.menash.myself.feature.money.CarViewModel
+import com.menash.myself.feature.money.ChargingViewModel
 import com.menash.myself.feature.money.FakeMoneyRepository
 import com.menash.myself.feature.money.FakeTransactionRepository
 import com.menash.myself.feature.money.GoalsViewModel
@@ -114,6 +115,7 @@ class SharedImportEffectTest {
             shareBlocked(false, false, false, pensionEditor = true, carEditor = false, closeBalances = false),
             shareBlocked(false, false, false, false, carEditor = true, closeBalances = false),
             shareBlocked(false, false, false, false, false, closeBalances = true),
+            shareBlocked(false, false, false, false, false, false, chargeEditor = true),
         ).forEach { assertEquals(true, it) }
     }
 
@@ -141,7 +143,7 @@ class SharedImportEffectTest {
             MyApplicationTheme {
                 SharedImportEffect(
                     inbox,
-                    { shareBlocked(month, goals, tithe, pension, car, close, importVm()) },
+                    { shareBlocked(month, goals, tithe, pension, car, close, importVm(), chargingVm()) },
                     { closed++; goals.close() },
                     {},
                     {},
@@ -165,6 +167,7 @@ class SharedImportEffectTest {
         val car = carVm()
         val close = closeVm()
         val import = importVm()
+        val charging = chargingVm()
         goals.open()
         goals.startAdding()
         goals.updateDraft { it.copy(name = "דירה") }
@@ -176,11 +179,11 @@ class SharedImportEffectTest {
             MyApplicationTheme {
                 SharedImportEffect(
                     inbox,
-                    { shareBlocked(month, goals, tithe, pension, car, close, import) },
+                    { shareBlocked(month, goals, tithe, pension, car, close, import, charging) },
                     { closed++ },
                     {},
                     { imported += it },
-                    shareBlockedFlow(month, goals, tithe, pension, car, close, import),
+                    shareBlockedFlow(month, goals, tithe, pension, car, close, import, charging),
                 )
             }
         }
@@ -212,7 +215,7 @@ class SharedImportEffectTest {
             MyApplicationTheme {
                 SharedImportEffect(
                     inbox,
-                    { shareBlocked(moneyVm(), goals, titheVm(), pensionVm(), carVm(), closeVm(), importVm()) },
+                    { shareBlocked(moneyVm(), goals, titheVm(), pensionVm(), carVm(), closeVm(), importVm(), chargingVm()) },
                     { closed++; goals.close() },
                     {},
                     { },
@@ -277,4 +280,5 @@ private fun titheVm() = TitheViewModel(FakeMoneyRepository(MoneySamples.filled),
 private fun pensionVm() = PensionViewModel(FakeMoneyRepository(MoneySamples.filled), { LocalDate.of(2026, 10, 30) }, DefaultErrorReporter())
 private fun carVm() = CarViewModel(FakeMoneyRepository(MoneySamples.filled), FakeTransactionRepository(), { LocalDate.of(2026, 10, 30) }, DefaultErrorReporter())
 private fun closeVm() = MonthCloseViewModel(FakeMoneyRepository(MoneySamples.filled), FakeTransactionRepository(), MutableStateFlow(MoneySamples.rate), { LocalDate.of(2026, 10, 30) }, DefaultErrorReporter())
+private fun chargingVm() = ChargingViewModel(FakeMoneyRepository(MoneySamples.filled), { LocalDate.of(2026, 10, 30) }, DefaultErrorReporter())
 private fun importVm() = ImportViewModel(FakeTransactionRepository(), FakeMoneyRepository(MoneySamples.filled), DefaultErrorReporter())

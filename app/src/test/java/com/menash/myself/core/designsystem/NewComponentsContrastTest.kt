@@ -2,7 +2,7 @@ package com.menash.myself.core.designsystem
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
-import com.menash.myself.core.designsystem.theme.NightBlue
+import com.menash.myself.core.designsystem.theme.Liquid
 import com.menash.myself.core.designsystem.theme.Palette
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -13,7 +13,7 @@ import kotlin.math.round
 
 /**
  * WCAG AA for the R2 components, in light and dark.
- * Colours come from [NightBlue]. There is no allow-list: a pair under its threshold fails.
+ * Colours come from [Liquid]. There is no allow-list: a pair under its threshold fails.
  *
  * Normal text is 4.5:1. [com.menash.myself.core.designsystem.theme.AppType.number] (40sp)
  * and UI glyphs are 3:1. Where the spec table lists 4.5 for a pair that is also large text,
@@ -47,8 +47,8 @@ class NewComponentsContrastTest {
     )
 
     private val themes = listOf(
-        "light" to NightBlue.light,
-        "dark" to NightBlue.dark,
+        "light" to Liquid.light,
+        "dark" to Liquid.dark,
     )
 
     private val cases = listOf(

@@ -3,7 +3,7 @@ package com.menash.myself.core.designsystem
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import com.menash.myself.core.designsystem.theme.ActivePalette
-import com.menash.myself.core.designsystem.theme.NightBlue
+import com.menash.myself.core.designsystem.theme.Liquid
 import com.menash.myself.core.designsystem.theme.Palette
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
@@ -14,13 +14,14 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
 
-class NightBlueGuardTest {
+class PaletteGuardTest {
 
     @Test
     fun activePalette_isChosenOnOneLine() {
-        assertSame(NightBlue, ActivePalette)
-        assertPalette(ActivePalette.light, lightHex)
-        assertPalette(ActivePalette.dark, darkHex)
+        assertSame(Liquid, ActivePalette)
+        // Dark by design, whatever the phone is set to.
+        assertPalette(ActivePalette.light, liquidHex)
+        assertPalette(ActivePalette.dark, liquidHex)
     }
 
     @Test
@@ -123,42 +124,23 @@ class NightBlueGuardTest {
         error("Could not find app/src/main from ${System.getProperty("user.dir")}")
     }
 
-    private val lightHex = mapOf(
-        "background" to 0xFFF3F5F8.toInt(),
-        "card" to 0xFFFFFFFF.toInt(),
-        "cardBorder" to 0xFFE1E5EC.toInt(),
-        "textPrimary" to 0xFF1C2230.toInt(),
-        "textSecondary" to 0xFF667085.toInt(),
-        "accent" to 0xFF3F5F9E.toInt(),
-        "accentStrong" to 0xFF2F4C86.toInt(),
-        "accentSoft" to 0xFFE3E9F4.toInt(),
-        "onAccent" to 0xFFFFFFFF.toInt(),
-        "success" to 0xFF3E6B4F.toInt(),
-        "warning" to 0xFF7A5414.toInt(),
-        "danger" to 0xFF8E3D3D.toInt(),
-        "successSoft" to 0xFFE2EEE6.toInt(),
-        "warningSoft" to 0xFFF4EAD6.toInt(),
-        "mint" to 0xFFAAD1B6.toInt(),
-        "mintSoft" to 0xFFE6F2EA.toInt(),
-    )
-
-    private val darkHex = mapOf(
-        "background" to 0xFF11141B.toInt(),
-        "card" to 0xFF1A1F29.toInt(),
-        "cardBorder" to 0xFF29303D.toInt(),
-        "textPrimary" to 0xFFE6E9EF.toInt(),
-        "textSecondary" to 0xFF98A1B3.toInt(),
-        "accent" to 0xFF8AA6DD.toInt(),
-        "accentStrong" to 0xFFA8BFE8.toInt(),
-        "accentSoft" to 0xFF1F2A3F.toInt(),
-        "onAccent" to 0xFF0F1626.toInt(),
-        "success" to 0xFFA9CDB6.toInt(),
-        "warning" to 0xFFE4C98A.toInt(),
-        "danger" to 0xFFE4B0B0.toInt(),
-        "successSoft" to 0xFF1D2B23.toInt(),
-        "warningSoft" to 0xFF2E2717.toInt(),
-        "mint" to 0xFFAAD1B6.toInt(),
-        "mintSoft" to 0xFF1F2D27.toInt(),
+    private val liquidHex = mapOf(
+        "background" to 0xFF090C10.toInt(),
+        "card" to 0xFF191C22.toInt(),
+        "cardBorder" to 0xFF2B3038.toInt(),
+        "textPrimary" to 0xFFF2F3F5.toInt(),
+        "textSecondary" to 0xFFA3A9B4.toInt(),
+        "accent" to 0xFF5CF2E3.toInt(),
+        "accentStrong" to 0xFF7DFBEF.toInt(),
+        "accentSoft" to 0xFF123236.toInt(),
+        "onAccent" to 0xFF06262A.toInt(),
+        "success" to 0xFF9CE8B4.toInt(),
+        "warning" to 0xFFFFC08A.toInt(),
+        "danger" to 0xFFFF9DA8.toInt(),
+        "successSoft" to 0xFF16302A.toInt(),
+        "warningSoft" to 0xFF35271B.toInt(),
+        "mint" to 0xFF9CE8D0.toInt(),
+        "mintSoft" to 0xFF14302B.toInt(),
     )
 
     private val colorAllowList = setOf(

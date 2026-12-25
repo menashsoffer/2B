@@ -133,7 +133,7 @@ jobs:
       - name: Install Firebase emulators and Maestro
         run: |
           set -euo pipefail
-          npm install --prefix "${RUNNER_TEMP}/firebase" firebase-tools
+          npm install --prefix "${RUNNER_TEMP}/firebase" firebase-tools@14
           echo "${RUNNER_TEMP}/firebase/node_modules/.bin" >> "${GITHUB_PATH}"
           curl -fsSL "https://get.maestro.mobile.dev" | bash
           echo "${HOME}/.maestro/bin" >> "${GITHUB_PATH}"

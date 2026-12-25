@@ -83,6 +83,10 @@ class AccountDeletionTest {
         assertTrue(p.events.indexOf("household-last") > p.events.indexOf("batch:invites/other@example.com"))
         assertTrue(p.events.indexOf("household-last") < p.events.indexOf("batch:users/me/fitness/today"))
     }
+    @Test fun workHoursAreDeletedWithTheAccount() {
+        val hours = com.menash.myself.feature.hours.data.HoursDocuments
+        assertTrue(DeletionCollections.privateKinds.containsAll(listOf(hours.DAYS, hours.SETTINGS, hours.UPDATES)))
+    }
     @Test fun interruptionIsResumableAndBatchesNeverExceed500() = runTest {
         val p = FakeDeletionPort()
         repeat(1201) { p.docs += "households/h/cards/$it" }

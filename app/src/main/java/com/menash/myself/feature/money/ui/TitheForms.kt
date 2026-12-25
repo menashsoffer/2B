@@ -145,13 +145,13 @@ fun TitheSettingsForm(
         FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s8), verticalArrangement = Arrangement.spacedBy(Spacing.s8)) {
             Chip(
                 text = stringResource(R.string.tithe_portfolio_none),
-                variant = if (draft.portfolioAssetId == null) ChipVariant.Success else ChipVariant.Default,
+                variant = if (draft.portfolioAssetId == null) ChipVariant.Selected else ChipVariant.Default,
                 onClick = { onChange { it.copy(portfolioAssetId = null) } },
             )
             assets.forEach { asset ->
                 Chip(
                     text = asset.name,
-                    variant = if (draft.portfolioAssetId == asset.id) ChipVariant.Success else ChipVariant.Default,
+                    variant = if (draft.portfolioAssetId == asset.id) ChipVariant.Selected else ChipVariant.Default,
                     onClick = { onChange { it.copy(portfolioAssetId = asset.id) } },
                     modifier = Modifier.testTag("tithe_portfolio_${asset.id}"),
                 )

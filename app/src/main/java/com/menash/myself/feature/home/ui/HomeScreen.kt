@@ -38,6 +38,7 @@ fun HomeScreen(
             usdRates = appContainer.usdRateFlow,
             today = TodayProvider::today,
             transactions = appContainer.transactionRepository,
+            hours = appContainer.hoursRepository,
         )
     )
     val state by viewModel.uiState.collectAsStateWithLifecycle()

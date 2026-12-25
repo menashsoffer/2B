@@ -1,0 +1,6 @@
+Fredoka by The Fredoka Project Authors.
+Source: https://github.com/google/fonts/tree/main/ofl/fredoka
+File: Fredoka[wdth,wght].ttf, cut with fontTools into two static weights at width 100:
+  app/src/main/res/font/fredoka_medium.ttf (500), app/src/main/res/font/fredoka_semibold.ttf (600)
+Static files because variable axes need API 26 and the app supports 24.
+Licence: OFL.txt in this directory (SIL Open Font License 1.1).
