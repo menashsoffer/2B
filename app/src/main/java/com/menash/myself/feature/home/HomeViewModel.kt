@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOf
@@ -23,6 +24,9 @@ import kotlinx.coroutines.flow.flowOn
 import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.EmptyCoroutineContext
 import com.menash.myself.core.domain.model.Money
+import com.menash.myself.feature.hours.data.HoursRepository
+import com.menash.myself.feature.hours.domain.HoursCalculator
+import com.menash.myself.feature.hours.domain.MonthHours
 import com.menash.myself.feature.money.MonthStatus
 import com.menash.myself.feature.money.MonthTask
 import com.menash.myself.feature.money.MonthView
@@ -48,9 +52,10 @@ class HomeViewModel(
     days: Flow<LocalDate> = dayChanges(today),
     /** Where the money card is computed. The factory passes Dispatchers.Default; tests keep the collector's thread. */
     compute: CoroutineContext = EmptyCoroutineContext,
+    hours: HoursRepository? = null,
 ) : BaseViewModel(errorReporter) {
 
-    private data class HomeMoney(val surplus: Money?, val leftForCurrent: Money?, val tasks: List<MonthTask>, val freshness: SourceFreshness?)
+    private data class HomeMoney(val surplus: Money?, val open: MonthStatus.Open?, val tasks: List<MonthTask>, val freshness: SourceFreshness?)
 
     /** This month's money as the month tab shows it, from the same [moneyOverview]. Null without a repository. */
     private val money: Flow<HomeMoney?> = if (moneyRepository == null) {
@@ -68,7 +73,7 @@ class HomeViewModel(
                 val overview = moneyOverview(data, day, rate, lines, memory, closures, now)
                 HomeMoney(
                     surplus = (now.view as? MonthView.Planned)?.plan?.expectedSurplus,
-                    leftForCurrent = (overview.headline as? MonthStatus.Open)?.leftForCurrent,
+                    open = overview.headline as? MonthStatus.Open,
                     tasks = overview.tasks,
                     freshness = overview.oldestSource,
                 )
@@ -88,11 +93,22 @@ class HomeViewModel(
         }
     }
 
-    val uiState: StateFlow<HomeUiState> = combine(observeDreams(dreamRepository), money) { dreams, money ->
+    /** Only for someone who reports hours, so the card stays away from a partner who does not. */
+    private val hoursMonth: Flow<MonthHours?> = if (hours == null) {
+        flowOf(null)
+    } else {
+        combine(hours.observe(), days) { data, day ->
+            if (data.days.isEmpty()) null else HoursCalculator(data.settings).month(YearMonth.from(day), data.days, day)
+        }.onStart { emit(null) } // The money card never waits for the hours.
+    }
+
+    val uiState: StateFlow<HomeUiState> = combine(observeDreams(dreamRepository), money, hoursMonth) { dreams, money, hoursMonth ->
         HomeUiState(
             dreamsActive = dreamsActiveValue(dreams),
             moneySurplus = money?.surplus,
-            moneyLeftForCurrent = money?.leftForCurrent,
+            moneyLeftForCurrent = money?.open?.leftForCurrent,
+            moneyCurrentBudget = money?.open?.currentBudget,
+            hours = hoursMonth,
             moneyTasks = money?.tasks.orEmpty(),
             moneyFreshness = money?.freshness,
         )
@@ -122,11 +138,12 @@ class HomeViewModel(
             usdRates: Flow<BigDecimal?>,
             today: () -> LocalDate,
             transactions: TransactionRepository? = null,
+            hours: HoursRepository? = null,
         ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
                 return HomeViewModel(dreamRepository, errorReporter, moneyRepository, usdRates, today, transactions,
-                    compute = kotlinx.coroutines.Dispatchers.Default) as T
+                    compute = kotlinx.coroutines.Dispatchers.Default, hours = hours) as T
             }
         }
     }

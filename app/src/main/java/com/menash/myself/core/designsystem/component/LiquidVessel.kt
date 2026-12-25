@@ -7,6 +7,7 @@ import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -30,6 +31,7 @@ import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextLayoutResult
@@ -62,6 +64,7 @@ fun LiquidVessel(
     modifier: Modifier = Modifier,
     splashKey: Any? = null,
     height: Dp = 248.dp,
+    onClick: (() -> Unit)? = null,
 ) {
     val moving = Motion.duration(Motion.medium) != 0
     val target = level.coerceIn(0f, 1f)
@@ -95,6 +98,7 @@ fun LiquidVessel(
             .clip(AppShapes.card)
             .background(LiquidColors.vessel)
             .border(1.dp, LiquidColors.vesselBorder, AppShapes.card)
+            .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
             .semantics { contentDescription = "$label $value. $detail" }
             .pointerInput(surface) {
                 awaitEachGesture {

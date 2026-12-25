@@ -14,6 +14,13 @@ import com.menash.myself.core.domain.model.Dream
 import com.menash.myself.core.domain.model.Money
 import com.menash.myself.core.domain.model.VisibilityFilter
 import com.menash.myself.feature.home.HomeViewModel
+import com.menash.myself.feature.hours.data.HoursData
+import com.menash.myself.feature.hours.data.HoursRepository
+import com.menash.myself.feature.hours.data.HoursUpdate
+import com.menash.myself.feature.hours.data.UndoPlan
+import com.menash.myself.feature.hours.domain.DayType
+import com.menash.myself.feature.hours.domain.HoursSettings
+import com.menash.myself.feature.hours.domain.WorkDay
 import com.menash.myself.feature.money.FakeMoneyRepository
 import com.menash.myself.feature.money.MoneySamples
 import com.menash.myself.feature.money.domain.MonthPlan
@@ -126,9 +133,32 @@ class HomeMoneyHeroTest {
         val collected = mutableListOf<HomeUiState>()
         val job = CoroutineScope(Dispatchers.Main).launch { vm.uiState.collect { collected += it } }
         val state = collected.last()
+        assertEquals(Money(380_000), state.moneyCurrentBudget)
         assertEquals(Money(380_000), state.moneyLeftForCurrent) // food 3,000 + fuel 800; the line has no category
         assertEquals(com.menash.myself.feature.money.MonthTask.Assign(MoneySamples.month, 1), state.moneyTasks.last())
         assertEquals("1234", state.moneyFreshness?.source?.sourceId)
+        job.cancel()
+    }
+
+    @Test
+    fun hoursAppearOnlyAfterADayWasReported_andNeverHoldTheMoneyBack() {
+        val hours = kotlinx.coroutines.flow.MutableSharedFlow<HoursData>(replay = 1)
+        val repo = object : HoursRepository {
+            override fun observe(): Flow<HoursData> = hours
+            override suspend fun write(update: HoursUpdate) = Unit
+            override suspend fun saveSettings(settings: HoursSettings) = Unit
+            override suspend fun undo(plan: UndoPlan.Restore) = Unit
+        }
+        val vm = HomeViewModel(noDreams, DefaultErrorReporter(), FakeMoneyRepository(MoneySamples.filled),
+            MutableStateFlow(MoneySamples.rate), { MoneySamples.today }, hours = repo)
+        val collected = mutableListOf<HomeUiState>()
+        val job = CoroutineScope(Dispatchers.Main).launch { vm.uiState.collect { collected += it } }
+        assertEquals(true, collected.last().moneySurplus != null)
+        hours.tryEmit(HoursData(ready = true))
+        assertNull(collected.last().hours)
+        val day = WorkDay(MoneySamples.today, DayType.WORK, manualMinutes = 60)
+        hours.tryEmit(HoursData(ready = true, days = mapOf(day.date to day)))
+        assertEquals(60.0, collected.last().hours!!.credited, 0.001)
         job.cancel()
     }
 

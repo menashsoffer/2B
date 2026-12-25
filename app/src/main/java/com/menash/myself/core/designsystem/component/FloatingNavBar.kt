@@ -1,6 +1,10 @@
 package com.menash.myself.core.designsystem.component
 
 import android.content.res.Configuration
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -25,12 +29,23 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -47,9 +62,12 @@ import com.menash.myself.R
 import com.menash.myself.core.designsystem.theme.AppShapes
 import com.menash.myself.core.designsystem.theme.AppType
 import com.menash.myself.core.designsystem.theme.MyApplicationTheme
+import com.menash.myself.core.designsystem.theme.Motion
 import com.menash.myself.core.designsystem.theme.Spacing
 import com.menash.myself.core.designsystem.theme.appColors
 import androidx.compose.ui.res.stringResource
+import kotlin.math.abs
+import kotlin.math.min
 
 data class FloatingNavItem(
     val route: String,
@@ -77,6 +95,17 @@ fun FloatingNavBar(
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.appColors
+    val moving = Motion.duration(Motion.medium) != 0
+    val spots = remember { mutableStateMapOf<String, Rect>() }
+    var bar by remember { mutableStateOf<LayoutCoordinates?>(null) }
+    var drop by remember { mutableStateOf<Animatable<Float, AnimationVector1D>?>(null) }
+    val spot = spots[selectedRoute]
+    LaunchedEffect(spot?.center?.x, moving) {
+        val goal = spot?.center?.x ?: return@LaunchedEffect
+        val current = drop
+        if (current == null || !moving) drop = Animatable(goal)
+        else current.animateTo(goal, spring(dampingRatio = 0.62f, stiffness = Spring.StiffnessMediumLow))
+    }
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -85,6 +114,16 @@ fun FloatingNavBar(
             .background(colors.card)
             .border(1.dp, colors.cardBorder, AppShapes.pill)
             .padding(horizontal = Spacing.s8)
+            .onPlaced { bar = it }
+            .drawBehind {
+                // One drop slides between the tabs and stretches while it is fast.
+                if (spot != null) {
+                    val speed = drop?.velocity ?: 0f
+                    val width = spot.width + min(28.dp.toPx(), abs(speed) * 0.012f)
+                    val center = drop?.value ?: spot.center.x
+                    drawRoundRect(colors.accentSoft, Offset(center - width / 2, spot.top), Size(width, spot.height), CornerRadius(spot.height / 2))
+                }
+            }
             .selectableGroup()
             .testTag("floating_nav_bar"),
         verticalAlignment = Alignment.CenterVertically,
@@ -94,6 +133,7 @@ fun FloatingNavBar(
                 item = item,
                 selected = item.route == selectedRoute,
                 onSelect = { onSelect(item.route) },
+                onPlaced = { icon -> bar?.let { spots[item.route] = it.localBoundingBoxOf(icon) } },
                 modifier = Modifier.weight(1f),
             )
         }
@@ -105,6 +145,7 @@ private fun FloatingNavItemCell(
     item: FloatingNavItem,
     selected: Boolean,
     onSelect: () -> Unit,
+    onPlaced: (LayoutCoordinates) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.appColors
@@ -126,8 +167,7 @@ private fun FloatingNavItemCell(
         Box(
             modifier = Modifier
                 .size(width = 48.dp, height = 28.dp)
-                .clip(AppShapes.pill)
-                .background(if (selected) colors.accentSoft else Color.Transparent),
+                .onPlaced(onPlaced),
             contentAlignment = Alignment.Center,
         ) {
             Icon(

@@ -29,10 +29,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.menash.myself.BuildConfig
 import com.menash.myself.R
 import com.menash.myself.core.designsystem.component.FloatingNavBarDefaults
-import com.menash.myself.core.designsystem.component.HeroCard
 import com.menash.myself.core.designsystem.component.MetricCard
 import com.menash.myself.core.designsystem.component.MetricValueStyle
-import com.menash.myself.core.designsystem.component.MoneyFormatter
 import com.menash.myself.core.designsystem.component.ProfileAvatar
 import com.menash.myself.core.designsystem.theme.AppType
 import com.menash.myself.core.designsystem.theme.MyApplicationTheme
@@ -109,18 +107,7 @@ fun HomeContent(
                 onClick = onOpenAccount,
             )
         }
-        val surplus = state.moneySurplus
-        val left = state.moneyLeftForCurrent
-        HeroCard(
-            label = stringResource(R.string.nav_money),
-            message = stringResource(when {
-                left != null -> R.string.status_left_for_current
-                surplus != null -> R.string.home_money_planned
-                else -> R.string.home_money_message
-            }),
-            value = (left ?: surplus)?.let { MoneyFormatter.format(it) },
-            onClick = { onOpenRoute(ShellRoute.Money) },
-        )
+        MoneyVessel(state, onOpen = { onOpenRoute(ShellRoute.Money) })
         state.moneyFreshness?.let { fresh ->
             Text(
                 text = stringResource(R.string.home_money_fresh, fresh.lastLine.format(DateTimeFormatter.ofPattern("d.M")),
@@ -131,6 +118,7 @@ fun HomeContent(
         }
         val today = java.time.YearMonth.from(java.time.Instant.ofEpochMilli(epochMillis).atZone(java.time.ZoneId.systemDefault()))
         NextStepCard(state.moneyTasks, today, onMoneyTask)
+        state.hours?.let { HoursVessel(it, onOpen = { onOpenRoute(ShellRoute.Hours) }) }
         if (debug) {
         Row(
             modifier = Modifier

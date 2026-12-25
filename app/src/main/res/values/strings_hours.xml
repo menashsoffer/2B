@@ -70,4 +70,6 @@
     <string name="hours_settings_from">נספר משעה</string>
     <string name="hours_settings_to">ועד שעה</string>
     <string name="hours_settings_error">אחד השדות לא ברור. שעות כותבים 173 או 173:20</string>
+    <string name="home_money_of_budget">מתוך %1$s לשוטפות החודש</string>
+    <string name="home_hours_detail">מתוך %1$s · מאזן %2$s</string>
 </resources>
