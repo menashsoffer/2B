@@ -12,7 +12,7 @@ com.menash.myself
 │   └── data/                  account/, mapper/, repository/(impl/), session/, legacy/
 ├── feature/
 │   ├── money/                 state + ViewModels; ui/, domain/, importer/, data/, search/
-│   ├── export/                גיליונות Excel מנתוני האפליקציה
+│   ├── export/                גיליונות Excel וכפתור הייצוא
 │   ├── update/                קובץ עדכון מ-Claude (docs/UPDATE_FILE.md)
 │   └── account, home, me, settings, household
 │                              ViewModel(s) at the root (when present) + ui/

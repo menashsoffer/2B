@@ -2,10 +2,12 @@ package com.menash.myself.feature.export
 
 import com.menash.myself.feature.hours.domain.DayType
 import com.menash.myself.feature.learning.domain.LessonSource
+import com.menash.myself.feature.money.domain.AccountEventKind
 import com.menash.myself.feature.money.domain.AssetKind
 import com.menash.myself.feature.money.domain.Currency
 import com.menash.myself.feature.money.domain.Frequency
 import com.menash.myself.feature.money.domain.FundKind
+import com.menash.myself.feature.money.domain.TradeKind
 import com.menash.myself.feature.money.importer.MonthLine
 import com.menash.myself.feature.money.importer.RowStatus
 import com.menash.myself.feature.money.importer.Source
@@ -83,3 +85,19 @@ internal fun lineStateWord(line: MonthLine): String? = when {
 }
 
 internal fun yesNo(value: Boolean): String = if (value) "כן" else "לא"
+
+// The investments screen does not name these enums. Short words chosen for the export.
+internal fun tradeKindWord(kind: TradeKind): String = when (kind) {
+    TradeKind.TRADING -> "מסחר"
+    TradeKind.LONG_TERM -> "לטווח ארוך"
+}
+
+internal fun accountEventKindWord(kind: AccountEventKind): String = when (kind) {
+    AccountEventKind.SUBSCRIPTION_FEE -> "דמי מנוי"
+    AccountEventKind.FEE_REFUND -> "החזר עמלה"
+    AccountEventKind.INTEREST -> "ריבית"
+    AccountEventKind.DIVIDEND -> "דיבידנד"
+    AccountEventKind.DIVIDEND_TAX -> "מס דיבידנד"
+    AccountEventKind.TAX_CREDIT -> "זיכוי מס"
+    AccountEventKind.TRADE_TAX -> "מס עסקה"
+}

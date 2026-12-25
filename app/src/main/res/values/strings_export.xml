@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="export_row">ייצוא לאקסל</string>
+    <string name="export_row_detail">כל הנתונים שלך בקובץ אחד</string>
+    <string name="export_working">מכין את הקובץ…</string>
+    <string name="export_empty">אין עדיין נתונים לייצוא</string>
+    <string name="export_failed">הייצוא לא הצליח. נסה שוב</string>
+    <string name="export_share_title">ייצוא לאקסל</string>
+</resources>

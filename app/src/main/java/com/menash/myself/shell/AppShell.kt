@@ -84,6 +84,8 @@ fun AppShell(
                 is UiEvent.CategoryAssigned -> context.getString(R.string.feedback_category_assigned, event.name)
                 is UiEvent.SaveError -> event.message
                 is UiEvent.MonthClosed -> context.getString(R.string.feedback_month_closed, hebrewMonthYear(event.month))
+                UiEvent.ExportEmpty -> context.getString(R.string.export_empty)
+                UiEvent.ExportFailed -> context.getString(R.string.export_failed)
             }
             if (event == UiEvent.DELETED || event is UiEvent.MonthClosed) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
             previous?.cancel()
