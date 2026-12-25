@@ -2,10 +2,8 @@ package com.menash.myself.core.external
 
 import com.menash.myself.core.data.session.DefaultErrorReporter
 import com.menash.myself.core.external.boi.BoiExchangeRateClient
-import com.menash.myself.core.external.boi.BoiRate
 import com.menash.myself.core.external.boi.BoiStalenessPolicy
 import com.menash.myself.core.external.hebcal.HebcalClient
-import com.menash.myself.core.external.hebcal.IsraeliCity
 import com.menash.myself.core.ui.BaseViewModel
 import com.menash.myself.core.ui.ErrorMapper
 import com.menash.myself.core.data.legacy.firestore.LifeHubRepository
@@ -14,7 +12,6 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -30,7 +27,6 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 
 @RunWith(RobolectricTestRunner::class)
 @org.robolectric.annotation.Config(sdk = [36])

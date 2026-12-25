@@ -17,7 +17,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -30,11 +29,9 @@ import com.menash.myself.R
 import com.menash.myself.core.designsystem.component.Chip
 import com.menash.myself.core.designsystem.component.ChipVariant
 import com.menash.myself.core.designsystem.component.ErrorState
-import com.menash.myself.core.designsystem.component.EmptyState
 import com.menash.myself.core.designsystem.component.FloatingNavBarDefaults
 import com.menash.myself.core.designsystem.component.LoadingState
 import com.menash.myself.core.designsystem.component.PrimaryButton
-import com.menash.myself.core.designsystem.component.ScreenHeader
 import com.menash.myself.core.designsystem.theme.AppType
 import com.menash.myself.core.designsystem.theme.Motion
 import com.menash.myself.core.designsystem.theme.Spacing
@@ -150,12 +147,6 @@ private fun LazyListScope.reviewBody(ui: ImportUi.Review, actions: ImportActions
             }
         }
     }
-}
-
-@Composable
-private fun CountRow(label: Int, count: Int) {
-    if (count == 0) return
-    AmountRow(title = stringResource(label), amount = count.toString(), testTag = "import_count_$label")
 }
 
 private val dayFormat: DateTimeFormatter = DateTimeFormatter.ofPattern("d.M.yy")

@@ -1,19 +1,13 @@
 package com.menash.myself.core.data.mapper
 
 import com.google.firebase.Timestamp
-import com.menash.myself.core.domain.model.Dream
-import com.menash.myself.core.domain.model.FitnessEntry
 import com.menash.myself.core.domain.model.ForWhom
 import com.menash.myself.core.domain.model.Household
-import com.menash.myself.core.domain.model.InboxItem
-import com.menash.myself.core.domain.model.Money
-import com.menash.myself.core.domain.model.Task
 import com.menash.myself.core.data.legacy.models.DreamItem
 import com.menash.myself.core.data.legacy.models.FitnessLog
 import com.menash.myself.core.data.legacy.models.TaskItem
 import org.junit.Assert.*
 import org.junit.Test
-import java.time.Instant
 import java.time.LocalDate
 import java.util.Date
 
