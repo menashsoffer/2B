@@ -1,24 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="charging_title">טעינות</string>
-    <string name="charging_subtitle">כמה עולה להטעין את הרכב</string>
     <string name="charging_entry">טעינות הרכב</string>
     <string name="charging_entry_detail">רישום טעינה, כמה עלה השנה ומחיר לקוט״ש</string>
     <string name="charging_pick">טעינת רכב</string>
     <string name="charging_add">טעינה חדשה</string>
     <string name="charging_loading">טוען את הטעינות…</string>
     <string name="charging_empty_label">עוד אין טעינות</string>
-    <string name="charging_empty_detail">כל טעינה שתרשום תוסיף נוזל</string>
-    <string name="charging_year_label">טעינות ב-%1$d</string>
-    <string name="charging_share">הנוזל: %1$d%% חשמל · האוויר: %2$d%% חניה</string>
+    <string name="charging_empty_detail">רושמים טעינה, וכאן יופיע כמה עולה להטעין</string>
+    <string name="charging_year_label">עלות הטעינות ב-%1$d</string>
+    <string name="charging_share">%1$d%% חשמל, %2$d%% חניה</string>
     <string name="charging_free_year">כל הטעינות השנה היו חינם</string>
     <string name="charging_count">טעינות</string>
-    <string name="charging_kwh">חשמל שנטען</string>
-    <string name="charging_kwh_value">%1$s קוט״ש</string>
-    <string name="charging_per_kwh">מחיר אמיתי לקוט״ש, כולל חניה</string>
-    <string name="charging_average">בממוצע לטעינה</string>
-    <string name="charging_parking">חניה</string>
-    <string name="charging_free_kwh">נטען בחינם</string>
+    <string name="charging_kwh">קוט״ש</string>
+    <string name="charging_per_kwh">לקוט״ש, כולל חניה</string>
+    <string name="charging_free_kwh">%1$s קוט״ש נטענו בחינם</string>
     <string name="charging_months">לפי חודשים</string>
     <string name="charging_month_value">%1$s: %2$s</string>
     <string name="charging_undated">%1$d טעינות בלי תאריך, לכן הן נספרות בשנה ולא בחודש.</string>
@@ -41,4 +37,13 @@
     <string name="charging_delete_title">למחוק את הטעינה הזו?</string>
     <string name="charging_delete_confirm">למחוק</string>
     <string name="charging_keep">להשאיר</string>
+    <string name="charging_no_parking">הכול חשמל, בלי חניה</string>
+    <string name="charging_latest">הטעינות האחרונות</string>
+    <string name="charging_show_all">כל %1$d הטעינות</string>
+    <string name="charging_prices">כמה עולה קוט״ש</string>
+    <string name="charging_cheap">%1$d מתוך %2$d עלו עד שקל לקוט״ש</string>
+    <string name="charging_prices_axis">מספר הטעינות לפי מחיר לקוט״ש, בלי חניה</string>
+    <string name="charging_group_first">עד ₪%1$s</string>
+    <string name="charging_group_mid">עד ₪%1$s</string>
+    <string name="charging_group_last">מעל ₪%1$s</string>
 </resources>

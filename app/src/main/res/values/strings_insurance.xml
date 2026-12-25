@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="insurance_title">ביטוחים</string>
-    <string name="insurance_subtitle">כל הפוליסות של הבית במקום אחד</string>
     <string name="insurance_entry">ביטוחים</string>
     <string name="insurance_entry_start">להוסיף את פוליסות הביטוח</string>
     <string name="insurance_entry_detail">%1$s בחודש · %2$d פוליסות</string>
@@ -9,19 +8,16 @@
     <string name="insurance_empty_title">עוד אין פוליסות</string>
     <string name="insurance_empty_detail">מוסיפים כל פוליסה עם החברה, על מי היא, הפרמיה והכיסויים. כך רואים כמה כל הביטוחים עולים, מתי הם מתחדשים ואיפה יש כפל.</string>
     <string name="insurance_monthly">כל הביטוחים בחודש</string>
-    <string name="insurance_yearly">בשנה</string>
-    <string name="insurance_overlaps">כפל בכיסוי</string>
+    <string name="insurance_yearly">%1$s בשנה</string>
+    <string name="insurance_overlaps">%1$d כיסויים כפולים</string>
     <string name="insurance_overlap_row">%1$s: %2$s</string>
     <string name="insurance_overlap_detail">מכוסה ב-%1$d פוליסות: %2$s</string>
     <string name="insurance_renewals">חידושים</string>
     <string name="insurance_renews_on">מתחדש ב-%1$s</string>
     <string name="insurance_past_renewal">מועד החידוש עבר (%1$s)</string>
-    <string name="insurance_by_person">לפי אדם</string>
     <string name="insurance_by_person_note">פוליסה משותפת נספרת במלואה אצל כל אחד</string>
-    <string name="insurance_person_detail">%1$d פוליסות</string>
     <string name="insurance_policies">הפוליסות</string>
     <string name="insurance_add">הוספה</string>
-    <string name="insurance_policy_detail">%1$s · נבדק ב-%2$s</string>
     <string name="insurance_stale">לא נבדק מעל שנה</string>
     <string name="insurance_form_new">פוליסה חדשה</string>
     <string name="insurance_form_edit">עריכת פוליסה</string>
@@ -75,4 +71,8 @@
     <string name="insurance_cov_car_damage">נזק לרכב</string>
     <string name="insurance_cov_home">דירה</string>
     <string name="insurance_cov_travel_medical">רפואי בחו״ל</string>
+    <string name="insurance_overlaps_detail">משלמים פעמיים על אותו כיסוי. כדאי לבדוק מה אפשר לבטל</string>
+    <string name="insurance_matrix">מי מכוסה למה</string>
+    <string name="insurance_matrix_note">מספר אומר שאותו כיסוי קיים בכמה פוליסות</string>
+    <string name="insurance_matrix_twice">%1$s, ב-%2$d פוליסות</string>
 </resources>

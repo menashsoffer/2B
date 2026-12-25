@@ -1,6 +1,18 @@
 package com.menash.myself.feature.money.ui
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Accessible
+import androidx.compose.material.icons.outlined.DirectionsCar
+import androidx.compose.material.icons.outlined.Elderly
+import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material.icons.outlined.Flight
+import androidx.compose.material.icons.outlined.HealthAndSafety
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.MedicalServices
+import androidx.compose.material.icons.outlined.MonitorHeart
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import com.menash.myself.R
 import com.menash.myself.feature.money.domain.Coverage
@@ -47,3 +59,17 @@ internal fun coverageLabel(coverage: Coverage): String = stringResource(
         Coverage.TRAVEL_MEDICAL -> R.string.insurance_cov_travel_medical
     }
 )
+
+/** One picture per kind of policy, so the list is scanned by shape. */
+internal fun insuranceKindIcon(kind: InsuranceKind): ImageVector = when (kind) {
+    InsuranceKind.HEALTH, InsuranceKind.SUPPLEMENTARY -> Icons.Outlined.MedicalServices
+    InsuranceKind.LIFE, InsuranceKind.MORTGAGE_LIFE -> Icons.Outlined.FavoriteBorder
+    InsuranceKind.LONG_TERM_CARE -> Icons.Outlined.Elderly
+    InsuranceKind.CRITICAL_ILLNESS -> Icons.Outlined.MonitorHeart
+    InsuranceKind.DISABILITY -> Icons.Outlined.Accessible
+    InsuranceKind.DENTAL -> Icons.Outlined.MedicalServices
+    InsuranceKind.CAR_MANDATORY, InsuranceKind.CAR_COMPREHENSIVE -> Icons.Outlined.DirectionsCar
+    InsuranceKind.HOME_STRUCTURE, InsuranceKind.HOME_CONTENTS -> Icons.Outlined.Home
+    InsuranceKind.TRAVEL -> Icons.Outlined.Flight
+    InsuranceKind.OTHER -> Icons.Outlined.HealthAndSafety
+}
