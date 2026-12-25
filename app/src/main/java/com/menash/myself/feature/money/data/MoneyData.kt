@@ -14,6 +14,7 @@ import com.menash.myself.feature.money.domain.FixedExpense
 import com.menash.myself.feature.money.domain.Goal
 import com.menash.myself.feature.money.domain.Income
 import com.menash.myself.feature.money.domain.InstallmentPurchase
+import com.menash.myself.feature.money.domain.InsurancePolicy
 import com.menash.myself.feature.money.domain.MoneyItems
 import com.menash.myself.feature.money.domain.PensionFund
 import com.menash.myself.feature.money.domain.PeriodicBudget
@@ -54,6 +55,8 @@ enum class MoneyCollection(val path: String) {
     CHARGES("charges"),
     /** One document per current account (עו"ש). */
     BANK_ACCOUNTS("bankAccounts"),
+    /** One document per insurance policy. */
+    INSURANCE_POLICIES("insurancePolicies"),
     /** The investment portfolio (docs/money/INVESTMENTS.md): one document per trade, flow, ledger line, chomesh payment. */
     INVEST_TRADES("investTrades"),
     INVEST_FLOWS("investFlows"),
@@ -86,6 +89,8 @@ data class MoneyData(
     val charges: List<CarCharge> = emptyList(),
     /** Current accounts. [BankAccount.balance] may be negative: below zero is an overdraft. */
     val bankAccounts: List<BankAccount> = emptyList(),
+    /** Insurance policies of the household. */
+    val insurancePolicies: List<InsurancePolicy> = emptyList(),
     /** The investment portfolio, from the update file. */
     val investments: InvestmentData = InvestmentData(),
 )
@@ -170,6 +175,10 @@ sealed interface MoneyEntry {
     data class BankAccountEntry(val value: BankAccount) : MoneyEntry {
         override val id get() = value.id
         override val collection get() = MoneyCollection.BANK_ACCOUNTS
+    }
+    data class InsurancePolicyEntry(val value: InsurancePolicy) : MoneyEntry {
+        override val id get() = value.id
+        override val collection get() = MoneyCollection.INSURANCE_POLICIES
     }
     data class TradeEntry(val value: Trade) : MoneyEntry {
         override val id get() = value.id

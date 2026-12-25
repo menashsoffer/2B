@@ -333,7 +333,7 @@ const FIXTURES_DIR = path.join(__dirname, "firestore-fixtures", "money");
 const MONEY_COLLECTIONS = [
   "cards", "incomes", "fixedExpenses", "subscriptions", "variableBudgets",
   "installments", "periodicBudgets", "debts", "savings", "assets", "categories",
-  "transactions", "merchantMemory", "sourceClosures", "goals", "donations", "tithe", "averagesSettings", "closedMonths", "pensionFunds", "car", "charges", "bankAccounts",
+  "transactions", "merchantMemory", "sourceClosures", "goals", "donations", "tithe", "averagesSettings", "closedMonths", "pensionFunds", "car", "charges", "bankAccounts", "insurancePolicies",
   "investTrades", "investFlows", "investEvents", "chomeshPayments", "investQuote",
 ];
 
@@ -406,7 +406,7 @@ const REQUIRED = {
   cards: "name", incomes: "titheRate", fixedExpenses: "klass", subscriptions: "renewalDate", variableBudgets: "amounts",
   installments: "total", periodicBudgets: "categoryId", debts: "creditor", savings: "accumulated", assets: "liquid",
   categories: "klass", goals: "allocated", donations: "submittedForTaxRefund", tithe: "startMonth", closedMonths: "closedOn",
-  car: "fields", pensionFunds: "feeOnBalance", transactions: "status", merchantMemory: "key", sourceClosures: "closedFrom", charges: "kwh", bankAccounts: "asOf",
+  car: "fields", pensionFunds: "feeOnBalance", transactions: "status", merchantMemory: "key", sourceClosures: "closedFrom", charges: "kwh", bankAccounts: "asOf", insurancePolicies: "lastUpdated",
   investTrades: "quantity", investFlows: "usdCents", investEvents: "kind", chomeshPayments: "amount", investQuote: "usdIls",
 };
 // A number field, pushed past its allowed range (agorot beyond ±₪100M, or a day / count / horizon too big).
@@ -415,19 +415,20 @@ const OUT_OF_RANGE = {
   assets: "balance", goals: "amount", donations: "amount", tithe: "opening", closedMonths: "actualIncomes",
   pensionFunds: "value", transactions: "charge", car: "horizonYears", charges: "parking",
   investTrades: "buyCostCents", investFlows: "ils", investEvents: "ils", chomeshPayments: "amount", investQuote: "cashCents",
+  insurancePolicies: "monthlyPremium",
 };
 // A month ("yyyy-MM") or a date ("yyyy-MM-dd") field.
 const MONTH_OR_DATE = {
   installments: "firstMonth", periodicBudgets: "yearStartMonth", savings: "maturity", goals: "targetMonth", tithe: "startMonth",
   subscriptions: "renewalDate", debts: "asOf", assets: "lastUpdated", donations: "date", closedMonths: "closedOn",
-  averagesSettings: "averagesFrom", pensionFunds: "lastUpdated", transactions: "date", sourceClosures: "closedFrom", charges: "date", bankAccounts: "asOf",
+  averagesSettings: "averagesFrom", pensionFunds: "lastUpdated", transactions: "date", sourceClosures: "closedFrom", charges: "date", bankAccounts: "asOf", insurancePolicies: "lastUpdated",
   investTrades: "buyDate", investFlows: "date", investEvents: "date", chomeshPayments: "date", investQuote: "asOf",
 };
 // An enum field and a value the app never writes.
 const ENUM = {
   incomes: "titheRate", fixedExpenses: "frequency", subscriptions: "currency", variableBudgets: "klass", assets: "kind",
   categories: "klass", pensionFunds: "kind", transactions: "status", charges: "source",
-  investTrades: "kind", investEvents: "kind",
+  investTrades: "kind", investEvents: "kind", insurancePolicies: "kind",
 };
 
 function wrongType(doc) {
@@ -508,6 +509,54 @@ test("Money bankAccounts: updates, amount boundaries and a negative balance", as
   await assertFails(ref.set({ ...base, balance: -100000000001 }));
   await assertFails(ref.set({ ...base, creditLine: 100000000001 }));
   await assertSucceeds(ref.set({ ...base, balance: -500000 }));
+});
+
+test("Money insurancePolicies: rejects an unknown coverage, an empty insured list and a non-integer premium", async () => {
+  await setupHousehold();
+  const ref = moneyDb().collection("insurancePolicies").doc("ins-1");
+  const base = fixtures("insurancePolicies").find((c) => c.name === "health").doc;
+  await assertFails(ref.set({ ...base, coverages: [...base.coverages, "HACKED"] }));
+  await assertFails(ref.set({ ...base, insured: [] }));
+  await assertFails(ref.set({ ...base, monthlyPremium: 1.5 }));
+
+  await assertSucceeds(ref.set(base));
+  await assertSucceeds(ref.update({ note: "עודכן לדוגמה" }));
+  await assertFails(ref.update({ monthlyPremium: 1.5 }));
+
+  await assertSucceeds(ref.set({ ...base, monthlyPremium: 1000000000 }));
+  await assertFails(ref.set({ ...base, monthlyPremium: 1000000001 }));
+
+  const tenInsured = ["דנה", "ילד 1", "ילד 2", "ילד 3", "ילד 4", "ילד 5", "ילד 6", "ילד 7", "ילד 8", "ילד 9"];
+  await assertSucceeds(ref.set({ ...base, insured: tenInsured }));
+  await assertFails(ref.set({ ...base, insured: [...tenInsured, "ילד 10"] }));
+  await assertFails(ref.set({ ...base, insured: [] }));
+
+  await assertFails(ref.set({
+    ...base,
+    coverages: [
+      "SURGERY_ISRAEL", "SURGERY_ABROAD", "TRANSPLANTS", "DRUGS_OUTSIDE_BASKET", "SPECIALISTS", "TESTS",
+      "ALTERNATIVE_MEDICINE", "DENTAL", "CRITICAL_ILLNESS", "LONG_TERM_CARE", "DEATH", "DISABILITY",
+      "CAR_THIRD_PARTY", "CAR_DAMAGE", "HOME", "TRAVEL_MEDICAL", "SURGERY_ISRAEL",
+    ],
+  }));
+
+  await assertFails(ref.set({ ...base, insurer: "א".repeat(81) }));
+  await assertFails(ref.set({ ...base, name: "ב".repeat(81) }));
+  await assertFails(ref.set({ ...base, note: "ג".repeat(501) }));
+
+  await assertSucceeds(ref.set({ ...base, insurer: "א".repeat(80) }));
+  await assertSucceeds(ref.set({ ...base, name: "ב".repeat(80) }));
+  await assertSucceeds(ref.set({ ...base, note: "ג".repeat(500) }));
+  await assertSucceeds(ref.set({ ...base, insured: ["דנה" + "א".repeat(37)] }));
+  await assertSucceeds(ref.set({
+    ...base,
+    coverages: [
+      "SURGERY_ISRAEL", "SURGERY_ABROAD", "TRANSPLANTS", "DRUGS_OUTSIDE_BASKET", "SPECIALISTS", "TESTS",
+      "ALTERNATIVE_MEDICINE", "DENTAL", "CRITICAL_ILLNESS", "LONG_TERM_CARE", "DEATH", "DISABILITY",
+      "CAR_THIRD_PARTY", "CAR_DAMAGE", "HOME", "TRAVEL_MEDICAL",
+    ],
+  }));
+  await assertSucceeds(ref.set({ ...base, monthlyPremium: 0 }));
 });
 
 test("Money: settings documents and closed months only under their own ids", async () => {

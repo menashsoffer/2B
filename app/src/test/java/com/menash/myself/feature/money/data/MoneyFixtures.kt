@@ -90,6 +90,9 @@ object MoneyFixtures {
         "overdraft" to MoneyEntry.BankAccountEntry(MoneySamples.bankAccounts[1]),
         "over-limit" to MoneyEntry.BankAccountEntry(MoneySamples.bankAccounts[2]),
 
+        "health" to MoneyEntry.InsurancePolicyEntry(MoneySamples.insurancePolicies[0]),
+        "car" to MoneyEntry.InsurancePolicyEntry(MoneySamples.insurancePolicies[1]),
+
         "no-interest" to MoneyEntry.DebtEntry(MoneySamples.studyLoan),
         "mortgage" to MoneyEntry.DebtEntry(
             MoneySamples.studyLoan.copy(id = "debt-home", balance = big, annualInterestPercent = BigDecimal("4.25"), remainingPayments = 360),

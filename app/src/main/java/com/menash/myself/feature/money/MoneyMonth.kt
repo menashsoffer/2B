@@ -97,6 +97,8 @@ data class BigPicture(
     val averagesFrom: YearMonth? = null,
     val averagesCurrentMonth: YearMonth? = null,
     /** Today's accounts, overdraft and interest ("עכשיו"). Built against today's month; the view model keeps the current month's. */
+    /** The insurance policies' cost and overlaps; null while none is stored. */
+    val insurance: com.menash.myself.feature.money.domain.InsuranceSnapshot? = null,
     /** The investment portfolio, from the update file; null while none is stored. */
     val investments: InvestmentsView? = null,
     val now: NowView = NowView(emptyList(), null, null, null),
@@ -188,6 +190,7 @@ fun buildMoneyMonth(
             flows = monthFlows(data.closedMonths, transactions, memory, data.categories, YearMonth.from(today)),
             worth = worthHistory(data.closedMonths, liquidWorth, YearMonth.from(today)),
             investments = investments,
+            insurance = data.insurancePolicies.takeIf { it.isNotEmpty() }?.let { com.menash.myself.feature.money.domain.insuranceSnapshot(it, today) },
             now = buildNowView(data.bankAccounts, data.items.debts, view.takeIf { month == YearMonth.from(today) }, today),
         ),
     )

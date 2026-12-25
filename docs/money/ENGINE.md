@@ -69,6 +69,17 @@ Current values only, no projection (Menash's decision).
 - `pensionSnapshot(funds, today)`: totals, `priciest` = highest yearly fee in shekels (ties by id, null when every fee is zero), `liquidNow`, `stale` = last updated more than 4 months ago.
 - Example: 200,000 at 0.5% from balance and 0% from deposits costs 1,000 a year. 100,000 at 0.2% plus 2,000 a month at 2% costs 200 + 480 = 680. Then the first is the priciest, although its deposit fee is lower.
 
+## Insurance (`insuranceSnapshot`)
+
+- `insuranceSnapshot(policies: List<InsurancePolicy>, today: LocalDate): InsuranceSnapshot` never returns null. Empty `policies` yields zeros and empty lists. Duplicate policy ids fail `require`.
+- `monthly` sums `monthlyPremium` with `sumMoney` (`Math.addExact`). `yearly` is `monthly × 12` via `Math.multiplyExact`. Either overflow throws.
+- `byPerson` lists `PersonCost` in first-appearance order of names in `insured`. A policy on several people counts its full premium for each. `policyIds` keep input order.
+- `byKind` lists `KindCost` (`kind`, monthly sum, `count`) for kinds that appear, most expensive first, ties by `InsuranceKind` enum order.
+- `overlaps` records the same person and the same `Coverage` in two or more policies. Sorted by person (first appearance), then `Coverage` enum order. `policyIds` are in input order.
+- `renewingSoon`: `renewsOn` from `today` through `today.plusDays(60)` inclusive, nearest first, ties by id. Null `renewsOn` is omitted.
+- `pastRenewal`: `renewsOn` before `today`, oldest first, ties by id. Null `renewsOn` is omitted.
+- `stale`: `lastUpdated` before `today.minusMonths(12)`. Exactly 12 months is not stale. The list keeps input order.
+
 ## Car cost (CODEX-6)
 
 - `CarProfile` with `Energy.Fuel | Electric | Known`. km/liter and kWh/100km must be above zero: the legacy fallbacks (empty = 1.0, zero = free fuel) are gone. `yearlyRunning` / `monthlyRunning` round once.

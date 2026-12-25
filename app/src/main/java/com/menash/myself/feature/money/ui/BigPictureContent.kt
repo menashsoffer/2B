@@ -12,6 +12,7 @@ import androidx.compose.material.icons.outlined.DirectionsCar
 import androidx.compose.material.icons.outlined.EvStation
 import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material.icons.outlined.Savings
+import androidx.compose.material.icons.outlined.HealthAndSafety
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.VolunteerActivism
 import androidx.compose.material3.MaterialTheme
@@ -208,6 +209,19 @@ fun BigPictureContent(picture: BigPicture, actions: MoneyActions) {
             action = RowAction.Open(actions.onPension),
             leadingIcon = Icons.Outlined.Savings,
             testTag = "money_pension_entry",
+        )
+        val insurance = picture.insurance
+        AmountRow(
+            title = stringResource(R.string.insurance_entry),
+            detail = when {
+                insurance == null -> stringResource(R.string.insurance_entry_start)
+                insurance.overlaps.isNotEmpty() -> stringResource(R.string.insurance_entry_overlap, formatMoney(insurance.monthly))
+                else -> stringResource(R.string.insurance_entry_detail, formatMoney(insurance.monthly), insurance.byKind.sumOf { it.count })
+            },
+            amount = null,
+            action = RowAction.Open(actions.onInsurance),
+            leadingIcon = Icons.Outlined.HealthAndSafety,
+            testTag = "money_insurance_entry",
         )
         AmountRow(
             title = stringResource(R.string.subs_entry),
