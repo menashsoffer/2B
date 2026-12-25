@@ -48,6 +48,15 @@ jobs:
           # Branches write their own cache too (reruns on the same branch); main's run seeds every branch.
           cache-read-only: false
 
+      # Robolectric downloads its Android jars from Maven Central at test time, outside Gradle's cache.
+      # A refused download fails every UI test, so they are kept between runs.
+      - name: Cache Robolectric Android jars
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: robolectric-
+
       - name: Install Android SDK
         run: |
           set -euo pipefail
@@ -228,6 +237,15 @@ jobs:
         with:
           # Branches write their own cache too (reruns on the same branch); main's run seeds every branch.
           cache-read-only: false
+
+      # Robolectric downloads its Android jars from Maven Central at test time, outside Gradle's cache.
+      # A refused download fails every UI test, so they are kept between runs.
+      - name: Cache Robolectric Android jars
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: robolectric-
 
       - name: Install Android SDK
         run: |

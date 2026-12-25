@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_title">נתונים חדשים מ-Claude</string>
+    <string name="update_subtitle">זה מה שייכנס ל-2B אחרי שתאשר.</string>
+    <string name="update_loading">בודק מה כבר שמור…</string>
+    <string name="update_nothing">הכול כבר נמצא ב-2B. אין מה להוסיף.</string>
+    <string name="update_unreadable">אי אפשר לקרוא את הקובץ, ושום דבר לא נכנס. כדאי לעדכן את 2B ולפתוח אותו שוב.</string>
+    <string name="update_signed_out">כדי להכניס את הנתונים צריך להתחבר, בלשונית אני.</string>
+    <string name="update_charges">טעינות רכב</string>
+    <string name="update_charges_new">חדשות: %1$d</string>
+    <string name="update_charges_replaced">יוחלפו: %1$d</string>
+    <string name="update_total">סך הכול: %1$s</string>
+    <string name="update_days">שעות עבודה</string>
+    <string name="update_days_new">ימים חדשים: %1$d</string>
+    <string name="update_days_replaced">יוחלפו: %1$d</string>
+    <string name="update_settings">הגדרות השעות</string>
+    <string name="update_settings_changed">יתעדכנו</string>
+    <string name="update_apply">להכניס</string>
+    <string name="update_later">לא עכשיו</string>
+    <string name="update_close">סגירה</string>
+</resources>
