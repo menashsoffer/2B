@@ -81,6 +81,7 @@ fun TransactionsContent(ui: TransactionsUi, actions: TransactionsActions, modifi
     val lines = ui.lines
     val state = when { ui.loadError -> TxState.ERROR; lines == null -> TxState.LOADING; lines.lines.isEmpty() -> TxState.EMPTY; else -> TxState.LINES }
     val days = lines?.let { linesByDay(ui.shown ?: it.filtered(ui.query.filter)) }.orEmpty()
+    MoneyBack(actions.onClose)
     LazyColumn(
         modifier = modifier
             .fillMaxSize()

@@ -69,6 +69,7 @@ internal fun nowLevel(status: NowStatus, accounts: List<BankAccount>): Float {
 @Composable
 fun NowContent(view: NowView, actions: NowActions, modifier: Modifier = Modifier) {
     val status = view.status
+    MoneyBack(actions.onClose)
     LazyColumn(
         modifier = modifier
             .fillMaxSize()

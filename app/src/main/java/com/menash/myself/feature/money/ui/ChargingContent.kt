@@ -78,6 +78,7 @@ private fun BigDecimal.short(): String =
 fun ChargingContent(ui: ChargingUi, actions: ChargingActions, modifier: Modifier = Modifier) {
     val year = ui.shown
     var all by rememberSaveable(year?.year) { mutableStateOf(false) }
+    MoneyBack(actions.onClose)
     LazyColumn(
         modifier = modifier
             .fillMaxSize()

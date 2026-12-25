@@ -18,7 +18,7 @@ import com.menash.myself.core.designsystem.theme.appColors
 /** Shared heading and system-back behavior for money destinations. */
 @Composable
 fun MoneySubScreen(title: String, onBack: () -> Unit, subtitle: String? = null, content: @Composable () -> Unit = {}) {
-    BackHandler(enabled = LocalMoneyBackActive.current) { onBack() }
+    MoneyBack(onBack)
     Column {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
@@ -28,4 +28,13 @@ fun MoneySubScreen(title: String, onBack: () -> Unit, subtitle: String? = null, 
         }
         content()
     }
+}
+
+/**
+ * System back for a money destination. A lazy list drops its header once it scrolls away, and the back handling
+ * inside [MoneySubScreen] with it, so a screen built on a lazy list also calls this outside the list.
+ */
+@Composable
+fun MoneyBack(onBack: () -> Unit) {
+    BackHandler(enabled = LocalMoneyBackActive.current) { onBack() }
 }

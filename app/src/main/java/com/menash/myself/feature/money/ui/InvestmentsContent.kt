@@ -67,6 +67,7 @@ private fun signColor(negative: Boolean): Color = if (negative) MaterialTheme.ap
 /** "תיק השקעות": what it is worth, where the profit came from, the holdings, chomesh, closed trades and benchmarks. */
 @Composable
 fun InvestmentsContent(view: InvestmentsView?, onClose: () -> Unit, modifier: Modifier = Modifier) {
+    MoneyBack(onClose)
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
