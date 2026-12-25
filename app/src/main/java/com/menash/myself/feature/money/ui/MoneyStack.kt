@@ -10,7 +10,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.snapshotFlow
-import androidx.compose.runtime.staticCompositionLocalOf
 import com.menash.myself.feature.money.CarViewModel
 import com.menash.myself.feature.money.CategoryTrendUi
 import com.menash.myself.feature.money.CategoryTrendViewModel
@@ -40,12 +39,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.menash.myself.feature.money.ImportInbox
 import java.time.YearMonth
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asSharedFlow
 
 /** Open money screens, in the order a brand-new pair should stack (parent, then child). */
 class MoneyNavInputs(
@@ -292,12 +289,3 @@ private fun MoneyPlace?.toMoneyDestination(): MoneyDestination = when (this) {
     MoneyPlace.Trend -> MoneyDestination.Trend
     MoneyPlace.Import -> MoneyDestination.Import
 }
-
-/** Second tap on כסף. [AppShell] sends it; the money screen closes its stack and scrolls up. */
-class MoneyReselectBus {
-    private val events = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
-    val ticks: SharedFlow<Unit> = events.asSharedFlow()
-    fun send() { events.tryEmit(Unit) }
-}
-
-val LocalMoneyReselect = staticCompositionLocalOf { MoneyReselectBus() }

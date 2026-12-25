@@ -7,7 +7,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import com.menash.myself.core.designsystem.theme.MyApplicationTheme
 import com.menash.myself.core.designsystem.theme.appColors
 import com.menash.myself.core.domain.model.Money
@@ -82,6 +84,7 @@ class NowScreenshotTest {
     fun aTap_onAnAccount_opensItsSheet() {
         var edited: BankAccount? = null
         composeRule.setContent { MyApplicationTheme { NowContent(view, NowActions(onEdit = { edited = it })) } }
+        composeRule.onNodeWithTag("now_content").performScrollToNode(hasTestTag("now_account_account-1"))
         composeRule.onNodeWithTag("now_account_account-1").performClick()
         assertEquals(checking, edited)
     }

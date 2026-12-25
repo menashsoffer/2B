@@ -1,6 +1,9 @@
 package com.menash.myself.feature.money.ui
 
 import androidx.compose.runtime.staticCompositionLocalOf
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 
 /** Depth preserves the existing nested flows: close → import, maaser → transactions and close → month summary. */
 sealed class MoneyDestination(val depth: Int) {
@@ -54,3 +57,12 @@ fun moneyDestination(flags: MoneyOpenFlags): MoneyDestination = when {
     flags.period -> MoneyDestination.Period
     else -> MoneyDestination.Root
 }
+
+/** Second tap on כסף. [AppShell] sends it; the money screen closes its stack and scrolls up. */
+class MoneyReselectBus {
+    private val events = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    val ticks: SharedFlow<Unit> = events.asSharedFlow()
+    fun send() { events.tryEmit(Unit) }
+}
+
+val LocalMoneyReselect = staticCompositionLocalOf { MoneyReselectBus() }
