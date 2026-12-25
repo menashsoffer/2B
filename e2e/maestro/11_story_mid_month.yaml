@@ -24,10 +24,10 @@ tags: [smoke]
     centerElement: true
 - assertVisible: ".*₪20,000.*"
 - scrollUntilVisible:
-    element: {id: money_transactions}
+    element: {id: money_lines}
     direction: DOWN
     centerElement: true
-- tapOn: {id: money_transactions}
+- tapOn: {id: money_lines}
 - extendedWaitUntil:
     visible: {id: tx_content}
     timeout: 30000

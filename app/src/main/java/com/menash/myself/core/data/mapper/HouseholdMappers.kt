@@ -11,7 +11,8 @@ object HouseholdMappers {
             ownerUid = data.ownerUid,
             memberUids = data.memberUids,
             partnerEmail = data.partnerEmail,
-            partnerUid = data.partnerUid
+            partnerUid = data.partnerUid,
+            ownerEmail = data.ownerEmail
         )
     }
 
@@ -22,7 +23,8 @@ object HouseholdMappers {
             ownerUid = domain.ownerUid,
             memberUids = domain.memberUids,
             partnerEmail = domain.partnerEmail,
-            partnerUid = domain.partnerUid
+            partnerUid = domain.partnerUid,
+            ownerEmail = domain.ownerEmail
         )
     }
 }

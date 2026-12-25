@@ -158,20 +158,15 @@ class PaletteGuardTest {
         "mintSoft" to 0xFF14302B.toInt(),
     )
 
-    private val colorAllowList = setOf(
-        "java/com/menash/myself/feature/household/ui/HouseholdCardComponents.kt",
-    )
+    private val colorAllowList = emptySet<String>()
 
     private val legacyChromeAllowList = setOf(
         "java/com/menash/myself/core/auth/SignInScreen.kt",
-        "java/com/menash/myself/feature/household/ui/HouseholdCardComponents.kt",
-        "java/com/menash/myself/feature/household/ui/HouseholdScreen.kt",
         "java/com/menash/myself/feature/settings/ui/SettingsDialog.kt",
     )
 
     private val fontSizeAllowList = setOf(
         "java/com/menash/myself/core/auth/SignInScreen.kt",
-        "java/com/menash/myself/feature/household/ui/HouseholdCardComponents.kt",
         "java/com/menash/myself/feature/settings/ui/SettingsDialog.kt",
     )
 }

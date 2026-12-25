@@ -1,6 +1,5 @@
 <resources>
     <string name="app_name">2B</string>
-    <string name="for_whom_mine">שלי</string>
     <string name="ui_str_2">סגור</string>
     <string name="ui_str_7">לכידה מהירה</string>
     <string name="ui_str_8">מצב לא מקוון - הנתונים נשמרים מקומית במכשיר</string>
@@ -8,28 +7,9 @@
     <string name="ui_str_60">חזור</string>
     <string name="ui_str_92">ביטול</string>
     <string name="ui_str_172">האם אתה בטוח שברצונך להתנתק? תוכל להתחבר שוב בכל עת.</string>
-    <string name="ui_str_173">נא להזין כתובת אימייל תקינה</string>
-    <string name="ui_google_174">התנתק מחשבון Google</string>
-    <string name="ui_str_175">ההזמנה נשמרה בהצלחה!</string>
     <string name="ui_str_176">התנתקות מהחשבון</string>
-    <string name="ui_str_177">משתמש מחובר</string>
-    <string name="ui_str_178">שגיאה בטעינת משק הבית</string>
     <string name="ui_str_179">התנתק</string>
     <string name="ui_str_180">חזרה</string>
-    <string name="ui_str_181">ניהול משק בית ומרחבים</string>
-    <string name="ui_google_182">אימייל Google של בת הזוג</string>
-    <string name="ui_str_183">משימות ופריטים שמיועדים עבור בת הזוג.</string>
-    <string name="ui_google_184">שלח הזמנה לחשבון Google</string>
-    <string name="ui_google_185">הזן את כתובת ה-Google של אשתך. ברגע שהיא תתחבר לאפליקציה מחשבונה, היא תצטרף מיידית למשק הבית ותראה את כל הפריטים המשותפים.</string>
-    <string name="ui_str_186">חיבור בן/בת הזוג לבית</string>
-    <string name="ui_str_187">לכל פריט באפליקציה יש שיוך ברור למרחב כדי למנוע עומס ובלאגן:</string>
-    <string name="ui_str_188">של אשתי</string>
-    <string name="ui_3_189">3 המרחבים של הבית</string>
-    <string name="ui_str_190">של שנינו (משותף)</string>
-    <string name="ui_str_191">משימות לבית, טיסות, קניות, וכל מה שמנוהל יחד.</string>
-    <string name="ui_str_192">הזמנה ממתינה לחיבור:</string>
-    <string name="ui_str_193">משימות ופריטים שמיועדים עבורך.</string>
-    <string name="ui_str_194">מחובר/ת למשק הבית:</string>
     <string name="ui_str_241">העדפות</string>
     <string name="ui_str_242">שמור</string>
 
