@@ -33,12 +33,13 @@ class FloatingNavBarStructureTest {
     val composeRule = createComposeRule()
 
     @Test
-    fun nav_hasFourTabsInSpecOrder_andOnlyHomeIsSelected() {
+    fun nav_hasFiveTabsInSpecOrder_andOnlyHomeIsSelected() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val expected = listOf(
             "בית" to R.string.nav_home,
             "כסף" to R.string.nav_money,
             "שעות" to R.string.nav_hours,
+            "למידה" to R.string.nav_learning,
             "אני" to R.string.nav_me,
         )
         expected.forEach { (label, res) ->
@@ -54,7 +55,7 @@ class FloatingNavBarStructureTest {
         val tabs = bar.children.filter { node ->
             node.config.getOrNull(SemanticsProperties.Role) == Role.Tab
         }
-        assertEquals(4, tabs.size)
+        assertEquals(5, tabs.size)
         tabs.forEachIndexed { index, tab ->
             assertEquals(expected[index].first, tab.collectTexts().single())
             val selected = tab.config.getOrNull(SemanticsProperties.Selected) == true
@@ -64,9 +65,9 @@ class FloatingNavBarStructureTest {
     }
 
     @Test
-    fun bar_isHomeMoneyHoursMe() {
+    fun bar_isHomeMoneyHoursLearningMe() {
         assertEquals(
-            listOf(ShellRoute.Home, ShellRoute.Money, ShellRoute.Hours, ShellRoute.Me),
+            listOf(ShellRoute.Home, ShellRoute.Money, ShellRoute.Hours, ShellRoute.Learning, ShellRoute.Me),
             shellTabs.map { tab -> tab.route },
         )
     }

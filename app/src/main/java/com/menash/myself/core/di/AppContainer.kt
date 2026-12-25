@@ -8,6 +8,8 @@ import com.menash.myself.core.data.repository.ExchangeRateRepository
 import com.menash.myself.core.data.repository.HouseholdRepositoryInterface
 import com.menash.myself.core.data.repository.impl.BoiExchangeRateRepository
 import com.menash.myself.core.data.repository.impl.FirestoreHoursRepository
+import com.menash.myself.core.data.repository.impl.FirestoreLearningRepository
+import com.menash.myself.core.external.youtube.OEmbedVideoTitles
 import com.menash.myself.core.data.repository.impl.FirestoreHouseholdRepository
 import com.menash.myself.core.data.session.DefaultErrorReporter
 import com.menash.myself.core.data.session.DefaultHouseholdSession
@@ -28,6 +30,9 @@ import java.math.BigDecimal
 import com.menash.myself.core.data.repository.impl.FirestoreMoneyRepository
 import com.menash.myself.core.data.repository.impl.FirestoreTransactionRepository
 import com.menash.myself.feature.hours.data.HoursRepository
+import com.menash.myself.feature.learning.data.LearningRepository
+import com.menash.myself.feature.learning.data.VideoTitles
+import com.menash.myself.feature.learning.widget.LearningWidgetStore
 import com.menash.myself.feature.money.data.MoneyRepository
 import com.menash.myself.feature.money.data.TransactionRepository
 import com.menash.myself.feature.money.ImportInbox
@@ -90,6 +95,15 @@ class AppContainer(private val context: Context) {
     private val firestoreHoursRepository by lazy { FirestoreHoursRepository({ firestore }) }
     val hoursRepository: HoursRepository get() = firestoreHoursRepository
 
+    // Learning videos: private to the signed-in person, like the hours
+    private val firestoreLearningRepository by lazy { FirestoreLearningRepository({ firestore }) }
+    val learningRepository: LearningRepository get() = firestoreLearningRepository
+    val videoTitles: VideoTitles by lazy { OEmbedVideoTitles() }
+    val learningWidget by lazy { LearningWidgetStore(context.applicationContext) }
+
+    /** A tab another screen asked to open (the learning widget opens the learning tab). */
+    val routeRequests = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
+
     /** Files shared into the app, waiting for the money tab's import. */
     val importInbox = ImportInbox()
     val monthTaskInbox = com.menash.myself.feature.money.MonthTaskInbox()
@@ -107,6 +121,7 @@ class AppContainer(private val context: Context) {
         ) { vmErr, hhErr, moneyErr, importErr ->
             vmErr ?: hhErr ?: moneyErr ?: importErr
         }.combine(firestoreHoursRepository.errorFlow) { others, hoursErr -> others ?: hoursErr }
+            .combine(firestoreLearningRepository.errorFlow) { others, learningErr -> others ?: learningErr }
     }
 
     fun clearErrors() {
@@ -115,5 +130,6 @@ class AppContainer(private val context: Context) {
         firestoreMoneyRepository.clearError()
         firestoreTransactionRepository.clearError()
         firestoreHoursRepository.clearError()
+        firestoreLearningRepository.clearError()
     }
 }
