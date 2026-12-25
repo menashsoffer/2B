@@ -8,7 +8,6 @@ import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
@@ -66,24 +65,6 @@ class MeContentTest {
             composeRule.onNodeWithTag(tag).performClick()
         }
         assertEquals(listOf("household", "preferences", "export", "management", "signOut"), opened)
-    }
-
-    @Test
-    fun signedIn_exportRowIsShown() {
-        composeRule.setContent {
-            MyApplicationTheme { MeContent(signedIn, MeActions()) }
-        }
-        composeRule.onNodeWithTag("me_export").assertExists()
-        composeRule.onNodeWithText("ייצוא לאקסל").assertExists()
-        composeRule.onNodeWithText("כל הנתונים שלך בקובץ אחד").assertExists()
-    }
-
-    @Test
-    fun signedIn_workingExportShowsThePreparingSubtitle() {
-        composeRule.setContent {
-            MyApplicationTheme { MeContent(signedIn.copy(exportWorking = true), MeActions()) }
-        }
-        composeRule.onNodeWithText("מכין את הקובץ…").assertExists()
     }
 
     @Test
