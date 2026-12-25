@@ -1,15 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="insurance_title">ביטוחים</string>
-    <string name="insurance_entry">ביטוחים</string>
-    <string name="insurance_entry_start">להוסיף את פוליסות הביטוח</string>
-    <string name="insurance_entry_detail">%1$s בחודש · %2$d פוליסות</string>
-    <string name="insurance_entry_overlap">%1$s בחודש · יש כפל לבדוק</string>
     <string name="insurance_empty_title">עוד אין פוליסות</string>
     <string name="insurance_empty_detail">מוסיפים כל פוליסה עם החברה, על מי היא, הפרמיה והכיסויים. כך רואים כמה כל הביטוחים עולים, מתי הם מתחדשים ואיפה יש כפל.</string>
     <string name="insurance_monthly">כל הביטוחים בחודש</string>
     <string name="insurance_yearly">%1$s בשנה</string>
-    <string name="insurance_overlaps">%1$d כיסויים כפולים</string>
+    <plurals name="insurance_overlaps">
+        <item quantity="one">כיסוי אחד כפול</item>
+        <item quantity="other">%1$d כיסויים כפולים</item>
+    </plurals>
     <string name="insurance_overlap_row">%1$s: %2$s</string>
     <string name="insurance_overlap_detail">מכוסה ב-%1$d פוליסות: %2$s</string>
     <string name="insurance_renewals">חידושים</string>

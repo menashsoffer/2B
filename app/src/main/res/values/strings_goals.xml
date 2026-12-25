@@ -2,9 +2,6 @@
 <resources>
     <string name="goals_title">האם אפשר?</string>
     <string name="goals_subtitle">מטרות שרוצים להגיע אליהן, ומה צריך כדי שיסתדר</string>
-    <string name="goals_entry">האם אפשר?</string>
-    <string name="goals_entry_detail">לבדוק מטרה לפני שמתחייבים</string>
-    <string name="goals_entry_count">%1$d מטרות</string>
     <string name="goals_basis_plan">החישוב לפי העודף המתוכנן לחודש: %1$s. אחרי שייסגרו חודשים הוא יתבסס על מה שנחסך בפועל.</string>
     <string name="goals_basis_closed">החישוב לפי החיסכון הממוצע בחודשים שנסגרו: %1$s בחודש.</string>
     <string name="goals_basis_none">עוד אין תכנון חודשי, אז אין על מה לחשב. כדאי להתחיל מההכנסות וההוצאות בחודש.</string>

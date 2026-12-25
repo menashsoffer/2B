@@ -8,7 +8,6 @@
     <string name="summary_subtitle">החודש סגור. המספרים לא ישתנו</string>
     <string name="summary_left">נשאר בפועל</string>
     <string name="summary_left_percent">%1$s%% מההכנסה</string>
-    <string name="summary_income_expenses">הכנסה %1$s · הוצאה %2$s</string>
     <string name="summary_vs_average_more">%1$s יותר מהממוצע של %2$d החודשים הסגורים שלפניו</string>
     <string name="summary_vs_average_less">%1$s פחות מהממוצע של %2$d החודשים הסגורים שלפניו</string>
     <string name="summary_vs_average_same">בדיוק כמו הממוצע של %1$d החודשים הסגורים שלפניו</string>

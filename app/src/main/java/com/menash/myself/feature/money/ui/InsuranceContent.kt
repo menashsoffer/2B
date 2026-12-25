@@ -25,6 +25,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.menash.myself.R
@@ -110,7 +111,7 @@ private fun Overlaps(snapshot: InsuranceSnapshot, policies: List<InsurancePolicy
     val byId = policies.associateBy { it.id }
     var open by rememberSaveable { mutableStateOf(false) }
     KnowCard(
-        stringResource(R.string.insurance_overlaps, snapshot.overlaps.size), Modifier.testTag("insurance_overlaps"),
+        pluralStringResource(R.plurals.insurance_overlaps, snapshot.overlaps.size, snapshot.overlaps.size), Modifier.testTag("insurance_overlaps"),
         detail = stringResource(R.string.insurance_overlaps_detail), icon = Icons.Outlined.ContentCopy, onClick = { open = !open },
     )
     if (open) MoneySurface(testTag = "insurance_overlap_rows") {

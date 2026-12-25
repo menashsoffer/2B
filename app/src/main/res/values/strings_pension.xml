@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="pension_title">פנסיה וחיסכון</string>
-    <string name="pension_subtitle">תמונת מצב של היום, לפי הדוח הרבעוני</string>
-    <string name="pension_entry">פנסיה וחיסכון</string>
-    <string name="pension_entry_start">להוסיף קרן פנסיה, השתלמות או גמל</string>
-    <string name="pension_entry_detail">שווי %1$s · דמי ניהול %2$s בשנה</string>
     <string name="pension_empty_title">עוד אין קרנות</string>
     <string name="pension_empty_detail">מוסיפים כל קרן עם השווי, סך ההפקדות ודמי הניהול מהדוח האחרון. אין כאן תחזית לעתיד, רק המצב היום.</string>
     <string name="pension_total_value">שווי כל הקרנות</string>
@@ -47,6 +43,4 @@
     <string name="pension_delete_title">למחוק את %1$s?</string>
     <string name="pension_delete_confirm">מחיקה</string>
     <string name="pension_keep">ביטול</string>
-    <string name="money_net_worth_liquid">נכסים וחובות</string>
-    <string name="money_net_worth_pension">חיסכון פנסיוני (לא נזיל)</string>
 </resources>

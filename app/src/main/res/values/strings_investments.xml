@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="invest_entry">תיק השקעות</string>
-    <string name="invest_entry_start">ייכנס מקובץ עדכון</string>
-    <string name="invest_entry_detail">חומש: %1$s</string>
     <string name="invest_title">תיק השקעות</string>
     <string name="invest_empty">עוד אין נתוני השקעות. הם ייכנסו מקובץ עדכון.</string>
     <string name="invest_as_of">לפי מחירים מ-%1$s</string>

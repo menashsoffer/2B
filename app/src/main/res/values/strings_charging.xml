@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="charging_title">טעינות</string>
-    <string name="charging_entry">טעינות הרכב</string>
-    <string name="charging_entry_detail">רישום טעינה, כמה עלה השנה ומחיר לקוט״ש</string>
     <string name="charging_pick">טעינת רכב</string>
     <string name="charging_add">טעינה חדשה</string>
     <string name="charging_loading">טוען את הטעינות…</string>

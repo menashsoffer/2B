@@ -16,9 +16,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import com.menash.myself.R
+import com.menash.myself.core.designsystem.component.DataCard
 import com.menash.myself.core.designsystem.component.FloatingNavBarDefaults
+import com.menash.myself.core.designsystem.component.MoneyFigure
+import com.menash.myself.core.designsystem.component.RankedBar
 import com.menash.myself.core.designsystem.theme.AppType
+import com.menash.myself.core.designsystem.theme.AreaTone
 import com.menash.myself.core.designsystem.theme.Spacing
 import com.menash.myself.core.designsystem.theme.appColors
 import com.menash.myself.feature.money.MonthSummaryUi
@@ -40,7 +45,7 @@ fun MonthSummaryContent(ui: MonthSummaryUi, onBack: () -> Unit, modifier: Modifi
             .padding(FloatingNavBarDefaults.contentPadding())
             .padding(start = Spacing.s16, end = Spacing.s16, top = Spacing.s8)
             .testTag("summary_content"),
-        verticalArrangement = Arrangement.spacedBy(Spacing.s16),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         val month = ui.month ?: return@Column
         MoneySubScreen(
@@ -52,14 +57,14 @@ fun MonthSummaryContent(ui: MonthSummaryUi, onBack: () -> Unit, modifier: Modifi
         Headline(view)
         if (view.classes.isNotEmpty()) {
             SectionTitle(stringResource(R.string.summary_by_class))
-            MoneySurface(testTag = "summary_classes") {
+            val most = view.classes.maxOf { it.actual.agorot }.coerceAtLeast(1L).toFloat()
+            DataCard(Modifier.testTag("summary_classes")) {
                 view.classes.forEach { row ->
-                    AmountRow(
-                        title = classTitle(row.klass),
-                        amount = formatMoney(row.actual),
-                        detail = row.planned?.let { stringResource(R.string.summary_planned, formatMoney(it)) }
-                            ?: stringResource(R.string.period_no_plan),
-                        amountColor = if (row.planned != null && row.actual > row.planned) MaterialTheme.appColors.danger else null,
+                    val over = row.planned != null && row.actual > row.planned
+                    RankedBar(
+                        classTitle(row.klass), formatMoney(row.actual), row.actual.agorot / most, color = if (over) AreaTone.Amber.color else AreaTone.Teal.color,
+                        note = row.planned?.let { stringResource(R.string.summary_planned, formatMoney(it)) } ?: stringResource(R.string.period_no_plan),
+                        noteColor = if (over) MaterialTheme.appColors.warning else null,
                     )
                 }
             }
@@ -100,34 +105,27 @@ fun MonthSummaryContent(ui: MonthSummaryUi, onBack: () -> Unit, modifier: Modifi
 @Composable
 private fun Headline(view: MonthSummaryView) {
     val colors = MaterialTheme.appColors
-    MoneySurface(testTag = "summary_headline") {
-        Column(Modifier.padding(Spacing.s16), verticalArrangement = Arrangement.spacedBy(Spacing.s8)) {
-            Caption(stringResource(R.string.summary_left))
-            Text(
-                formatMoney(view.left),
-                style = AppType.number,
-                color = if (view.left.isNegative()) colors.danger else colors.textPrimary,
-                modifier = Modifier.testTag("summary_left"),
-            )
-            view.leftPercent?.let { Caption(stringResource(R.string.summary_left_percent, it.toPlainString())) }
-            Caption(stringResource(R.string.summary_income_expenses, formatMoney(view.income), formatMoney(view.expenses)))
-            val diff = view.vsAverage
-            Text(
-                text = when {
-                    diff == null -> stringResource(R.string.summary_first)
-                    diff.isPositive() -> stringResource(R.string.summary_vs_average_more, formatMoney(diff), view.previousCount)
-                    diff.isNegative() -> stringResource(R.string.summary_vs_average_less, formatMoney(-diff), view.previousCount)
-                    else -> stringResource(R.string.summary_vs_average_same, view.previousCount)
-                },
-                style = AppType.body,
-                color = when {
-                    diff == null -> colors.textSecondary
-                    diff.isNegative() -> colors.warning
-                    else -> colors.success
-                },
-                modifier = Modifier.testTag("summary_vs_average"),
-            )
-        }
+    DataCard(Modifier.testTag("summary_headline")) {
+        Caption(stringResource(R.string.summary_left))
+        MoneyFigure(view.left, Modifier.testTag("summary_left"))
+        view.leftPercent?.let { Caption(stringResource(R.string.summary_left_percent, it.toPlainString())) }
+        InAndOut(view.income, view.expenses)
+        val diff = view.vsAverage
+        Text(
+            text = when {
+                diff == null -> stringResource(R.string.summary_first)
+                diff.isPositive() -> stringResource(R.string.summary_vs_average_more, formatMoney(diff), view.previousCount)
+                diff.isNegative() -> stringResource(R.string.summary_vs_average_less, formatMoney(-diff), view.previousCount)
+                else -> stringResource(R.string.summary_vs_average_same, view.previousCount)
+            },
+            style = AppType.body,
+            color = when {
+                diff == null -> colors.textSecondary
+                diff.isNegative() -> colors.warning
+                else -> colors.success
+            },
+            modifier = Modifier.testTag("summary_vs_average"),
+        )
     }
 }
 

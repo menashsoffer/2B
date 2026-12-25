@@ -5,7 +5,6 @@
     <string name="learning_subtitle">סרטון ביום, דבר אחד שלמדת</string>
     <string name="learning_waiting">קורא את הסרטונים…</string>
     <string name="learning_signed_out">צריך להתחבר כדי לשמור סרטונים</string>
-    <string name="learning_today_value">%1$d מתוך %2$d</string>
     <string name="learning_days_detail">%1$d ימי למידה ב־30 הימים האחרונים</string>
     <string name="learning_goal_reached">הגעת ליעד היום</string>
     <string name="learning_minimum_met">יום למידה. עוד סרטון ותגיע ליעד</string>
@@ -14,7 +13,6 @@
     <string name="learning_add">הוספת סרטון</string>
     <string name="learning_add_hint">הכי מהר: ב־YouTube לוחצים "שיתוף" ובוחרים 2B</string>
     <string name="learning_today_list">הסרטונים של היום</string>
-    <string name="learning_library">הספרייה</string>
     <string name="learning_search">חיפוש בכותרת, בנושא או במה שלמדת</string>
     <string name="learning_library_empty">עוד אין סרטונים</string>
     <string name="learning_library_no_match">לא נמצא סרטון כזה</string>

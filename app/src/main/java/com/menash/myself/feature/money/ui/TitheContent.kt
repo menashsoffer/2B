@@ -2,6 +2,7 @@ package com.menash.myself.feature.money.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -12,6 +13,9 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -20,10 +24,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import com.menash.myself.R
+import com.menash.myself.core.designsystem.component.DataCard
 import com.menash.myself.core.designsystem.component.FloatingNavBarDefaults
+import com.menash.myself.core.designsystem.component.GroupTitle
+import com.menash.myself.core.designsystem.component.LevelBar
+import com.menash.myself.core.designsystem.component.MoneyFigure
 import com.menash.myself.core.designsystem.component.PrimaryButton
 import com.menash.myself.core.designsystem.theme.AppType
+import com.menash.myself.core.designsystem.theme.AreaTone
 import com.menash.myself.core.designsystem.theme.Spacing
 import com.menash.myself.core.designsystem.theme.appColors
 import com.menash.myself.core.domain.model.Money
@@ -59,9 +69,12 @@ fun TitheContent(ui: TitheUi, actions: TitheActions, modifier: Modifier = Modifi
             .padding(FloatingNavBarDefaults.contentPadding())
             .padding(start = Spacing.s16, end = Spacing.s16, top = Spacing.s8)
             .testTag("tithe_content"),
-        verticalArrangement = Arrangement.spacedBy(Spacing.s16),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        MoneySubScreen(title = stringResource(R.string.tithe_title), subtitle = stringResource(R.string.tithe_subtitle), onBack = actions.onClose)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(1f)) { MoneySubScreen(title = stringResource(R.string.tithe_title), onBack = actions.onClose) }
+            if (ui.view != null) HeaderIcon(Icons.Outlined.Settings, R.string.tithe_settings, "tithe_settings", actions.onSettings)
+        }
         val view = ui.view
         if (view == null) {
             MoneySurface(testTag = "tithe_start") {
@@ -92,41 +105,31 @@ fun TitheContent(ui: TitheUi, actions: TitheActions, modifier: Modifier = Modifi
                 }
             }
             Donations(view, actions)
-            TextButton(onClick = actions.onSettings, modifier = Modifier.testTag("tithe_settings")) {
-                Text(stringResource(R.string.tithe_settings), style = AppType.body)
-            }
         }
     }
 }
 
+/** What is still owed, and how much of what was due has been given. */
 @Composable
 private fun Balance(view: TitheView) {
-    val colors = MaterialTheme.appColors
     val balance = view.balance
-    MoneySurface(testTag = "tithe_balance") {
-        Column(modifier = Modifier.padding(horizontal = Spacing.s16, vertical = Spacing.s8)) {
-            Text(
-                text = stringResource(
-                    when {
-                        balance > Money.ZERO -> R.string.tithe_owed
-                        balance < Money.ZERO -> R.string.tithe_ahead
-                        else -> R.string.tithe_settled
-                    }
-                ),
-                style = AppType.caption,
-                color = colors.textSecondary,
-            )
-            Text(
-                text = formatMoney(Money(Math.abs(balance.agorot))),
-                style = AppType.number,
-                color = if (balance > Money.ZERO) colors.warning else colors.success,
-            )
-            Text(
-                text = stringResource(R.string.tithe_since, hebrewMonthYear(view.effectiveStart)),
-                style = AppType.caption,
-                color = colors.textSecondary,
-            )
+    DataCard(Modifier.testTag("tithe_balance")) {
+        Quiet(
+            stringResource(
+                when {
+                    balance > Money.ZERO -> R.string.tithe_owed
+                    balance < Money.ZERO -> R.string.tithe_ahead
+                    else -> R.string.tithe_settled
+                },
+            ),
+        )
+        MoneyFigure(Money(Math.abs(balance.agorot)))
+        val due = balance + view.donated
+        if (due.isPositive() && !view.donated.isNegative()) {
+            LevelBar((view.donated.agorot.toDouble() / due.agorot).toFloat(), color = AreaTone.Amber.color, splashKey = view.donated)
+            Quiet(stringResource(R.string.tithe_given_of, formatMoney(view.donated), formatMoney(due)))
         }
+        Quiet(stringResource(R.string.tithe_since, hebrewMonthYear(view.effectiveStart)))
     }
 }
 
@@ -170,12 +173,10 @@ private fun Breakdown(view: TitheView) {
 
 @Composable
 private fun Donations(view: TitheView, actions: TitheActions) {
-    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        SectionTitle(stringResource(R.string.tithe_donations), modifier = Modifier.weight(1f))
-        TextButton(onClick = actions.onAddDonation, modifier = Modifier.testTag("tithe_add_donation")) {
-            Text(stringResource(R.string.tithe_add), style = AppType.caption)
-        }
-    }
+    GroupTitle(
+        stringResource(R.string.tithe_donations), actionIcon = Icons.Outlined.Add, actionLabel = stringResource(R.string.tithe_add),
+        actionTag = "tithe_add_donation", onAction = actions.onAddDonation,
+    )
     MoneySurface(testTag = "tithe_donations") {
         if (view.donations.isEmpty()) {
             AmountRow(title = stringResource(R.string.tithe_no_donations), amount = null)

@@ -15,8 +15,6 @@
     <string name="money_collapsed">מקופל</string>
     <!-- Money tab -->
     <string name="money_tab_month">החודש</string>
-    <string name="money_tab_big_picture">התמונה הגדולה</string>
-    <string name="money_tools">כלים ומחשבונים</string>
     <string name="money_empty_title">עוד לא הגדרתם את החודש</string>
     <string name="money_empty_description">מתחילים מהכנסה אחת. כל השאר אפשר להוסיף אחר כך.</string>
     <string name="money_empty_action">להתחיל</string>
@@ -38,7 +36,6 @@
     <string name="money_row_free">פנוי</string>
 
     <!-- Big picture -->
-    <string name="money_net_worth">שווי נקי</string>
     <string name="money_net_worth_empty">עוד לא הוספתם נכסים</string>
     <string name="money_assets">נכסים והתחייבויות</string>
     <string name="money_asset_updated">עודכן %1$s</string>
@@ -47,11 +44,8 @@
     <string name="money_cushion">כרית ביטחון</string>
     <string name="money_cushion_value">%1$s חודשים</string>
     <string name="money_cushion_basis">לפי ההוצאות המתוכננות</string>
-    <string name="money_cushion_empty">תופיע אחרי שתגדירו את החודש ותוסיפו נכס נזיל</string>
     <string name="money_debts">חובות</string>
-    <string name="money_debt_detail">יתרה %1$s · %2$s לחודש · עוד %3$d תשלומים</string>
     <string name="money_savings">חסכונות</string>
-    <string name="money_saving_detail">%1$s לחודש · נצבר %2$s</string>
     <string name="money_saving_maturity">עד %1$s</string>
     <string name="money_maturity_add">להוסיף תאריך פירעון</string>
     <string name="money_maturity_month">+ חודש</string>
@@ -59,7 +53,6 @@
     <string name="money_maturity_year">+ שנה</string>
     <string name="money_maturity_none">בלי תאריך</string>
     <string name="money_saving_rate">חיסכון חודשי ממוצע</string>
-    <string name="money_saving_rate_empty">יופיע אחרי סגירת החודש הראשונה</string>
     <string name="money_none_yet">עוד אין</string>
 
     <!-- Add / edit -->

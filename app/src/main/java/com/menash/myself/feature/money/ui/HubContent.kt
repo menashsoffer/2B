@@ -3,7 +3,7 @@ package com.menash.myself.feature.money.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material3.MaterialTheme
@@ -15,14 +15,13 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import com.menash.myself.R
 import com.menash.myself.core.designsystem.component.AreaLabel
-import com.menash.myself.core.designsystem.component.ColorKey
 import com.menash.myself.core.designsystem.component.DataCard
 import com.menash.myself.core.designsystem.component.MiniColumns
 import com.menash.myself.core.designsystem.component.MoneyFigure
 import com.menash.myself.core.designsystem.component.SplitBar
+import com.menash.myself.core.designsystem.component.arriving
 import com.menash.myself.core.designsystem.component.charts.LineChart
 import com.menash.myself.core.designsystem.component.charts.LinePoint
-import com.menash.myself.core.designsystem.component.arriving
 import com.menash.myself.core.designsystem.theme.AppType
 import com.menash.myself.core.designsystem.theme.AreaTone
 import com.menash.myself.core.designsystem.theme.Spacing
@@ -134,13 +133,4 @@ private fun WorthHistory(picture: BigPicture) {
     if (picture.netWorth == null || points.count { it.value != null } < 2) return
     SectionTitle(stringResource(R.string.chart_worth))
     DataCard(Modifier.testTag("money_chart_worth")) { LineChart(points, { formatMoney(Money(it)) }, testTag = "chart_worth") }
-}
-
-/** Income and spending as keys under a pair of columns. */
-@Composable
-internal fun FlowKeys(flow: MonthFlowPoint) {
-    Row(Modifier.padding(top = Spacing.s4), horizontalArrangement = Arrangement.spacedBy(Spacing.s24)) {
-        ColorKey(stringResource(R.string.month_in), AreaTone.Teal.color, value = formatMoney(flow.income))
-        ColorKey(stringResource(R.string.month_out), AreaTone.Amber.color, value = formatMoney(flow.expenses))
-    }
 }

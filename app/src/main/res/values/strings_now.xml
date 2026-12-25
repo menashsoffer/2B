@@ -1,12 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="now_title">עכשיו</string>
-    <string name="now_subtitle">עו״ש, מינוס וריביות</string>
-    <string name="now_entry">עכשיו בעו״ש</string>
-    <string name="now_entry_start">להוסיף חשבון בנק ולראות יתרה, מינוס וריביות</string>
-    <string name="now_entry_detail">נכון ל־%1$s · ריביות %2$s בחודש</string>
     <string name="now_empty">עוד אין חשבון בנק. מוסיפים יתרה, מסגרת וריבית, והמסך מחשב את השאר.</string>
-    <string name="now_balance_label">יתרה בעו״ש</string>
     <string name="now_as_of">נכון ל־%1$s</string>
     <string name="now_as_of_old">נכון ל־%1$s, לפני %2$d ימים</string>
     <string name="now_in_credit">ביתרת זכות</string>
