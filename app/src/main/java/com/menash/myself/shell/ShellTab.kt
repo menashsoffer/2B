@@ -5,8 +5,8 @@ import androidx.compose.material.icons.outlined.AccountBalanceWallet
 import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material.icons.outlined.Spa
 import androidx.compose.material.icons.outlined.ShoppingBag
 import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -17,6 +17,7 @@ object ShellRoute {
     const val Home = "home"
     const val Money = "money"
     const val Hours = "hours"
+    const val Learning = "learning"
     const val Life = "life"
     const val Me = "me"
     const val Dreams = "dreams"
@@ -41,14 +42,14 @@ data class ShellTab(
 )
 
 /**
- * The bar: בית · כסף · שעות · (חיים) · אני. חיים holds tasks, dreams, fitness and the calendar,
- * which are not finished yet, so it is only in debug builds (v1 scope, 02/11/2026).
+ * The bar: בית · כסף · שעות · למידה · אני. חיים (old tasks, dreams, fitness, calendar) left the bar on
+ * 25/12/2026 to make room for למידה; debug builds still register its routes until they are deleted.
  */
 fun shellTabsFor(debug: Boolean): List<ShellTab> = listOfNotNull(
     ShellTab(ShellRoute.Home, R.string.nav_home, Icons.Outlined.Home, "nav_home"),
     ShellTab(ShellRoute.Money, R.string.nav_money, Icons.Outlined.AccountBalanceWallet, "nav_money"),
     ShellTab(ShellRoute.Hours, R.string.nav_hours, Icons.Outlined.Schedule, "nav_hours"),
-    ShellTab(ShellRoute.Life, R.string.nav_life, Icons.Outlined.Spa, "nav_life").takeIf { debug },
+    ShellTab(ShellRoute.Learning, R.string.nav_learning, Icons.Outlined.School, "nav_learning"),
     ShellTab(ShellRoute.Me, R.string.nav_me, Icons.Outlined.Person, "nav_me"),
 )
 

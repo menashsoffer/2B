@@ -116,6 +116,14 @@ fun AppShell(
         if (sharedFiles.isNotEmpty()) navController.openShellRoute(ShellRoute.Money)
     }
 
+    // The learning widget asks for its tab.
+    val routeRequest by appContainer.routeRequests.collectAsStateWithLifecycle()
+    LaunchedEffect(routeRequest) {
+        val route = routeRequest ?: return@LaunchedEffect
+        if (route in shellTabRoutes) navController.openShellRoute(route)
+        appContainer.routeRequests.value = null
+    }
+
     AppShellContent(
         state = AppShellState(
             selectedRoute = selectedRoute,

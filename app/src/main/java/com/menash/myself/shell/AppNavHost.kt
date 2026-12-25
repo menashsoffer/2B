@@ -60,6 +60,11 @@ fun AppNavHost(
                 screens.hours()
             }
         }
+        navigation(startDestination = "${ShellRoute.Learning}/main", route = ShellRoute.Learning) {
+            composable("${ShellRoute.Learning}/main") {
+                screens.learning()
+            }
+        }
         navigation(startDestination = "${ShellRoute.Me}/main", route = ShellRoute.Me) {
             composable("${ShellRoute.Me}/main") {
                 screens.me(

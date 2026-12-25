@@ -46,7 +46,10 @@ class MainActivity : ComponentActivity() {
         // The app is always dark, so the system bar icons are always light.
         val bars = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
         enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
-        if (savedInstanceState == null) offerSharedFiles(intent)
+        if (savedInstanceState == null) {
+            offerSharedFiles(intent)
+            offerRoute(intent)
+        }
         setContent {
             val appContainer = LocalAppContainer.current
             MyApplicationTheme {
@@ -71,6 +74,17 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         offerSharedFiles(intent)
+        offerRoute(intent)
+    }
+
+    /** The learning widget opens the app on its tab. */
+    private fun offerRoute(intent: Intent?) {
+        val route = intent?.getStringExtra(EXTRA_ROUTE) ?: return
+        (application as MyselfApp).appContainer.routeRequests.value = route
+    }
+
+    companion object {
+        const val EXTRA_ROUTE = "com.menash.myself.ROUTE"
     }
 
     /** A bank or card file shared into the app waits in the inbox until the money tab reads it. */

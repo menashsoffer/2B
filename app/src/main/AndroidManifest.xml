@@ -52,6 +52,34 @@
             </intent-filter>
         </activity>
 
+        <!-- YouTube "share" saves a learning video without opening the whole app -->
+        <activity
+            android:name=".feature.learning.ShareLessonActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:label="@string/learning_share_label"
+            android:taskAffinity=""
+            android:theme="@style/Theme.MyApplication.Sheet"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name=".feature.learning.widget.LearningWidgetProvider"
+            android:exported="false"
+            android:label="@string/learning_widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_learning_info" />
+        </receiver>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

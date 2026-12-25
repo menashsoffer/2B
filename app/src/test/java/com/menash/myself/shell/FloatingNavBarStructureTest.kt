@@ -34,13 +34,13 @@ class FloatingNavBarStructureTest {
     val composeRule = createComposeRule()
 
     @Test
-    fun nav_hasFiveDebugTabsInSpecOrder_andOnlyHomeIsSelected() {
+    fun nav_hasFiveTabsInSpecOrder_andOnlyHomeIsSelected() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val expected = listOf(
             "בית" to R.string.nav_home,
             "כסף" to R.string.nav_money,
             "שעות" to R.string.nav_hours,
-            "חיים" to R.string.nav_life,
+            "למידה" to R.string.nav_learning,
             "אני" to R.string.nav_me,
         )
         expected.forEach { (label, res) ->
@@ -66,9 +66,9 @@ class FloatingNavBarStructureTest {
     }
 
     @Test
-    fun releaseBar_isHomeMoneyHoursMe() {
+    fun releaseBar_isHomeMoneyHoursLearningMe() {
         assertEquals(
-            listOf(ShellRoute.Home, ShellRoute.Money, ShellRoute.Hours, ShellRoute.Me),
+            listOf(ShellRoute.Home, ShellRoute.Money, ShellRoute.Hours, ShellRoute.Learning, ShellRoute.Me),
             com.menash.myself.shell.shellTabsFor(false).map { tab -> tab.route },
         )
     }
