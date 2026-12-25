@@ -12,6 +12,7 @@ import com.menash.myself.feature.hours.data.HoursRepository
 import com.menash.myself.feature.learning.data.LearningRepository
 import com.menash.myself.feature.money.data.MoneyRepository
 import com.menash.myself.feature.money.data.TransactionRepository
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -52,19 +53,25 @@ class ExportViewModel(
         if (mutableState.value == ExportState.Working || mutableState.value is ExportState.Ready) return
         mutableState.value = ExportState.Working
         viewModelScope.launch {
-            val input = readOnce()
-            if (input == null) {
+            try {
+                val input = readOnce()
+                if (input == null) {
+                    fail()
+                    return@launch
+                }
+                val sheets = withContext(work) { exportSheets(input) }
+                if (sheets.isEmpty()) {
+                    mutableState.value = ExportState.Empty
+                    events?.send(UiEvent.ExportEmpty)
+                    return@launch
+                }
+                val bytes = withContext(work) { writeXlsx(sheets) }
+                mutableState.value = ExportState.Ready("2B-${today()}.xlsx", bytes)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
                 fail()
-                return@launch
             }
-            val sheets = withContext(work) { exportSheets(input) }
-            if (sheets.isEmpty()) {
-                mutableState.value = ExportState.Empty
-                events?.send(UiEvent.ExportEmpty)
-                return@launch
-            }
-            val bytes = withContext(work) { writeXlsx(sheets) }
-            mutableState.value = ExportState.Ready("2B-${today()}.xlsx", bytes)
         }
     }
 
@@ -95,6 +102,8 @@ class ExportViewModel(
                 )
             }
         }
+    } catch (e: CancellationException) {
+        throw e
     } catch (_: Exception) {
         null
     }
