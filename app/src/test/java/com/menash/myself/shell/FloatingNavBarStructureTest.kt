@@ -55,7 +55,7 @@ class FloatingNavBarStructureTest {
         val tabs = bar.children.filter { node ->
             node.config.getOrNull(SemanticsProperties.Role) == Role.Tab
         }
-        assertEquals(4, tabs.size)
+        assertEquals(5, tabs.size)
         tabs.forEachIndexed { index, tab ->
             assertEquals(expected[index].first, tab.collectTexts().single())
             val selected = tab.config.getOrNull(SemanticsProperties.Selected) == true
