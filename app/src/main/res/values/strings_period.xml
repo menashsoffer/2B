@@ -15,7 +15,7 @@
     <string name="period_income">הכנסה</string>
     <string name="period_expenses">הוצאה</string>
     <string name="period_left">נשאר</string>
-    <string name="period_left_percent">נשאר %1$s · %2$s%% מההכנסה</string>
+    <string name="period_left_percent">%1$s%% ממה שנכנס</string>
     <string name="period_closed_count">%1$d חודשים סגורים · ממוצע הוצאה %2$s לחודש</string>
     <string name="period_missing">חסרים: %1$s. הם לא נספרים</string>
     <string name="period_chart">הכנסה מול הוצאה לפי חודש</string>

@@ -1,28 +1,33 @@
 package com.menash.myself.feature.learning.ui
 
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.menash.myself.R
+import com.menash.myself.core.designsystem.component.DataCard
 import com.menash.myself.core.designsystem.component.ListRow
+import com.menash.myself.core.designsystem.theme.AppType
+import com.menash.myself.core.designsystem.theme.AreaTone
 import com.menash.myself.core.designsystem.theme.appColors
+import com.menash.myself.feature.learning.domain.DayProgress
 import com.menash.myself.feature.learning.domain.Lesson
 import com.menash.myself.feature.learning.domain.LessonSource
 import java.time.format.DateTimeFormatter
@@ -60,32 +65,27 @@ internal fun sourceLabel(source: LessonSource): String = stringResource(
     },
 )
 
-/** Thirty thin bars, today at the reading end: full height at the goal, accent when the day counted. */
+/** The last thirty days as squares, today last: full colour at the goal, half when the day counted, and empty. */
 @Composable
-internal fun WindowBars(window: List<Int>, minimum: Int) {
-    val colors = MaterialTheme.appColors
-    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val top = (window.maxOrNull() ?: 0).coerceAtLeast(2)
-    val description = stringResource(R.string.learning_days_detail, window.count { it >= minimum.coerceAtLeast(1) })
-    Canvas(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(40.dp)
-            .semantics { contentDescription = description }
-            .testTag("learning_window"),
-    ) {
-        if (window.isEmpty()) return@Canvas
-        val slot = size.width / window.size
-        val bar = slot * 0.6f
-        window.forEachIndexed { index, count ->
-            val position = if (rtl) window.size - 1 - index else index
-            val height = if (count == 0) 3.dp.toPx() else size.height * count / top
-            drawRoundRect(
-                color = if (count >= minimum.coerceAtLeast(1)) colors.accent else colors.textSecondary.copy(alpha = 0.3f),
-                topLeft = Offset(position * slot + (slot - bar) / 2, size.height - height),
-                size = Size(bar, height),
-                cornerRadius = CornerRadius(bar / 2),
-            )
+internal fun WindowCard(window: List<Int>, learningDays: Int, progress: DayProgress) {
+    if (window.isEmpty()) return
+    val description = stringResource(R.string.learning_days_detail, learningDays)
+    DataCard(Modifier.testTag("learning_window")) {
+        Text(description, style = AppType.body, color = MaterialTheme.appColors.textPrimary)
+        Column(Modifier.clearAndSetSemantics {}, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            window.chunked(10).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    row.forEach { count ->
+                        val color = when {
+                            count >= progress.goal && count > 0 -> AreaTone.Amber.color
+                            count >= progress.minimum.coerceAtLeast(1) -> AreaTone.Amber.mid
+                            count > 0 -> AreaTone.Amber.low
+                            else -> MaterialTheme.appColors.cardBorder
+                        }
+                        Box(Modifier.weight(1f).aspectRatio(1f).clip(RoundedCornerShape(6.dp)).background(color))
+                    }
+                }
+            }
         }
     }
 }

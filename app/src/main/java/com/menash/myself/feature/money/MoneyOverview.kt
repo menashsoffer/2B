@@ -62,7 +62,10 @@ fun oldestSource(stored: List<StoredTransaction>, today: LocalDate, sourceClosur
         ?.let { SourceFreshness(it.key, it.value) }
 }
 
-/** A step tapped outside the money tab (on the home screen), waiting for the money tab to open its screen. */
+/** A money screen with its own tile on the home screen. */
+enum class MoneyArea { INVESTMENTS, CHARGING, INSURANCE }
+
+/** A step or a tile tapped outside the money tab (on the home screen), waiting for the money tab to open its screen. */
 class MonthTaskInbox {
     private val _pending = MutableStateFlow<MonthTask?>(null)
     val pending: StateFlow<MonthTask?> = _pending.asStateFlow()
@@ -71,6 +74,13 @@ class MonthTaskInbox {
 
     /** Returns the waiting step and clears it, so it opens once. */
     fun take(): MonthTask? = _pending.value.also { _pending.value = null }
+
+    private val _area = MutableStateFlow<MoneyArea?>(null)
+    val area: StateFlow<MoneyArea?> = _area.asStateFlow()
+
+    fun offer(area: MoneyArea) { _area.value = area }
+
+    fun takeArea(): MoneyArea? = _area.value.also { _area.value = null }
 }
 
 /**

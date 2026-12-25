@@ -196,6 +196,8 @@ data class PortfolioReturn(
 ) {
     val percentIls: BigDecimal? get() = ratio(profitIls.agorot, depositedIls.agorot)
     val percentUsd: BigDecimal? get() = ratio(profitUsd.cents, depositedUsd.cents)
+    /** The part of [profitIls] that came from the investments themselves; the rest is [currencyEffect]. */
+    val fromInvesting: Money get() = profitIls - currencyEffect
 }
 
 private fun ratio(a: Long, b: Long): BigDecimal? = if (b == 0L) null else BigDecimal.valueOf(a).divide(BigDecimal.valueOf(b), MC)

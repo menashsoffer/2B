@@ -8,7 +8,7 @@ tags: [smoke]
 - extendedWaitUntil:
     visible: {id: nav_money}
     timeout: 120000
-- tapOn: {id: nav_money}
+- runFlow: subflows/open_month.yaml
 - extendedWaitUntil:
     visible: {id: money_month_title}
     timeout: 120000
@@ -46,8 +46,11 @@ tags: [smoke]
     centerElement: true
 - tapOn: {id: money_month_summary}
 - extendedWaitUntil:
-    visible: {id: summary_overruns}
+    visible: {id: summary_headline}
     timeout: 30000
+- scrollUntilVisible:
+    element: {id: summary_overruns}
+    direction: DOWN
 - scrollUntilVisible:
     element: "מזון"
     direction: DOWN

@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,21 +14,26 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import com.menash.myself.R
 import com.menash.myself.core.designsystem.component.Chip
 import com.menash.myself.core.designsystem.component.ChipVariant
+import com.menash.myself.core.designsystem.component.DataCard
 import com.menash.myself.core.designsystem.component.FloatingNavBarDefaults
+import com.menash.myself.core.designsystem.component.GroupTitle
+import com.menash.myself.core.designsystem.component.MoneyFigure
 import com.menash.myself.core.designsystem.component.PrimaryButton
+import com.menash.myself.core.designsystem.component.SplitBar
 import com.menash.myself.core.designsystem.theme.AppType
+import com.menash.myself.core.designsystem.theme.AreaTone
 import com.menash.myself.core.designsystem.theme.Spacing
 import com.menash.myself.core.designsystem.theme.appColors
 import com.menash.myself.feature.money.FundRow
@@ -68,9 +72,9 @@ fun PensionContent(ui: PensionUi, actions: PensionActions, modifier: Modifier = 
             .padding(FloatingNavBarDefaults.contentPadding())
             .padding(start = Spacing.s16, end = Spacing.s16, top = Spacing.s8)
             .testTag("pension_content"),
-        verticalArrangement = Arrangement.spacedBy(Spacing.s16),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        MoneySubScreen(title = stringResource(R.string.pension_title), subtitle = stringResource(R.string.pension_subtitle), onBack = actions.onClose)
+        MoneySubScreen(title = stringResource(R.string.pension_title), onBack = actions.onClose)
         val total = ui.view.total
         if (total == null) {
             MoneySurface(testTag = "pension_empty") {
@@ -85,16 +89,15 @@ fun PensionContent(ui: PensionUi, actions: PensionActions, modifier: Modifier = 
             PrimaryButton(
                 text = stringResource(R.string.pension_add),
                 onClick = actions.onAdd,
+                icon = Icons.Outlined.Add,
                 modifier = Modifier.fillMaxWidth().testTag("pension_add_first"),
             )
         } else {
             Totals(total)
-            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                SectionTitle(stringResource(R.string.pension_funds), modifier = Modifier.weight(1f))
-                TextButton(onClick = actions.onAdd, modifier = Modifier.testTag("pension_add")) {
-                    Text(stringResource(R.string.pension_add), style = AppType.caption)
-                }
-            }
+            GroupTitle(
+                stringResource(R.string.pension_funds), actionIcon = Icons.Outlined.Add, actionLabel = stringResource(R.string.pension_add),
+                actionTag = "pension_add", onAction = actions.onAdd,
+            )
             MoneySurface(testTag = "pension_funds") {
                 ui.view.rows.forEach { FundItem(it, actions) }
             }
@@ -102,27 +105,25 @@ fun PensionContent(ui: PensionUi, actions: PensionActions, modifier: Modifier = 
     }
 }
 
+/** What is saved, how much of it was put in and how much it earned, and what keeping it costs. */
 @Composable
 private fun Totals(total: PensionSnapshot) {
-    val colors = MaterialTheme.appColors
-    MoneySurface(testTag = "pension_totals") {
-        Column(modifier = Modifier.padding(horizontal = Spacing.s16, vertical = Spacing.s8)) {
-            Text(stringResource(R.string.pension_total_value), style = AppType.caption, color = colors.textSecondary)
-            Text(formatMoney(total.value), style = AppType.number, color = colors.textPrimary)
+    val loss = total.profit.isNegative()
+    DataCard(Modifier.testTag("pension_totals")) {
+        Quiet(stringResource(R.string.pension_total_value))
+        MoneyFigure(total.value)
+        if (!loss) SplitBar(listOf(total.deposits.agorot to AreaTone.Blue.low, total.profit.agorot to AreaTone.Blue.color))
+        Column {
+            DotRow(stringResource(R.string.pension_total_deposits), formatMoney(total.deposits), AreaTone.Blue.low)
+            DotRow(
+                stringResource(R.string.pension_total_profit), formatMoney(total.profit), if (loss) MaterialTheme.appColors.danger else AreaTone.Blue.color,
+                detail = stringResource(R.string.pension_total_profit_detail), danger = loss,
+            )
+            DotRow(
+                stringResource(R.string.pension_total_fee), formatMoney(total.yearlyFee), AreaTone.Amber.color,
+                detail = stringResource(R.string.pension_total_fee_detail), testTag = "pension_total_fee",
+            )
         }
-        AmountRow(title = stringResource(R.string.pension_total_deposits), amount = formatMoney(total.deposits))
-        AmountRow(
-            title = stringResource(R.string.pension_total_profit),
-            detail = stringResource(R.string.pension_total_profit_detail),
-            amount = formatMoney(total.profit),
-            amountColor = if (total.profit.isNegative()) colors.danger else null,
-        )
-        AmountRow(
-            title = stringResource(R.string.pension_total_fee),
-            detail = stringResource(R.string.pension_total_fee_detail),
-            amount = formatMoney(total.yearlyFee),
-            testTag = "pension_total_fee",
-        )
     }
 }
 

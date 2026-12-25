@@ -64,12 +64,7 @@ fun AppNavHost(
                 )
             }
             composable(ShellRoute.Household) {
-                LegacyPage {
-                    HouseholdScreen(
-                        onBack = { navController.popBackStack() },
-                        onSignOut = onSignedOut,
-                    )
-                }
+                HouseholdScreen(onBack = { navController.popBackStack() })
             }
         }
         composable(RequireSignIn.Route) {
@@ -89,16 +84,5 @@ fun AppNavHost(
                 screens.signIn(succeed, closeSignIn)
             }
         }
-    }
-}
-
-@Composable
-private fun LegacyPage(content: @Composable () -> Unit) {
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(FloatingNavBarDefaults.contentPadding()),
-    ) {
-        content()
     }
 }

@@ -31,20 +31,20 @@ data class PaletteFamily(
 )
 
 private val LiquidDark = Palette(
-    background = Color(0xFF090C10),
-    card = Color(0xFF191C22),
-    cardBorder = Color(0xFF2B3038),
+    background = Color(0xFF0B0E12),
+    card = Color(0xFF161B21),
+    cardBorder = Color(0xFF232A32),
     textPrimary = Color(0xFFF2F3F5),
-    textSecondary = Color(0xFFA3A9B4),
-    accent = Color(0xFF5CF2E3),
+    textSecondary = Color(0xFFA9B1BC),
+    accent = Color(0xFF35D6C8),
     accentStrong = Color(0xFF7DFBEF),
     accentSoft = Color(0xFF123236),
     onAccent = Color(0xFF06262A),
     success = Color(0xFF9CE8B4),
-    warning = Color(0xFFFFC08A),
+    warning = Color(0xFFF0B24A),
     danger = Color(0xFFFF9DA8),
     successSoft = Color(0xFF16302A),
-    warningSoft = Color(0xFF35271B),
+    warningSoft = Color(0xFF2B2416),
     mint = Color(0xFF9CE8D0),
     mintSoft = Color(0xFF14302B),
 )

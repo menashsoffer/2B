@@ -5,6 +5,9 @@ import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -36,6 +39,14 @@ object Motion {
     fun fadeOut(duration: Int): ExitTransition = fadeOut(tween(duration, easing = easing))
     fun expand(duration: Int): EnterTransition = expandVertically(tween(duration, easing = easing)) + fadeIn(duration)
     fun shrink(duration: Int): ExitTransition = shrinkVertically(tween(duration, easing = easing)) + fadeOut(duration)
+
+    /** A screen that grows out of the card that opened it. */
+    fun growFrom(origin: TransformOrigin, duration: Int): EnterTransition =
+        scaleIn(tween(duration, easing = easing), initialScale = 0.4f, transformOrigin = origin) + fadeIn(duration)
+
+    /** The way back: the screen shrinks toward the card it came from. */
+    fun shrinkTo(origin: TransformOrigin, duration: Int): ExitTransition =
+        scaleOut(tween(duration, easing = easing), targetScale = 0.4f, transformOrigin = origin) + fadeOut(duration)
 
     @Composable
     fun slideIn(duration: Int): EnterTransition {

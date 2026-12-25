@@ -15,14 +15,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import com.menash.myself.R
 import com.menash.myself.core.designsystem.component.Chip
 import com.menash.myself.core.designsystem.component.ChipVariant
+import com.menash.myself.core.designsystem.component.DataCard
 import com.menash.myself.core.designsystem.component.FloatingNavBarDefaults
-import com.menash.myself.core.designsystem.component.LiquidVessel
+import com.menash.myself.core.designsystem.component.LevelBar
+import com.menash.myself.core.designsystem.component.MoneyFigure
 import com.menash.myself.core.designsystem.component.MoneyFormatter
 import com.menash.myself.core.designsystem.component.PrimaryButton
 import com.menash.myself.core.designsystem.theme.AppType
+import com.menash.myself.core.designsystem.theme.AreaTone
 import com.menash.myself.core.designsystem.theme.Spacing
 import com.menash.myself.core.designsystem.theme.appColors
 import com.menash.myself.core.domain.model.Money
@@ -51,20 +55,21 @@ private fun exactMoney(money: Money): String = MoneyFormatter.format(money, incl
 internal fun BigDecimal.percentText(): String = stripTrailingZeros().let { if (it.signum() == 0) "0" else it.toPlainString() }
 
 /**
- * How full the vessel is: in credit it is nearly full; in overdraft it is the share of the credit line still free,
- * so it drains as the overdraft grows. With an overdraft and no line it is almost empty.
+ * How full the bar is: in credit it is full; in overdraft it is the share of the credit line still free, so it
+ * drains as the overdraft grows. With an overdraft and no line it is almost empty.
  */
 internal fun nowLevel(status: NowStatus, accounts: List<BankAccount>): Float {
-    if (!status.overdraft.isPositive()) return 0.85f
+    if (!status.overdraft.isPositive()) return 1f
     val line = accounts.fold(0L) { sum, it -> Math.addExact(sum, it.creditLine.agorot) }
     if (line <= 0L) return 0.04f
-    return (status.creditLeft.agorot.toDouble() / line).toFloat().coerceIn(0.04f, 0.85f)
+    return (status.creditLeft.agorot.toDouble() / line).toFloat().coerceIn(0.04f, 1f)
 }
 
-/** "עכשיו" full screen: the balance in a vessel, the month's end, and what interest costs. */
+/** "עכשיו" full screen: the balance and the credit still free, the month's end, and what interest costs. */
 @Composable
 fun NowContent(view: NowView, actions: NowActions, modifier: Modifier = Modifier) {
     val status = view.status
+    MoneyBack(actions.onClose)
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
@@ -73,17 +78,17 @@ fun NowContent(view: NowView, actions: NowActions, modifier: Modifier = Modifier
             .padding(horizontal = Spacing.s16)
             .testTag("now_content"),
         contentPadding = FloatingNavBarDefaults.contentPadding(),
-        verticalArrangement = Arrangement.spacedBy(Spacing.s16),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item("header") {
-            MoneySubScreen(title = stringResource(R.string.now_title), subtitle = stringResource(R.string.now_subtitle), onBack = actions.onClose)
+            MoneySubScreen(title = stringResource(R.string.now_title), onBack = actions.onClose)
         }
         if (status == null) {
             item("empty") {
                 Text(stringResource(R.string.now_empty), style = AppType.body, color = MaterialTheme.appColors.textSecondary)
             }
         } else {
-            item("vessel") { NowVessel(view, status) }
+            item("vessel") { Balance(view, status) }
             item("month") { MonthEnd(view, status) }
             item("interest") { Interest(status) }
         }
@@ -99,7 +104,7 @@ fun NowContent(view: NowView, actions: NowActions, modifier: Modifier = Modifier
 }
 
 @Composable
-private fun NowVessel(view: NowView, status: NowStatus) {
+private fun Balance(view: NowView, status: NowStatus) {
     val date = status.oldestAsOf.format(nowDate)
     val age = view.daysOld ?: 0
     val detail = when {
@@ -107,14 +112,12 @@ private fun NowVessel(view: NowView, status: NowStatus) {
         view.accounts.any { it.creditLine.isPositive() } -> stringResource(R.string.now_in_overdraft, exactMoney(status.creditLeft))
         else -> stringResource(R.string.now_in_overdraft_no_line)
     }
-    LiquidVessel(
-        level = nowLevel(status, view.accounts),
-        label = if (age > NOW_STALE_DAYS) stringResource(R.string.now_as_of_old, date, age) else stringResource(R.string.now_as_of, date),
-        value = exactMoney(status.balance),
-        detail = detail,
-        splashKey = status.balance,
-        modifier = Modifier.testTag("now_vessel"),
-    )
+    DataCard(Modifier.testTag("now_vessel")) {
+        Quiet(if (age > NOW_STALE_DAYS) stringResource(R.string.now_as_of_old, date, age) else stringResource(R.string.now_as_of, date))
+        MoneyFigure(status.balance, style = AppType.number, includeAgorot = true)
+        if (status.overdraft.isPositive()) LevelBar(nowLevel(status, view.accounts), color = AreaTone.Amber.color, splashKey = status.balance)
+        Quiet(detail)
+    }
     if (status.overLimit.isNotEmpty()) {
         val names = view.accounts.filter { it.id in status.overLimit }.joinToString(", ") { it.name }
         Chip(

@@ -8,12 +8,12 @@ tags: [states]
 - extendedWaitUntil:
     visible: {id: nav_money}
     timeout: 120000
-- tapOn: {id: nav_money}
+- runFlow: subflows/open_month.yaml
 - extendedWaitUntil:
     visible: {id: money_month_title}
     timeout: 120000
 - takeScreenshot: gallery_plan_only_month
-- tapOn: "התמונה הגדולה"
+- tapOn: {id: money_month_back}
 - extendedWaitUntil:
     visible: {id: money_net_worth}
     timeout: 30000
@@ -24,12 +24,12 @@ tags: [states]
 - extendedWaitUntil:
     visible: {id: nav_money}
     timeout: 120000
-- tapOn: {id: nav_money}
+- runFlow: subflows/open_month.yaml
 - extendedWaitUntil:
     visible: {id: money_month_title}
     timeout: 120000
 - takeScreenshot: gallery_mid_month_month
-- tapOn: "התמונה הגדולה"
+- tapOn: {id: money_month_back}
 - extendedWaitUntil:
     visible: {id: money_net_worth}
     timeout: 30000
@@ -40,12 +40,12 @@ tags: [states]
 - extendedWaitUntil:
     visible: {id: nav_money}
     timeout: 120000
-- tapOn: {id: nav_money}
+- runFlow: subflows/open_month.yaml
 - extendedWaitUntil:
     visible: {id: money_month_title}
     timeout: 120000
 - takeScreenshot: gallery_ready_to_close_month
-- tapOn: "התמונה הגדולה"
+- tapOn: {id: money_month_back}
 - extendedWaitUntil:
     visible: {id: money_net_worth}
     timeout: 30000
@@ -56,12 +56,12 @@ tags: [states]
 - extendedWaitUntil:
     visible: {id: nav_money}
     timeout: 120000
-- tapOn: {id: nav_money}
+- runFlow: subflows/open_month.yaml
 - extendedWaitUntil:
     visible: {id: money_month_title}
     timeout: 120000
 - takeScreenshot: gallery_history_month
-- tapOn: "התמונה הגדולה"
+- tapOn: {id: money_month_back}
 - extendedWaitUntil:
     visible: {id: money_net_worth}
     timeout: 30000
@@ -72,12 +72,12 @@ tags: [states]
 - extendedWaitUntil:
     visible: {id: nav_money}
     timeout: 120000
-- tapOn: {id: nav_money}
+- runFlow: subflows/open_month.yaml
 - extendedWaitUntil:
     visible: {id: money_month_title}
     timeout: 120000
 - takeScreenshot: gallery_no_current_budget_month
-- tapOn: "התמונה הגדולה"
+- tapOn: {id: money_month_back}
 - extendedWaitUntil:
     visible: {id: money_net_worth}
     timeout: 30000

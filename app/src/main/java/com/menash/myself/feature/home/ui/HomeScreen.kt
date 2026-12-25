@@ -39,6 +39,7 @@ fun HomeScreen(
             today = TodayProvider::today,
             transactions = appContainer.transactionRepository,
             hours = appContainer.hoursRepository,
+            learning = appContainer.learningRepository,
         )
     )
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -74,6 +75,10 @@ fun HomeScreen(
         onOpenAccount = onOpenAccount,
         onMoneyTask = { task ->
             appContainer.monthTaskInbox.offer(task)
+            onOpenRoute(ShellRoute.Money)
+        },
+        onMoneyArea = { area ->
+            appContainer.monthTaskInbox.offer(area)
             onOpenRoute(ShellRoute.Money)
         },
         modifier = modifier,

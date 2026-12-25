@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -19,9 +21,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import com.menash.myself.R
-import com.menash.myself.core.designsystem.component.LoadingState
+import com.menash.myself.core.designsystem.component.DataCard
 import com.menash.myself.core.designsystem.component.ErrorState
 import com.menash.myself.core.designsystem.component.FloatingNavBarDefaults
+import com.menash.myself.core.designsystem.component.GroupTitle
+import com.menash.myself.core.designsystem.component.LoadingState
+import com.menash.myself.core.designsystem.component.MoneyFigure
 import com.menash.myself.core.designsystem.theme.AppType
 import com.menash.myself.core.designsystem.theme.Motion
 import com.menash.myself.core.designsystem.theme.Spacing
@@ -69,16 +74,15 @@ fun SubscriptionsContent(ui: SubscriptionsUi, actions: SubscriptionsActions, mod
                 else if (state == 1 || view == null) { LoadingState(testTag = "subs_loading") }
                 else {
                     val colors = MaterialTheme.appColors
-                    MoneySurface(testTag = "subs_total") {
-                        AmountRow(
-                            title = stringResource(R.string.subs_total),
-                            detail = view.monthlyTotal?.let { stringResource(R.string.subs_total_year, formatMoney(Money(it.agorot * 12))) }
+                    DataCard(Modifier.testTag("subs_total")) {
+                        Quiet(stringResource(R.string.subs_total))
+                        view.monthlyTotal?.let { MoneyFigure(it) }
+                        Quiet(
+                            view.monthlyTotal?.let { stringResource(R.string.subs_total_year, formatMoney(Money(it.agorot * 12))) }
                                 ?: stringResource(R.string.subs_rate_missing),
-                            amount = view.monthlyTotal?.let { formatMoney(it) },
-                            titleStyle = AppType.title,
                         )
                     }
-                    SectionHeader(stringResource(R.string.subs_listed), onAdd = actions.onAdd)
+                    GroupTitle(stringResource(R.string.subs_listed), actionIcon = Icons.Outlined.Add, actionLabel = stringResource(R.string.money_add), actionTag = "subs_add", onAction = actions.onAdd)
                     MoneySurface(testTag = "subs_rows") {
                         if (view.rows.isEmpty()) AmountRow(title = stringResource(R.string.money_none_yet), amount = null)
                         view.rows.forEach { row -> SubscriptionLine(row, actions) }

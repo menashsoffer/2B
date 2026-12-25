@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="household_two">שניכם בבית</string>
+    <string name="household_waiting">ההזמנה מחכה</string>
+    <string name="household_alone">בינתיים רק אתם כאן</string>
+    <string name="household_me">אני</string>
+    <string name="household_partner">בן או בת הזוג</string>
+    <string name="household_connected">בפנים</string>
+    <string name="household_pending">הוזמנו</string>
+    <string name="household_invite">להזמין את בן או בת הזוג</string>
+    <string name="household_invite_again">לשלוח לכתובת אחרת</string>
+    <string name="household_invite_detail">אחרי כניסה לאפליקציה עם חשבון Google הזה, תראו יחד את הכסף של הבית. לא נשלח מייל, אז כדאי לספר.</string>
+    <string name="household_email">כתובת Google</string>
+    <string name="household_send">להזמין</string>
+    <string name="household_sent">ההזמנה נשמרה</string>
+    <string name="household_failed">ההזמנה לא נשמרה. אפשר לנסות שוב.</string>
+    <string name="household_sees">מי רואה מה</string>
+    <string name="household_shared">משותף לשניכם</string>
+    <string name="household_shared_detail">כל מה שנמצא בכסף: חודשים, תנועות, השקעות, ביטוחים ורכב</string>
+    <string name="household_private">רק שלך</string>
+    <string name="household_private_detail">שעות עבודה ולמידה</string>
+    <string name="household_guest">אחרי התחברות יופיע כאן מי שותף לבית.</string>
+</resources>

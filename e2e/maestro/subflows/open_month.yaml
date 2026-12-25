@@ -1,0 +1,24 @@
+appId: com.aistudio.mycalculators.qvxmzt.e2e
+name: Open the current month from the money hub
+---
+# The money tab opens on the hub. Its month card opens the newest month that has numbers,
+# which can be an earlier one, so go on to today's month when there is a way back to it.
+- tapOn:
+    id: nav_money
+- extendedWaitUntil:
+    visible:
+      id: money_hub_month
+    timeout: 120000
+- tapOn:
+    id: money_hub_month
+- extendedWaitUntil:
+    visible:
+      id: money_month_title
+    timeout: 30000
+- runFlow:
+    when:
+      visible:
+        id: money_return_today
+    commands:
+      - tapOn:
+          id: money_return_today

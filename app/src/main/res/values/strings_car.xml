@@ -1,12 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="car_title">רכב</string>
-    <string name="car_subtitle">כמה עולה לנו הרכב, ומה משתלם ברכב הבא</string>
-    <string name="car_entry">רכב</string>
-    <string name="car_entry_detail">כמה הרכב עולה באמת, והשוואת מימון לרכב חדש</string>
     <string name="car_now">הרכב היום</string>
     <string name="car_yearly">ב-12 החודשים עד %1$s</string>
-    <string name="car_monthly">בממוצע לחודש</string>
+    <string name="car_monthly">%1$s בחודש, בממוצע</string>
     <string name="car_no_lines">אין עדיין חיובים בקטגוריות הרכב בקבצים שיובאו.</string>
     <string name="car_partial">יש קבצים רק ל-%1$d מתוך 12 החודשים, אז הסכום חלקי.</string>
     <string name="car_categories">קטגוריות הרכב</string>
