@@ -113,6 +113,19 @@ jobs:
           distribution: temurin
           java-version: "21"
 
+      # Restores the caches that main's branch-tests run saves, so a busy Maven Central (HTTP 429) cannot stop a release.
+      # Read only: this job holds secrets and writes nothing to a cache.
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: true
+
+      - name: Restore Robolectric Android jars
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: robolectric-
+
       - name: Install Android SDK
         run: |
           set -euo pipefail
