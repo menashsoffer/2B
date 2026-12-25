@@ -242,3 +242,17 @@ fun saleCheck(averagePrice: BigDecimal, price: BigDecimal, taxRate: BigDecimal =
 }
 
 val CAPITAL_GAINS_TAX: BigDecimal = BigDecimal("0.25")
+
+/**
+ * The prices, cash and dollar rate the account was valued at, as of [asOf] (from the sheet or typed in).
+ * One document per household; it is replaced on every update.
+ */
+data class InvestmentQuote(
+    val asOf: LocalDate, val prices: Map<String, BigDecimal>, val cashUsd: Usd, val usdIls: BigDecimal,
+    /** Index fund prices on each flow date, per benchmark symbol (e.g. "SPY" → date → price). */
+    val benchmarkPrices: Map<String, Map<LocalDate, BigDecimal>> = emptyMap(),
+) {
+    init { require(usdIls.signum() > 0 && prices.values.all { it.signum() > 0 }) }
+
+    companion object { const val ID = "quote" }
+}
