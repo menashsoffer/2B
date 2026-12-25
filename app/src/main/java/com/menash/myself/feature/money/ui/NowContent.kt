@@ -173,7 +173,8 @@ private fun Interest(status: NowStatus) {
             testTag = "now_interest_month",
         )
         val first = status.rates.firstOrNull { it.monthly.isPositive() }
-        status.rates.forEach { line ->
+        // A loan at 0% costs nothing; an overdraft at 0% stays, so the missing rate is visible.
+        status.rates.filter { it.source == RateSource.OVERDRAFT || it.annualPercent.signum() != 0 }.forEach { line ->
             AmountRow(
                 title = line.name,
                 detail = listOfNotNull(rateText(line), stringResource(R.string.now_most_expensive).takeIf { line == first }).joinToString(" · "),

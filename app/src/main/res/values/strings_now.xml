@@ -10,8 +10,8 @@
     <string name="now_as_of">נכון ל־%1$s</string>
     <string name="now_as_of_old">נכון ל־%1$s, לפני %2$d ימים</string>
     <string name="now_in_credit">ביתרת זכות</string>
-    <string name="now_in_overdraft">במינוס, ומסגרת פנויה %1$s</string>
-    <string name="now_in_overdraft_no_line">במינוס, בלי מסגרת</string>
+    <string name="now_in_overdraft">יש מינוס, ומסגרת פנויה %1$s</string>
+    <string name="now_in_overdraft_no_line">יש מינוס, בלי מסגרת</string>
     <string name="now_over_limit">חריגה מהמסגרת: %1$s</string>
     <string name="now_overdraft">מינוס</string>
     <string name="now_credit_left">מסגרת פנויה</string>
