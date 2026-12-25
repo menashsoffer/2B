@@ -85,6 +85,13 @@ Current values only, no projection (Menash's decision).
 - `chargeYears(charges)` returns one `ChargeYear` per year that has charges, newest year first. Its charges are newest first (date, then `order` descending, then id), with total, energy, parking and kWh summed. `months` holds twelve `ChargeMonth(month, total, count)` only when the year has a dated charge; otherwise it is empty.
 - `ChargeYear.perKwh` = total / kWh, parking included, to 2 decimals HALF_UP, and null when nothing was charged. `average` = total / number of charges (Money division), null with no charges. `freeKwh` sums the kWh of charges whose total is zero.
 
+## Now (`nowStatus`)
+- Input: bank accounts (signed balance, credit line, overdraft and credit rates), debts, and what is still to come this month (`incomeLeft`, `outLeft`, both from the plan minus what was imported). Null when there is no account.
+- Balance, overdraft (sum of negative parts), credit left (`creditLine + min(balance, 0)`, not below 0), and the accounts past their line.
+- Interest lines: overdraft (cost), positive balance with a credit rate (earned, negative), debts. Monthly = amount × percent ÷ 1200, rounded once to agorot, HALF_UP. Sorted most expensive first.
+- `expectedEnd = balance + incomeLeft − outLeft`, null when the month has no plan.
+- The month screen adds bank balances, with their sign, to the liquid net worth.
+
 ## Rounding
 
 Uses existing `core.domain.model.Money` in integer minor units. Annual equivalents divide by 12. USD conversion multiplies by the caller's decimal rate; annual division and currency conversion round together once to agorot, HALF_UP. Installments use integer division and put the entire remainder on the first payment, so their sum exactly equals the total, even when the total is smaller than the payment count. Snapshot averages use Money's HALF_UP division. Summation and surplus/net-worth subtraction detect Long overflow instead of wrapping. Cushion ratios use Double and are not rounded to currency.
