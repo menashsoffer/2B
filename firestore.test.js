@@ -543,6 +543,20 @@ test("Money insurancePolicies: rejects an unknown coverage, an empty insured lis
   await assertFails(ref.set({ ...base, insurer: "א".repeat(81) }));
   await assertFails(ref.set({ ...base, name: "ב".repeat(81) }));
   await assertFails(ref.set({ ...base, note: "ג".repeat(501) }));
+
+  await assertSucceeds(ref.set({ ...base, insurer: "א".repeat(80) }));
+  await assertSucceeds(ref.set({ ...base, name: "ב".repeat(80) }));
+  await assertSucceeds(ref.set({ ...base, note: "ג".repeat(500) }));
+  await assertSucceeds(ref.set({ ...base, insured: ["דנה" + "א".repeat(37)] }));
+  await assertSucceeds(ref.set({
+    ...base,
+    coverages: [
+      "SURGERY_ISRAEL", "SURGERY_ABROAD", "TRANSPLANTS", "DRUGS_OUTSIDE_BASKET", "SPECIALISTS", "TESTS",
+      "ALTERNATIVE_MEDICINE", "DENTAL", "CRITICAL_ILLNESS", "LONG_TERM_CARE", "DEATH", "DISABILITY",
+      "CAR_THIRD_PARTY", "CAR_DAMAGE", "HOME", "TRAVEL_MEDICAL",
+    ],
+  }));
+  await assertSucceeds(ref.set({ ...base, monthlyPremium: 0 }));
 });
 
 test("Money: settings documents and closed months only under their own ids", async () => {
