@@ -14,5 +14,12 @@ object LiquidColors {
     val bubble = Color(0xA6EBFFFD)
     val textInAir = Color(0xFFF2F3F5)
     val textInLiquid = Color(0xFF06262A)
-    val emptyBar = Color(0xFF262A31)
+    /** The light that runs along a level bar. */
+    val shine = Color(0x47FFFFFF)
+    val emptyBar = Color(0xFF232A32)
+
+    /** Shades of a worked day in the hours calendar: above the target, on its way, and a short day. */
+    val dayFull = Color(0xFF176E69)
+    val dayPart = Color(0xFF14534F)
+    val dayLittle = Color(0xFF183B3B)
 }

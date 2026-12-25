@@ -33,6 +33,14 @@ object AppType {
         fontSize = 60.sp,
         lineHeight = 68.sp,
     )
+
+    /** The number a screen opens with, in a card. */
+    val figure = TextStyle(
+        fontFamily = Fredoka,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 50.sp,
+        lineHeight = 58.sp,
+    )
     val number = TextStyle(
         fontFamily = Fredoka,
         fontWeight = FontWeight.Medium,
@@ -53,6 +61,14 @@ object AppType {
         fontSize = 20.sp,
         lineHeight = 28.sp,
     )
+
+    /** The heading over a group of cards. */
+    val section = TextStyle(
+        fontFamily = Fredoka,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 19.sp,
+        lineHeight = 26.sp,
+    )
     val body = TextStyle(
         fontFamily = Rubik,
         fontWeight = FontWeight.Normal,
@@ -62,8 +78,8 @@ object AppType {
     val caption = TextStyle(
         fontFamily = Rubik,
         fontWeight = FontWeight.Normal,
-        fontSize = 13.sp,
-        lineHeight = 18.sp,
+        fontSize = 14.sp,
+        lineHeight = 20.sp,
     )
 }
 
