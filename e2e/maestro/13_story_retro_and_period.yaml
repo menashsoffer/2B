@@ -1,6 +1,6 @@
 appId: com.aistudio.mycalculators.qvxmzt.e2e
 name: Story - retroactive close and period
-tags: [stories]
+tags: [stories, debug13]
 ---
 - runFlow: subflows/fresh_start.yaml
 - evalScript: ${output.email = 'story13' + Date.now() + '@example.test'}
@@ -32,10 +32,9 @@ tags: [stories]
     direction: DOWN
     centerElement: true
 - tapOn: {id: close_button}
-- scrollUntilVisible:
-    element: {id: close_done}
-    direction: UP
-    timeout: 30000
+- extendedWaitUntil:
+    visible: {id: close_done}
+    timeout: 15000
 - back
 - scrollUntilVisible:
     element: {id: money_period}
