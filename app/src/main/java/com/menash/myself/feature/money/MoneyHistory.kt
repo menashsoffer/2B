@@ -7,6 +7,7 @@ enum class MoneyPlace {
     Car,
     Charging,
     Now,
+    Investments,
     Pension,
     Subscriptions,
     Period,

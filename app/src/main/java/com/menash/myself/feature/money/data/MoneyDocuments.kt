@@ -131,6 +131,11 @@ object MoneyDocuments {
         is MoneyEntry.PensionFundEntry -> PensionDocuments.encode(entry.value)
         is MoneyEntry.ChargeEntry -> ChargeDocuments.encode(entry.value)
         is MoneyEntry.BankAccountEntry -> BankAccountDocuments.encode(entry.value)
+        is MoneyEntry.TradeEntry -> InvestmentDocuments.encode(entry.value)
+        is MoneyEntry.CashFlowEntry -> InvestmentDocuments.encode(entry.value)
+        is MoneyEntry.AccountEventEntry -> InvestmentDocuments.encode(entry.value)
+        is MoneyEntry.ChomeshPaymentEntry -> InvestmentDocuments.encode(entry.value)
+        is MoneyEntry.InvestmentQuoteEntry -> InvestmentDocuments.encode(entry.value)
         is MoneyEntry.CategoryEntry -> entry.value.let {
             buildMap {
                 put("name", it.name)
@@ -264,6 +269,11 @@ object MoneyDocuments {
             MoneyCollection.PENSION_FUNDS -> MoneyEntry.PensionFundEntry(PensionDocuments.fund(id, doc))
             MoneyCollection.CHARGES -> MoneyEntry.ChargeEntry(ChargeDocuments.charge(id, doc))
             MoneyCollection.BANK_ACCOUNTS -> MoneyEntry.BankAccountEntry(BankAccountDocuments.account(id, doc))
+            MoneyCollection.INVEST_TRADES -> MoneyEntry.TradeEntry(InvestmentDocuments.trade(id, doc))
+            MoneyCollection.INVEST_FLOWS -> MoneyEntry.CashFlowEntry(InvestmentDocuments.flow(id, doc))
+            MoneyCollection.INVEST_EVENTS -> MoneyEntry.AccountEventEntry(InvestmentDocuments.event(id, doc))
+            MoneyCollection.CHOMESH_PAYMENTS -> MoneyEntry.ChomeshPaymentEntry(InvestmentDocuments.payment(id, doc))
+            MoneyCollection.INVEST_QUOTE -> MoneyEntry.InvestmentQuoteEntry(InvestmentDocuments.quote(id, data))
             MoneyCollection.CATEGORIES -> MoneyEntry.CategoryEntry(
                 Category(
                     id = id,

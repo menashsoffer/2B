@@ -21,6 +21,12 @@ import com.menash.myself.feature.money.domain.Saving
 import com.menash.myself.feature.money.domain.Subscription
 import com.menash.myself.feature.money.domain.TitheSettings
 import com.menash.myself.feature.money.domain.VariableBudget
+import com.menash.myself.feature.money.domain.AccountEvent
+import com.menash.myself.feature.money.domain.CashFlow
+import com.menash.myself.feature.money.domain.ChomeshPayment
+import com.menash.myself.feature.money.domain.InvestmentData
+import com.menash.myself.feature.money.domain.InvestmentQuote
+import com.menash.myself.feature.money.domain.Trade
 
 /** Firestore subcollections under households/{hid}. The document id is the engine id. */
 enum class MoneyCollection(val path: String) {
@@ -48,6 +54,13 @@ enum class MoneyCollection(val path: String) {
     CHARGES("charges"),
     /** One document per current account (עו"ש). */
     BANK_ACCOUNTS("bankAccounts"),
+    /** The investment portfolio (docs/money/INVESTMENTS.md): one document per trade, flow, ledger line, chomesh payment. */
+    INVEST_TRADES("investTrades"),
+    INVEST_FLOWS("investFlows"),
+    INVEST_EVENTS("investEvents"),
+    CHOMESH_PAYMENTS("chomeshPayments"),
+    /** One document, "quote": prices, cash and the dollar rate the portfolio is valued at. */
+    INVEST_QUOTE("investQuote"),
 }
 
 /** Everything the money pillar stores for one household. [householdReady] is false while no household is active. */
@@ -73,6 +86,8 @@ data class MoneyData(
     val charges: List<CarCharge> = emptyList(),
     /** Current accounts. [BankAccount.balance] may be negative: below zero is an overdraft. */
     val bankAccounts: List<BankAccount> = emptyList(),
+    /** The investment portfolio, from the update file. */
+    val investments: InvestmentData = InvestmentData(),
 )
 
 /** One stored document: an engine value and the collection it lives in. */
@@ -155,6 +170,26 @@ sealed interface MoneyEntry {
     data class BankAccountEntry(val value: BankAccount) : MoneyEntry {
         override val id get() = value.id
         override val collection get() = MoneyCollection.BANK_ACCOUNTS
+    }
+    data class TradeEntry(val value: Trade) : MoneyEntry {
+        override val id get() = value.id
+        override val collection get() = MoneyCollection.INVEST_TRADES
+    }
+    data class CashFlowEntry(val value: CashFlow) : MoneyEntry {
+        override val id get() = value.id
+        override val collection get() = MoneyCollection.INVEST_FLOWS
+    }
+    data class AccountEventEntry(val value: AccountEvent) : MoneyEntry {
+        override val id get() = value.id
+        override val collection get() = MoneyCollection.INVEST_EVENTS
+    }
+    data class ChomeshPaymentEntry(val value: ChomeshPayment) : MoneyEntry {
+        override val id get() = value.id
+        override val collection get() = MoneyCollection.CHOMESH_PAYMENTS
+    }
+    data class InvestmentQuoteEntry(val value: InvestmentQuote) : MoneyEntry {
+        override val id get() = InvestmentQuote.ID
+        override val collection get() = MoneyCollection.INVEST_QUOTE
     }
     data class CategoryEntry(val value: Category) : MoneyEntry {
         override val id get() = value.id

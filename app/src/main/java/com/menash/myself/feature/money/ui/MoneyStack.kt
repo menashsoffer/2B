@@ -15,6 +15,7 @@ import com.menash.myself.feature.money.CategoryTrendUi
 import com.menash.myself.feature.money.CategoryTrendViewModel
 import com.menash.myself.feature.money.ChargingViewModel
 import com.menash.myself.feature.money.NowViewModel
+import com.menash.myself.feature.money.InvestmentsViewModel
 import com.menash.myself.feature.money.GoalsViewModel
 import com.menash.myself.feature.money.ImportViewModel
 import com.menash.myself.feature.money.MoneyFrame
@@ -59,6 +60,7 @@ class MoneyNavInputs(
     val trend: CategoryTrendUi,
     val chargingOpen: Boolean = false,
     val nowOpen: Boolean = false,
+    val investmentsOpen: Boolean = false,
 ) {
     fun frames(): List<MoneyFrame> = buildList {
         if (goalsOpen) add(MoneyFrame(MoneyPlace.Goals))
@@ -66,6 +68,7 @@ class MoneyNavInputs(
         if (carOpen) add(MoneyFrame(MoneyPlace.Car))
         if (chargingOpen) add(MoneyFrame(MoneyPlace.Charging))
         if (nowOpen) add(MoneyFrame(MoneyPlace.Now))
+        if (investmentsOpen) add(MoneyFrame(MoneyPlace.Investments))
         if (pensionOpen) add(MoneyFrame(MoneyPlace.Pension))
         if (subscriptionsOpen) add(MoneyFrame(MoneyPlace.Subscriptions))
         if (periodOpen) add(MoneyFrame(MoneyPlace.Period))
@@ -91,6 +94,7 @@ class MoneyNavVms(
     val import: ImportViewModel,
     val charging: ChargingViewModel,
     val now: NowViewModel? = null,
+    val investments: InvestmentsViewModel? = null,
 ) {
     fun closeAll() {
         import.close()
@@ -102,6 +106,7 @@ class MoneyNavVms(
         car.close()
         charging.close()
         now?.close()
+        investments?.close()
         pension.close()
         close.close()
         subscriptions.close()
@@ -116,6 +121,7 @@ class MoneyNavVms(
             MoneyPlace.Car -> car.open()
             MoneyPlace.Charging -> charging.open()
             MoneyPlace.Now -> now?.open()
+            MoneyPlace.Investments -> investments?.open()
             MoneyPlace.Pension -> pension.open()
             MoneyPlace.Subscriptions -> subscriptions.open()
             MoneyPlace.Period -> period.open()
@@ -280,6 +286,7 @@ private fun MoneyPlace?.toMoneyDestination(): MoneyDestination = when (this) {
     MoneyPlace.Car -> MoneyDestination.Car
     MoneyPlace.Charging -> MoneyDestination.Charging
     MoneyPlace.Now -> MoneyDestination.Now
+    MoneyPlace.Investments -> MoneyDestination.Investments
     MoneyPlace.Pension -> MoneyDestination.Pension
     MoneyPlace.Subscriptions -> MoneyDestination.Subscriptions
     MoneyPlace.Period -> MoneyDestination.Period

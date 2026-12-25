@@ -13,6 +13,7 @@ sealed class MoneyDestination(val depth: Int) {
     data object Car : MoneyDestination(1)
     data object Charging : MoneyDestination(1)
     data object Now : MoneyDestination(1)
+    data object Investments : MoneyDestination(1)
     data object Pension : MoneyDestination(1)
     data object Close : MoneyDestination(1)
     data object Subscriptions : MoneyDestination(1)

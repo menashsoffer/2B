@@ -7,6 +7,8 @@ import com.menash.myself.feature.money.domain.AssetKind
 import com.menash.myself.feature.money.domain.CharityBalance
 import com.menash.myself.feature.money.domain.Donation
 import com.menash.myself.feature.money.domain.Income
+import com.menash.myself.feature.money.domain.InvestmentChomesh
+import com.menash.myself.feature.money.domain.investmentChomesh
 import com.menash.myself.feature.money.domain.TitheRate
 import com.menash.myself.feature.money.domain.TitheSettings
 import com.menash.myself.feature.money.domain.Transaction
@@ -24,8 +26,11 @@ import com.menash.myself.feature.money.importer.toTransactions
 import java.time.temporal.ChronoUnit
 import java.time.YearMonth
 
-/** The portfolio's part: 20% of value minus deposits. Negative while the portfolio is at a loss. */
-data class PortfolioPart(val value: Money, val deposits: Money, val owed: Money)
+/**
+ * The portfolio's part. With investment rows stored it is the realized chomesh ([realized]): owed minus paid.
+ * Without them it is the old count, 20% of the asset's value minus deposits (negative while at a loss).
+ */
+data class PortfolioPart(val value: Money, val deposits: Money, val owed: Money, val realized: InvestmentChomesh? = null)
 
 /** One maaser or chomesh source in one month. [actual] is false when no imported line was linked to it. */
 data class TitheSource(val income: Income, val net: Money, val actual: Boolean)
@@ -101,7 +106,8 @@ fun titheView(
     val months = generateSequence(start) { it.plusMonths(1) }.takeWhile { it <= month }
         .map { m -> titheMonth(m, rated, imported, manualCounted).let { it.copy(donated = it.donated + sumMoney(importedCounted.filter { line -> line.billingMonth == m }.map { line -> line.amount })) } }.toList().reversed()
     val fromIncome = sumMoney(months.map { it.owed })
-    val portfolio = data.assets.firstOrNull { it.id == settings.portfolioAssetId && it.kind == AssetKind.ASSET }?.let { asset ->
+    val realized = data.investments.takeUnless { it.isEmpty }?.let { investmentChomesh(it.trades, it.events, it.payments) }
+    val portfolio = realized?.let { PortfolioPart(it.owed, it.paid, it.balance, it) } ?: data.assets.firstOrNull { it.id == settings.portfolioAssetId && it.kind == AssetKind.ASSET }?.let { asset ->
         val deposits = settings.depositsBefore + importedDeposits
         PortfolioPart(asset.balance, deposits, signed(charityBalance(emptyList(), emptyList(), asset.balance, deposits, emptyList())))
     }
