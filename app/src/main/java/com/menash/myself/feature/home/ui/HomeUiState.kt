@@ -11,7 +11,6 @@ import com.menash.myself.feature.money.SourceFreshness
  */
 data class HomeUiState(
     val firstName: String? = null,
-    val dreamsActive: Int? = null,
     val moneySurplus: Money? = null,
     val moneyLeftForCurrent: Money? = null,
     val moneyTasks: List<MonthTask> = emptyList(),

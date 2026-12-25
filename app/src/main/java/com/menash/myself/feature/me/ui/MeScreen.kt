@@ -31,7 +31,6 @@ fun MeScreen(
     onRequestSignIn: () -> Unit,
     onSignedOut: () -> Unit,
     onOpenHousehold: () -> Unit,
-    onOpenRoute: (String) -> Unit,
     exchangeRateRepository: ExchangeRateRepository = LocalAppContainer.current.exchangeRateRepository,
     hebcalRepository: HebcalRepository = LocalAppContainer.current.hebcalRepository,
     dialogsInWindow: Boolean = true,
@@ -71,10 +70,6 @@ fun MeScreen(
         SettingsDialog(
             currentRate = rate?.rate ?: 0.0,
             onDismiss = { showPreferences = false },
-            onOpenLegacyScreen = { route ->
-                showPreferences = false
-                onOpenRoute(route)
-            },
             exchangeRateRepository = exchangeRateRepository,
             hebcalRepository = hebcalRepository,
             inDialogWindow = dialogsInWindow,
@@ -109,10 +104,7 @@ fun MeScreen(
             onDismissRequest = { showGallery = false },
             properties = DialogProperties(usePlatformDefaultWidth = false),
         ) {
-            GalleryIndex(onClose = { showGallery = false }, onOpenLegacy = { route ->
-                showGallery = false
-                onOpenRoute(route)
-            })
+            GalleryIndex(onClose = { showGallery = false })
         }
     }
 }

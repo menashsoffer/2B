@@ -56,7 +56,6 @@ private fun AppShellHomeAtFixedClock() {
             onSelectTab = {},
         ) { contentModifier ->
             HomeContentAtFixedClock(
-                dreamsActive = null,
                 modifier = contentModifier.fillMaxSize(),
             )
         }

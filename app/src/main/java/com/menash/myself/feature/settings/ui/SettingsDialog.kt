@@ -43,7 +43,6 @@ import java.time.format.DateTimeFormatter
 fun SettingsDialog(
     currentRate: Double,
     onDismiss: () -> Unit,
-    onOpenLegacyScreen: (String) -> Unit = {},
     exchangeRateRepository: ExchangeRateRepository = LocalAppContainer.current.exchangeRateRepository,
     hebcalRepository: HebcalRepository = LocalAppContainer.current.hebcalRepository,
     inDialogWindow: Boolean = true,
@@ -236,10 +235,7 @@ fun SettingsDialog(
             onDismissRequest = { showDesignGallery = false },
             properties = DialogProperties(usePlatformDefaultWidth = false),
         ) {
-            GalleryIndex(onClose = { showDesignGallery = false }, onOpenLegacy = { route ->
-                showDesignGallery = false
-                onOpenLegacyScreen(route)
-            })
+            GalleryIndex(onClose = { showDesignGallery = false })
         }
     }
 }

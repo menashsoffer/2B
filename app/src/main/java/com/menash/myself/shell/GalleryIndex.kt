@@ -34,31 +34,10 @@ import com.menash.myself.core.designsystem.theme.appColors
 private enum class GalleryPage {
     Index,
     Design,
-    Legacy,
 }
 
-private data class LegacyDestination(
-    val route: String,
-    val labelRes: Int,
-    val testTag: String,
-)
-
-private val legacyDestinations = listOf(
-    LegacyDestination(ShellRoute.LegacyHome, R.string.legacy_home, "legacy_home"),
-    LegacyDestination(ShellRoute.Tasks, R.string.legacy_tasks, "tasks"),
-    LegacyDestination(ShellRoute.DreamsLegacy, R.string.legacy_dreams, "dreams_legacy"),
-    LegacyDestination(ShellRoute.More, R.string.legacy_more, "more"),
-    LegacyDestination(ShellRoute.Inbox, R.string.legacy_inbox, "inbox"),
-    LegacyDestination(ShellRoute.Fitness, R.string.legacy_fitness, "fitness"),
-    LegacyDestination(ShellRoute.Calendar, R.string.legacy_calendar, "calendar"),
-    LegacyDestination(ShellRoute.Catalog, R.string.legacy_catalog, "catalog"),
-)
-
 @Composable
-fun GalleryIndex(
-    onClose: () -> Unit,
-    onOpenLegacy: (String) -> Unit,
-) {
+fun GalleryIndex(onClose: () -> Unit) {
     var pageName by rememberSaveable { mutableStateOf(GalleryPage.Index.name) }
     val page = GalleryPage.valueOf(pageName)
     val colors = MaterialTheme.appColors
@@ -71,7 +50,6 @@ fun GalleryIndex(
             title = when (page) {
                 GalleryPage.Index -> stringResource(R.string.gallery_title)
                 GalleryPage.Design -> stringResource(R.string.gallery_design_system)
-                GalleryPage.Legacy -> stringResource(R.string.gallery_legacy_screens)
             },
             showBack = page != GalleryPage.Index,
             onBack = { pageName = GalleryPage.Index.name },
@@ -80,15 +58,10 @@ fun GalleryIndex(
         when (page) {
             GalleryPage.Index -> GalleryMenu(
                 onOpenDesign = { pageName = GalleryPage.Design.name },
-                onOpenLegacyList = { pageName = GalleryPage.Legacy.name },
                 modifier = Modifier.weight(1f),
             )
             GalleryPage.Design -> DesignSystemGallery(
                 showHeader = false,
-                modifier = Modifier.weight(1f),
-            )
-            GalleryPage.Legacy -> LegacyList(
-                onOpen = onOpenLegacy,
                 modifier = Modifier.weight(1f),
             )
         }
@@ -127,7 +100,6 @@ private fun GalleryTopBar(
 @Composable
 private fun GalleryMenu(
     onOpenDesign: () -> Unit,
-    onOpenLegacyList: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.verticalScroll(rememberScrollState())) {
@@ -137,29 +109,6 @@ private fun GalleryMenu(
             testTag = "gallery_design_system",
             trailingContent = { ForwardIcon() },
         )
-        ListRow(
-            title = stringResource(R.string.gallery_legacy_screens),
-            onClick = onOpenLegacyList,
-            testTag = "gallery_legacy_screens",
-            trailingContent = { ForwardIcon() },
-        )
-    }
-}
-
-@Composable
-private fun LegacyList(
-    onOpen: (String) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Column(modifier = modifier.verticalScroll(rememberScrollState())) {
-        legacyDestinations.forEach { destination ->
-            ListRow(
-                title = stringResource(destination.labelRes),
-                onClick = { onOpen(destination.route) },
-                testTag = destination.testTag,
-                trailingContent = { ForwardIcon() },
-            )
-        }
     }
 }
 

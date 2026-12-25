@@ -6,7 +6,7 @@ import com.menash.myself.core.external.boi.BoiStalenessPolicy
 import com.menash.myself.core.external.hebcal.HebcalClient
 import com.menash.myself.core.ui.BaseViewModel
 import com.menash.myself.core.ui.ErrorMapper
-import com.menash.myself.core.data.legacy.firestore.LifeHubRepository
+import com.menash.myself.core.data.legacy.firestore.FirestoreErrors
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
@@ -126,15 +126,16 @@ class ExternalDataTest {
 
     @Test
     fun firestoreErrorFlow_permissionDenied_isFriendlyHebrew() {
-        val repo = LifeHubRepository(db = null, uidProvider = { "uid" })
+        val errorFlow = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
+        var technicalSeen: String? = null
         val technical = RuntimeException("PERMISSION_DENIED: Missing or insufficient permissions.")
-        repo.reportError("observeTasks", technical)
-        assertEquals(ErrorMapper.MSG_PERMISSION_DENIED, repo.errorFlow.value)
+        FirestoreErrors.report("test", "observeHousehold", technical, errorFlow) { technicalSeen = it }
+        assertEquals(ErrorMapper.MSG_PERMISSION_DENIED, errorFlow.value)
         assertEquals(
-            "observeTasks (ERROR): PERMISSION_DENIED: Missing or insufficient permissions.",
-            repo.lastTechnicalError
+            "observeHousehold (ERROR): PERMISSION_DENIED: Missing or insufficient permissions.",
+            technicalSeen
         )
-        assertFalse(repo.errorFlow.value!!.contains("PERMISSION_DENIED"))
+        assertFalse(errorFlow.value!!.contains("PERMISSION_DENIED"))
     }
 
     @Test

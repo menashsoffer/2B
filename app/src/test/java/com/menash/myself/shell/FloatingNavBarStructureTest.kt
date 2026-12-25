@@ -33,12 +33,11 @@ class FloatingNavBarStructureTest {
     val composeRule = createComposeRule()
 
     @Test
-    fun nav_hasFourDebugTabsInSpecOrder_andOnlyHomeIsSelected() {
+    fun nav_hasThreeTabsInSpecOrder_andOnlyHomeIsSelected() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val expected = listOf(
             "בית" to R.string.nav_home,
             "כסף" to R.string.nav_money,
-            "חיים" to R.string.nav_life,
             "אני" to R.string.nav_me,
         )
         expected.forEach { (label, res) ->
@@ -54,7 +53,7 @@ class FloatingNavBarStructureTest {
         val tabs = bar.children.filter { node ->
             node.config.getOrNull(SemanticsProperties.Role) == Role.Tab
         }
-        assertEquals(4, tabs.size)
+        assertEquals(3, tabs.size)
         tabs.forEachIndexed { index, tab ->
             assertEquals(expected[index].first, tab.collectTexts().single())
             val selected = tab.config.getOrNull(SemanticsProperties.Selected) == true
@@ -64,10 +63,7 @@ class FloatingNavBarStructureTest {
     }
 
     @Test
-    fun releaseBar_isHomeMoneyMe() {
-        assertEquals(
-            listOf(ShellRoute.Home, ShellRoute.Money, ShellRoute.Me),
-            com.menash.myself.shell.shellTabsFor(false).map { tab -> tab.route },
-        )
+    fun bar_isHomeMoneyMe() {
+        assertEquals(listOf(ShellRoute.Home, ShellRoute.Money, ShellRoute.Me), shellTabs.map { tab -> tab.route })
     }
 }

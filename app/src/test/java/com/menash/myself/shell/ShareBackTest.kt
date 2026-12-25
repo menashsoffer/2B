@@ -127,7 +127,7 @@ private fun ShareBackHarness(exited: androidx.compose.runtime.MutableState<Boole
 private fun shareScreens(inbox: ImportInbox, vms: MoneyNavVms): ShellScreens = ShellScreens(
     home = { _, _, _ -> Text("בית", modifier = Modifier.testTag("screen_home")) },
     money = { ProductMoney(inbox, vms) },
-    me = { _, _, _, _, _ -> Text("אני") },
+    me = { _, _, _, _ -> Text("אני") },
     signIn = { _, _ -> Text("התחברות") },
 )
 

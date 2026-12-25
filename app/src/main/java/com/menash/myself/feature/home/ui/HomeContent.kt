@@ -4,13 +4,10 @@ import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -26,12 +23,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
-import com.menash.myself.BuildConfig
 import com.menash.myself.R
 import com.menash.myself.core.designsystem.component.FloatingNavBarDefaults
 import com.menash.myself.core.designsystem.component.HeroCard
-import com.menash.myself.core.designsystem.component.MetricCard
-import com.menash.myself.core.designsystem.component.MetricValueStyle
 import com.menash.myself.core.designsystem.component.MoneyFormatter
 import com.menash.myself.core.designsystem.component.ProfileAvatar
 import com.menash.myself.core.designsystem.theme.AppType
@@ -54,16 +48,9 @@ fun HomeContent(
     onOpenRoute: (String) -> Unit,
     onOpenAccount: () -> Unit,
     modifier: Modifier = Modifier,
-    debug: Boolean = BuildConfig.DEBUG,
     onMoneyTask: (MonthTask) -> Unit = { onOpenRoute(ShellRoute.Money) },
 ) {
     val colors = MaterialTheme.appColors
-    val dreamsValue = state.dreamsActive?.toString()
-    val dreamsDetail = when (state.dreamsActive) {
-        null -> stringResource(R.string.home_no_data)
-        1 -> stringResource(R.string.home_dreams_active_one)
-        else -> stringResource(R.string.home_dreams_active_many)
-    }
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -131,43 +118,6 @@ fun HomeContent(
         }
         val today = java.time.YearMonth.from(java.time.Instant.ofEpochMilli(epochMillis).atZone(java.time.ZoneId.systemDefault()))
         NextStepCard(state.moneyTasks, today, onMoneyTask)
-        if (debug) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(IntrinsicSize.Min)
-                .semantics { isTraversalGroup = true },
-            horizontalArrangement = Arrangement.spacedBy(Spacing.s8),
-        ) {
-            MetricCard(
-                label = stringResource(R.string.nav_dreams),
-                value = dreamsValue,
-                detail = dreamsDetail,
-                onClick = { onOpenRoute(ShellRoute.DreamsLegacy) },
-                valueStyle = MetricValueStyle.Compact,
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight(),
-            )
-            MetricCard(
-                label = stringResource(R.string.nav_shopping),
-                value = null,
-                detail = stringResource(R.string.home_no_data),
-                onClick = { onOpenRoute(ShellRoute.Shopping) },
-                valueStyle = MetricValueStyle.Compact,
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight(),
-            )
-        }
-        MetricCard(
-            label = stringResource(R.string.nav_tracking),
-            value = null,
-            detail = stringResource(R.string.home_no_data),
-            onClick = { onOpenRoute(ShellRoute.Tracking) },
-            valueStyle = MetricValueStyle.Medium,
-        )
-        }
     }
 }
 
@@ -175,7 +125,7 @@ fun HomeContent(
 @Composable
 private fun HomeEmptyLightPreview() {
     MyApplicationTheme(darkTheme = false) {
-        HomePreview(dreamsActive = null)
+        HomePreview()
     }
 }
 
@@ -190,28 +140,19 @@ private fun HomeEmptyLightPreview() {
 @Composable
 private fun HomeEmptyDarkPreview() {
     MyApplicationTheme(darkTheme = true) {
-        HomePreview(dreamsActive = null)
-    }
-}
-
-@Preview(name = "Home dreams light", showBackground = true, widthDp = 360, heightDp = 800, locale = "iw")
-@Composable
-private fun HomeDreamsPreview() {
-    MyApplicationTheme(darkTheme = false) {
-        HomePreview(dreamsActive = 4)
+        HomePreview()
     }
 }
 
 @Composable
-private fun HomePreview(dreamsActive: Int?) {
+private fun HomePreview() {
     val calendar = android.icu.util.Calendar.getInstance()
     calendar.set(2026, android.icu.util.Calendar.OCTOBER, 27, 21, 14, 0)
     calendar.set(android.icu.util.Calendar.MILLISECOND, 0)
     HomeContent(
-        state = HomeUiState(firstName = "דנה", dreamsActive = dreamsActive),
+        state = HomeUiState(firstName = "דנה"),
         epochMillis = calendar.timeInMillis,
         onOpenRoute = {},
         onOpenAccount = {},
-        debug = false,
     )
 }
