@@ -25,14 +25,14 @@ class InsuranceViewModelTest {
     @After fun tearDown() = Dispatchers.resetMain()
 
     private val today = LocalDate.of(2026, 12, 25)
-    private val policy = InsurancePolicy("i", InsuranceKind.HEALTH, "הראל", "", listOf("מנש"), Money(10_000), emptySet(), null, today)
+    private val policy = InsurancePolicy("i", InsuranceKind.HEALTH, "הראל", "", listOf("דנה"), Money(10_000), emptySet(), null, today)
 
     @Test fun savingNewPolicyStoresItAndClosesEditor() {
         val repo = FakeMoneyRepository()
         val vm = InsuranceViewModel(repo, { today }, DefaultErrorReporter())
         vm.open()
         vm.startAdding()
-        vm.update { it.copy(insurer = "כללית", insured = "מורן", premium = "120") }
+        vm.update { it.copy(insurer = "כללית", insured = "יואב", premium = "120") }
         vm.save()
         val saved = repo.saved.single() as MoneyEntry.InsurancePolicyEntry
         assertEquals("כללית", saved.value.insurer)

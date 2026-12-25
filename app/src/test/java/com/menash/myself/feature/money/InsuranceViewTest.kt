@@ -31,7 +31,7 @@ class InsuranceViewTest {
     }
 
     @Test fun insuredNamesSplitsTrimsAndDropsRepeats() {
-        assertEquals(listOf("מנש", "מורן"), insuredNames(" מנש, מורן ,, מנש"))
+        assertEquals(listOf("דנה", "יואב"), insuredNames(" דנה, יואב ,, דנה"))
         assertEquals(listOf("א", "ב"), insuredNames("א،ב"))
     }
 
@@ -44,7 +44,7 @@ class InsuranceViewTest {
     }
 
     @Test fun yearlyPremiumIsDividedBy12HalfUp() {
-        val draft = InsuranceDraft(insurer = " הראל ", insured = "מנש", premium = "1000", yearly = true, coverages = setOf(Coverage.SURGERY_ISRAEL))
+        val draft = InsuranceDraft(insurer = " הראל ", insured = "דנה", premium = "1000", yearly = true, coverages = setOf(Coverage.SURGERY_ISRAEL))
         val result = buildPolicy(draft, today) { "new" } as InsuranceResult.Ok
         assertEquals(Money(8_333), result.policy.monthlyPremium)
         assertEquals("הראל", result.policy.insurer)
@@ -53,7 +53,7 @@ class InsuranceViewTest {
     }
 
     @Test fun invalidFieldsAreNamed() {
-        val ok = InsuranceDraft(insurer = "הראל", insured = "מנש", premium = "100")
+        val ok = InsuranceDraft(insurer = "הראל", insured = "דנה", premium = "100")
         assertEquals(InsuranceResult.Invalid(InsuranceField.INSURER), buildPolicy(ok.copy(insurer = " "), today) { "x" })
         assertEquals(InsuranceResult.Invalid(InsuranceField.INSURED), buildPolicy(ok.copy(insured = ", "), today) { "x" })
         assertEquals(InsuranceResult.Invalid(InsuranceField.PREMIUM), buildPolicy(ok.copy(premium = "abc"), today) { "x" })
@@ -61,9 +61,9 @@ class InsuranceViewTest {
     }
 
     @Test fun draftRoundTripsThroughEditing() {
-        val policy = InsurancePolicy("p", InsuranceKind.LIFE, "מגדל", "ריסק", listOf("מנש", "מורן"), Money(12_345), setOf(Coverage.DEATH), LocalDate.of(2027, 1, 5), today, "הערה")
+        val policy = InsurancePolicy("p", InsuranceKind.LIFE, "מגדל", "ריסק", listOf("דנה", "יואב"), Money(12_345), setOf(Coverage.DEATH), LocalDate.of(2027, 1, 5), today, "הערה")
         val draft = insuranceDraftOf(policy)
-        assertEquals("מנש, מורן", draft.insured)
+        assertEquals("דנה, יואב", draft.insured)
         assertEquals("5.1.2027", draft.renewsOn)
         val rebuilt = buildPolicy(draft, today) { "x" } as InsuranceResult.Ok
         assertEquals(policy, rebuilt.policy)
