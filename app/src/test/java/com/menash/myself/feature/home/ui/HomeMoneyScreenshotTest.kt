@@ -57,7 +57,7 @@ class HomeMoneyScreenshotTest {
         composeRule.captureR2Screen(darkTheme = dark, fontScale = font) {
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                 HomeContent(state = state, epochMillis = FixedClock.epochMillis,
-                    onOpenRoute = {}, onOpenAccount = {}, debug = false)
+                    onOpenRoute = {}, onOpenAccount = {})
             }
         }
     }
