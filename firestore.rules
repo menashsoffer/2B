@@ -80,7 +80,7 @@ service cloud.firestore {
     function isMoneyCollection(name) {
       return name in ['cards', 'incomes', 'fixedExpenses', 'subscriptions', 'variableBudgets',
                       'installments', 'periodicBudgets', 'debts', 'savings', 'assets', 'categories',
-                      'transactions', 'merchantMemory', 'sourceClosures', 'goals', 'donations', 'tithe', 'averagesSettings', 'closedMonths', 'pensionFunds', 'car', 'charges', 'bankAccounts',
+                      'transactions', 'merchantMemory', 'sourceClosures', 'goals', 'donations', 'tithe', 'averagesSettings', 'closedMonths', 'pensionFunds', 'car', 'charges', 'bankAccounts', 'insurancePolicies',
                       'investTrades', 'investFlows', 'investEvents', 'chomeshPayments', 'investQuote'];
     }
 
@@ -261,6 +261,46 @@ service cloud.firestore {
              isDate(d.asOf) && isRatePercent(d.overdraftRatePercent) && isRatePercent(d.creditRatePercent);
     }
 
+    function isInsuredName(x) {
+      return x is string && x.size() > 0 && x.size() <= 40;
+    }
+
+    function isInsuredList(list) {
+      return list is list && list.size() >= 1 && list.size() <= 10 &&
+             isInsuredName(list[0]) &&
+             (list.size() < 2 || isInsuredName(list[1])) &&
+             (list.size() < 3 || isInsuredName(list[2])) &&
+             (list.size() < 4 || isInsuredName(list[3])) &&
+             (list.size() < 5 || isInsuredName(list[4])) &&
+             (list.size() < 6 || isInsuredName(list[5])) &&
+             (list.size() < 7 || isInsuredName(list[6])) &&
+             (list.size() < 8 || isInsuredName(list[7])) &&
+             (list.size() < 9 || isInsuredName(list[8])) &&
+             (list.size() < 10 || isInsuredName(list[9]));
+    }
+
+    function isCoverageList(list) {
+      return list is list && list.size() <= 16 &&
+             list.hasOnly(['SURGERY_ISRAEL', 'SURGERY_ABROAD', 'TRANSPLANTS', 'DRUGS_OUTSIDE_BASKET', 'SPECIALISTS', 'TESTS',
+                           'ALTERNATIVE_MEDICINE', 'DENTAL', 'CRITICAL_ILLNESS', 'LONG_TERM_CARE', 'DEATH', 'DISABILITY',
+                           'CAR_THIRD_PARTY', 'CAR_DAMAGE', 'HOME', 'TRAVEL_MEDICAL']);
+    }
+
+    function isValidInsurancePolicy(d) {
+      return d.keys().hasOnly(['kind', 'insurer', 'name', 'note', 'insured', 'monthlyPremium', 'coverages', 'renewsOn', 'lastUpdated', 'v']) &&
+             d.keys().hasAll(['kind', 'insurer', 'name', 'note', 'insured', 'monthlyPremium', 'coverages', 'lastUpdated']) &&
+             d.kind in ['HEALTH', 'SUPPLEMENTARY', 'LIFE', 'LONG_TERM_CARE', 'CRITICAL_ILLNESS', 'DISABILITY', 'DENTAL',
+                        'CAR_MANDATORY', 'CAR_COMPREHENSIVE', 'HOME_STRUCTURE', 'HOME_CONTENTS', 'MORTGAGE_LIFE', 'TRAVEL', 'OTHER'] &&
+             d.insurer is string && d.insurer.size() > 0 && d.insurer.size() <= 80 &&
+             d.name is string && d.name.size() <= 80 &&
+             d.note is string && d.note.size() <= 500 &&
+             isInsuredList(d.insured) &&
+             d.monthlyPremium is int && d.monthlyPremium >= 0 && d.monthlyPremium <= 1000000000 &&
+             isCoverageList(d.coverages) &&
+             (!('renewsOn' in d) || isDate(d.renewsOn)) &&
+             isDate(d.lastUpdated);
+    }
+
     // The investment portfolio (docs/money/INVESTMENTS.md). Dollars are cents (int), shekels agorot (int),
     // prices, quantities and rates decimal strings. A sale is all its fields or none.
     function isValidTrade(d) {
@@ -392,6 +432,7 @@ service cloud.firestore {
         (collection == 'pensionFunds' && isValidPensionFund(d)) ||
         (collection == 'charges' && isValidCharge(d)) ||
         (collection == 'bankAccounts' && isValidBankAccount(d)) ||
+        (collection == 'insurancePolicies' && isValidInsurancePolicy(d)) ||
         (collection == 'investTrades' && isValidTrade(d)) ||
         (collection == 'investFlows' && isValidInvestFlow(d)) ||
         (collection == 'investEvents' && isValidInvestEvent(d)) ||
