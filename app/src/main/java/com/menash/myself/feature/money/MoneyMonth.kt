@@ -97,6 +97,8 @@ data class BigPicture(
     val averagesFrom: YearMonth? = null,
     val averagesCurrentMonth: YearMonth? = null,
     /** Today's accounts, overdraft and interest ("עכשיו"). Built against today's month; the view model keeps the current month's. */
+    /** The investment portfolio, from the update file; null while none is stored. */
+    val investments: InvestmentsView? = null,
     val now: NowView = NowView(emptyList(), null, null, null),
 )
 
@@ -154,8 +156,13 @@ fun buildMoneyMonth(
     val closed = closedFigures(data.closedMonths, data.averagesFrom)
     val closedCushion = closed.averageExpenses?.let { cushionMonths(data.assets, it) }
     // Bank accounts count with their sign: an overdraft lowers the net worth like a liability.
+    val investments = buildInvestmentsView(data.investments)
+    // The portfolio counts once: from its own rows when they have a quote, else from the asset the maaser screen names.
+    val investWorth = investments?.returns?.valueIls
+    val assetsForWorth = if (investWorth != null) data.assets.filter { it.id != data.tithe?.portfolioAssetId } else data.assets
     val liquidWorth = listOfNotNull(
-        data.assets.takeIf { it.isNotEmpty() }?.let { netWorth(it) },
+        assetsForWorth.takeIf { it.isNotEmpty() }?.let { netWorth(it) },
+        investWorth,
         data.bankAccounts.takeIf { it.isNotEmpty() }?.let { accounts -> com.menash.myself.feature.money.domain.sumMoney(accounts.map { it.balance }) },
     ).takeIf { it.isNotEmpty() }?.let { com.menash.myself.feature.money.domain.sumMoney(it) }
     val pension = data.pensionFunds.takeIf { it.isNotEmpty() }?.let { pensionSnapshot(it, today) }
@@ -180,6 +187,7 @@ fun buildMoneyMonth(
             totalWorth = totalWorth(liquidWorth, pension),
             flows = monthFlows(data.closedMonths, transactions, memory, data.categories, YearMonth.from(today)),
             worth = worthHistory(data.closedMonths, liquidWorth, YearMonth.from(today)),
+            investments = investments,
             now = buildNowView(data.bankAccounts, data.items.debts, view.takeIf { month == YearMonth.from(today) }, today),
         ),
     )

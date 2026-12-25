@@ -140,7 +140,11 @@ private fun Breakdown(view: TitheView) {
         view.portfolio?.let {
             AmountRow(
                 title = stringResource(R.string.tithe_from_portfolio),
-                detail = stringResource(R.string.tithe_portfolio_detail, formatMoney(it.value), formatMoney(it.deposits)),
+                detail = if (it.realized != null) {
+                    stringResource(R.string.tithe_portfolio_realized_detail, formatMoney(it.realized.owed), formatMoney(it.realized.paid))
+                } else {
+                    stringResource(R.string.tithe_portfolio_detail, formatMoney(it.value), formatMoney(it.deposits))
+                },
                 amount = formatMoney(it.owed),
             )
         }
