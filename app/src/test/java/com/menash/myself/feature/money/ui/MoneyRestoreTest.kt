@@ -14,6 +14,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import com.menash.myself.core.data.session.DefaultErrorReporter
 import com.menash.myself.feature.money.CarViewModel
 import com.menash.myself.feature.money.CategoryTrendViewModel
+import com.menash.myself.feature.money.ChargingViewModel
 import com.menash.myself.feature.money.FakeMoneyRepository
 import com.menash.myself.feature.money.FakeTransactionRepository
 import com.menash.myself.feature.money.GoalsViewModel
@@ -141,5 +142,6 @@ private fun restoreVms(): MoneyNavVms {
         SubscriptionsViewModel(money, transactions, rate, today, error),
         PeriodViewModel(money, rate, today, error),
         ImportViewModel(transactions, money, error),
+        ChargingViewModel(money, today, error),
     )
 }

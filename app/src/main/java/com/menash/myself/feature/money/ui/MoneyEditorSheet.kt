@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.EvStation
 import androidx.compose.material.icons.outlined.UploadFile
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -57,19 +58,19 @@ fun kindLabel(kind: EditKind): String = stringResource(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun KindPickerSheet(onPick: (EditKind) -> Unit, onDismiss: () -> Unit, onImport: (() -> Unit)? = null) {
+fun KindPickerSheet(onPick: (EditKind) -> Unit, onDismiss: () -> Unit, onImport: (() -> Unit)? = null, onCharge: (() -> Unit)? = null) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         containerColor = MaterialTheme.appColors.card,
     ) {
-        KindPickerContent(onPick, onImport = onImport)
+        KindPickerContent(onPick, onImport = onImport, onCharge = onCharge)
     }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun KindPickerContent(onPick: (EditKind) -> Unit, modifier: Modifier = Modifier, onImport: (() -> Unit)? = null) {
+fun KindPickerContent(onPick: (EditKind) -> Unit, modifier: Modifier = Modifier, onImport: (() -> Unit)? = null, onCharge: (() -> Unit)? = null) {
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -91,6 +92,14 @@ fun KindPickerContent(onPick: (EditKind) -> Unit, modifier: Modifier = Modifier,
             addableKinds.forEach { kind ->
                 Chip(text = kindLabel(kind), onClick = { onPick(kind) }, modifier = Modifier.testTag("money_kind_${kind.name.lowercase()}"))
             }
+        }
+        if (onCharge != null) {
+            Chip(
+                text = stringResource(R.string.charging_pick),
+                leadingIcon = Icons.Outlined.EvStation,
+                onClick = onCharge,
+                modifier = Modifier.testTag("money_charge"),
+            )
         }
         if (onImport != null) {
             Chip(

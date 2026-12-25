@@ -4,7 +4,9 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.ui.graphics.luminance
+import com.menash.myself.core.designsystem.theme.appColors
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -36,7 +38,7 @@ fun SpaceBadge(
     isOwner: Boolean = ownerUid.isEmpty() || viewerUid.isEmpty() || ownerUid == viewerUid,
     partnerName: String? = null,
     label: String? = null,
-    isDarkTheme: Boolean = isSystemInDarkTheme(),
+    isDarkTheme: Boolean = MaterialTheme.appColors.background.luminance() < 0.5f,
     onClick: (() -> Unit)? = null,
     testTag: String = "space_badge"
 ) {

@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Autorenew
 import androidx.compose.material.icons.outlined.DirectionsCar
+import androidx.compose.material.icons.outlined.EvStation
 import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material.icons.outlined.Savings
 import androidx.compose.material.icons.outlined.Schedule
@@ -160,6 +161,14 @@ fun BigPictureContent(picture: BigPicture, actions: MoneyActions) {
             action = RowAction.Open(actions.onCar),
             leadingIcon = Icons.Outlined.DirectionsCar,
             testTag = "money_car_entry",
+        )
+        AmountRow(
+            title = stringResource(R.string.charging_entry),
+            detail = stringResource(R.string.charging_entry_detail),
+            amount = null,
+            action = RowAction.Open(actions.onCharging),
+            leadingIcon = Icons.Outlined.EvStation,
+            testTag = "money_charging_entry",
         )
         val pension = picture.pension
         AmountRow(

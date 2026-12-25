@@ -14,6 +14,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import com.menash.myself.feature.money.CarViewModel
 import com.menash.myself.feature.money.CategoryTrendUi
 import com.menash.myself.feature.money.CategoryTrendViewModel
+import com.menash.myself.feature.money.ChargingViewModel
 import com.menash.myself.feature.money.GoalsViewModel
 import com.menash.myself.feature.money.ImportViewModel
 import com.menash.myself.feature.money.MoneyFrame
@@ -58,11 +59,13 @@ class MoneyNavInputs(
     val periodOpen: Boolean,
     val summary: MonthSummaryUi,
     val trend: CategoryTrendUi,
+    val chargingOpen: Boolean = false,
 ) {
     fun frames(): List<MoneyFrame> = buildList {
         if (goalsOpen) add(MoneyFrame(MoneyPlace.Goals))
         if (titheOpen) add(MoneyFrame(MoneyPlace.Tithe))
         if (carOpen) add(MoneyFrame(MoneyPlace.Car))
+        if (chargingOpen) add(MoneyFrame(MoneyPlace.Charging))
         if (pensionOpen) add(MoneyFrame(MoneyPlace.Pension))
         if (subscriptionsOpen) add(MoneyFrame(MoneyPlace.Subscriptions))
         if (periodOpen) add(MoneyFrame(MoneyPlace.Period))
@@ -86,6 +89,7 @@ class MoneyNavVms(
     val subscriptions: SubscriptionsViewModel,
     val period: PeriodViewModel,
     val import: ImportViewModel,
+    val charging: ChargingViewModel,
 ) {
     fun closeAll() {
         import.close()
@@ -95,6 +99,7 @@ class MoneyNavVms(
         goals.close()
         tithe.close()
         car.close()
+        charging.close()
         pension.close()
         close.close()
         subscriptions.close()
@@ -107,6 +112,7 @@ class MoneyNavVms(
             MoneyPlace.Goals -> goals.open()
             MoneyPlace.Tithe -> tithe.open()
             MoneyPlace.Car -> car.open()
+            MoneyPlace.Charging -> charging.open()
             MoneyPlace.Pension -> pension.open()
             MoneyPlace.Subscriptions -> subscriptions.open()
             MoneyPlace.Period -> period.open()
@@ -269,6 +275,7 @@ private fun MoneyPlace?.toMoneyDestination(): MoneyDestination = when (this) {
     MoneyPlace.Goals -> MoneyDestination.Goals
     MoneyPlace.Tithe -> MoneyDestination.Tithe
     MoneyPlace.Car -> MoneyDestination.Car
+    MoneyPlace.Charging -> MoneyDestination.Charging
     MoneyPlace.Pension -> MoneyDestination.Pension
     MoneyPlace.Subscriptions -> MoneyDestination.Subscriptions
     MoneyPlace.Period -> MoneyDestination.Period

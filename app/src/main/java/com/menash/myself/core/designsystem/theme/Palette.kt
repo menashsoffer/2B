@@ -30,43 +30,26 @@ data class PaletteFamily(
     val dark: Palette,
 )
 
-val NightBlue = PaletteFamily(
-    light = Palette(
-        background = Color(0xFFF3F5F8),
-        card = Color(0xFFFFFFFF),
-        cardBorder = Color(0xFFE1E5EC),
-        textPrimary = Color(0xFF1C2230),
-        textSecondary = Color(0xFF667085),
-        accent = Color(0xFF3F5F9E),
-        accentStrong = Color(0xFF2F4C86),
-        accentSoft = Color(0xFFE3E9F4),
-        onAccent = Color(0xFFFFFFFF),
-        success = Color(0xFF3E6B4F),
-        warning = Color(0xFF7A5414),
-        danger = Color(0xFF8E3D3D),
-        successSoft = Color(0xFFE2EEE6),
-        warningSoft = Color(0xFFF4EAD6),
-        mint = Color(0xFFAAD1B6),
-        mintSoft = Color(0xFFE6F2EA),
-    ),
-    dark = Palette(
-        background = Color(0xFF11141B),
-        card = Color(0xFF1A1F29),
-        cardBorder = Color(0xFF29303D),
-        textPrimary = Color(0xFFE6E9EF),
-        textSecondary = Color(0xFF98A1B3),
-        accent = Color(0xFF8AA6DD),
-        accentStrong = Color(0xFFA8BFE8),
-        accentSoft = Color(0xFF1F2A3F),
-        onAccent = Color(0xFF0F1626),
-        success = Color(0xFFA9CDB6),
-        warning = Color(0xFFE4C98A),
-        danger = Color(0xFFE4B0B0),
-        successSoft = Color(0xFF1D2B23),
-        warningSoft = Color(0xFF2E2717),
-        mint = Color(0xFFAAD1B6),
-        mintSoft = Color(0xFF1F2D27),
-    ),
+private val LiquidDark = Palette(
+    background = Color(0xFF090C10),
+    card = Color(0xFF191C22),
+    cardBorder = Color(0xFF2B3038),
+    textPrimary = Color(0xFFF2F3F5),
+    textSecondary = Color(0xFFA3A9B4),
+    accent = Color(0xFF5CF2E3),
+    accentStrong = Color(0xFF7DFBEF),
+    accentSoft = Color(0xFF123236),
+    onAccent = Color(0xFF06262A),
+    success = Color(0xFF9CE8B4),
+    warning = Color(0xFFFFC08A),
+    danger = Color(0xFFFF9DA8),
+    successSoft = Color(0xFF16302A),
+    warningSoft = Color(0xFF35271B),
+    mint = Color(0xFF9CE8D0),
+    mintSoft = Color(0xFF14302B),
 )
 
-val ActivePalette: PaletteFamily = NightBlue
+/** "נוזל": dark by design, so it looks the same whatever the phone is set to. */
+val Liquid = PaletteFamily(light = LiquidDark, dark = LiquidDark)
+
+val ActivePalette: PaletteFamily = Liquid

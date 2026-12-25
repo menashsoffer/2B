@@ -2,6 +2,7 @@ package com.menash.myself.feature.money.ui
 
 import com.menash.myself.feature.money.CarSheet
 import com.menash.myself.feature.money.CarViewModel
+import com.menash.myself.feature.money.ChargingViewModel
 import com.menash.myself.feature.money.GoalsViewModel
 import com.menash.myself.feature.money.ImportUi
 import com.menash.myself.feature.money.ImportViewModel
@@ -27,6 +28,7 @@ fun shareBlocked(
     car: CarViewModel,
     close: MonthCloseViewModel,
     import: ImportViewModel,
+    charging: ChargingViewModel,
 ): Boolean {
     val sheets = tithe.ui.value.sheets
     return shareBlocked(
@@ -42,6 +44,7 @@ fun shareBlocked(
         },
         closeBalances = close.ui.value.blocksShare(),
         importWork = import.ui.value.blocksShare(),
+        chargeEditor = charging.ui.value.editor?.dirty == true,
     )
 }
 
@@ -54,9 +57,10 @@ fun shareBlockedFlow(
     car: CarViewModel,
     close: MonthCloseViewModel,
     import: ImportViewModel,
+    charging: ChargingViewModel,
 ): Flow<Boolean> = combine(
-    listOf<Flow<Any?>>(month.editor, goals.ui, tithe.ui, pension.ui, car.ui, close.ui, import.ui),
-) { shareBlocked(month, goals, tithe, pension, car, close, import) }.distinctUntilChanged()
+    listOf<Flow<Any?>>(month.editor, goals.ui, tithe.ui, pension.ui, car.ui, close.ui, import.ui, charging.ui),
+) { shareBlocked(month, goals, tithe, pension, car, close, import, charging) }.distinctUntilChanged()
 
 fun shareBlocked(
     monthDirty: Boolean,
@@ -66,7 +70,8 @@ fun shareBlocked(
     carEditor: Boolean,
     closeBalances: Boolean,
     importWork: Boolean = false,
-): Boolean = monthDirty || goalEditor || titheEditor || pensionEditor || carEditor || closeBalances || importWork
+    chargeEditor: Boolean = false,
+): Boolean = monthDirty || goalEditor || titheEditor || pensionEditor || carEditor || closeBalances || importWork || chargeEditor
 
 /** Category picks, or a plan review with lines switched off. A fresh review is not work yet. */
 fun ImportUi.blocksShare(): Boolean = when (this) {
