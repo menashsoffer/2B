@@ -13,6 +13,7 @@
 | `investEvent` | מזהה קבוע לשורת חשבון | `InvestmentDocuments.event` |
 | `chomeshPayment` | מזהה קבוע לתשלום חומש | `InvestmentDocuments.payment` |
 | `investQuote` | `quote` | `InvestmentDocuments.quote` (מחירים, מזומן ושער ליום אחד) |
+| `insurancePolicy` | מזהה קבוע לפוליסה | `InsuranceDocuments` (פרמיה באגורות; סוג או כיסוי לא מוכרים פוסלים את הקובץ) |
 | `day` | תאריך, `2026-12-02` | `HoursDocuments`, יום |
 | `hoursSettings` | `current` | `HoursDocuments`, הגדרות |
 
