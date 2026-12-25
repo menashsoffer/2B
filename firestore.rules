@@ -80,7 +80,7 @@ service cloud.firestore {
     function isMoneyCollection(name) {
       return name in ['cards', 'incomes', 'fixedExpenses', 'subscriptions', 'variableBudgets',
                       'installments', 'periodicBudgets', 'debts', 'savings', 'assets', 'categories',
-                      'transactions', 'merchantMemory', 'sourceClosures', 'goals', 'donations', 'tithe', 'averagesSettings', 'closedMonths', 'pensionFunds', 'car', 'charges'];
+                      'transactions', 'merchantMemory', 'sourceClosures', 'goals', 'donations', 'tithe', 'averagesSettings', 'closedMonths', 'pensionFunds', 'car', 'charges', 'bankAccounts'];
     }
 
     // One validator per money collection, generated from and tested against the app's own writers:
@@ -246,6 +246,20 @@ service cloud.firestore {
              isAgorot(d.parking) && d.parking >= 0 && isText(d.place, 100) && d.source in ['APP', 'SHEET', 'CLAUDE'];
     }
 
+    // A current account. Balance may be negative (overdraft). Rates are decimal strings from 0 to 100.
+    function isRatePercent(x) {
+      return x is string && x.matches('^(100(\\.0{1,4})?|[0-9]{1,2}(\\.[0-9]{1,4})?)$');
+    }
+
+    function isValidBankAccount(d) {
+      return d.keys().hasOnly(['name', 'balance', 'creditLine', 'asOf', 'overdraftRatePercent', 'creditRatePercent', 'v']) &&
+             d.keys().hasAll(['name', 'balance', 'creditLine', 'asOf', 'overdraftRatePercent', 'creditRatePercent']) &&
+             d.name is string && d.name.size() > 0 && d.name.size() <= 80 &&
+             d.balance is int && d.balance >= -100000000000 && d.balance <= 100000000000 &&
+             d.creditLine is int && d.creditLine >= 0 && d.creditLine <= 100000000000 &&
+             isDate(d.asOf) && isRatePercent(d.overdraftRatePercent) && isRatePercent(d.creditRatePercent);
+    }
+
     function isValidTithe(docId, d) {
       return docId == 'settings' &&
              d.keys().hasOnly(['startMonth', 'opening', 'portfolioAssetId', 'depositsBefore', 'fromFirstData', 'v']) &&
@@ -337,6 +351,7 @@ service cloud.firestore {
         (collection == 'car' && isValidCar(docId, d)) ||
         (collection == 'pensionFunds' && isValidPensionFund(d)) ||
         (collection == 'charges' && isValidCharge(d)) ||
+        (collection == 'bankAccounts' && isValidBankAccount(d)) ||
         (collection == 'transactions' && isValidTransaction(d)) ||
         (collection == 'merchantMemory' && isValidMerchantMemory(d)) ||
         (collection == 'sourceClosures' && isValidSourceClosure(d))

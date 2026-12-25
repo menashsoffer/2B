@@ -130,6 +130,7 @@ object MoneyDocuments {
         is MoneyEntry.ClosedMonthEntry -> ClosedMonthDocuments.encode(entry.value)
         is MoneyEntry.PensionFundEntry -> PensionDocuments.encode(entry.value)
         is MoneyEntry.ChargeEntry -> ChargeDocuments.encode(entry.value)
+        is MoneyEntry.BankAccountEntry -> BankAccountDocuments.encode(entry.value)
         is MoneyEntry.CategoryEntry -> entry.value.let {
             buildMap {
                 put("name", it.name)
@@ -262,6 +263,7 @@ object MoneyDocuments {
             MoneyCollection.CAR -> MoneyEntry.CarEntry(CarDocuments.plan(id, data))
             MoneyCollection.PENSION_FUNDS -> MoneyEntry.PensionFundEntry(PensionDocuments.fund(id, doc))
             MoneyCollection.CHARGES -> MoneyEntry.ChargeEntry(ChargeDocuments.charge(id, doc))
+            MoneyCollection.BANK_ACCOUNTS -> MoneyEntry.BankAccountEntry(BankAccountDocuments.account(id, doc))
             MoneyCollection.CATEGORIES -> MoneyEntry.CategoryEntry(
                 Category(
                     id = id,
