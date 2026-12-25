@@ -73,7 +73,7 @@ private fun uniqueSheetNames(rawNames: List<String>): List<String> {
         var n = 2
         while (!used.add(candidate.lowercase())) {
             val suffix = " ($n)"
-            val stem = trimSheetEdges(base.take((31 - suffix.length).coerceAtLeast(0))).ifEmpty { "גיליון" }
+            val stem = trimSheetEdges(takeCodePoints(base, (31 - suffix.length).coerceAtLeast(0))).ifEmpty { "גיליון" }
             candidate = stem + suffix
             n++
         }
@@ -82,9 +82,17 @@ private fun uniqueSheetNames(rawNames: List<String>): List<String> {
 }
 
 private fun baseSheetName(name: String): String {
-    val replaced = buildString { name.forEach { append(if (it in ILLEGAL_SHEET_CHARS) ' ' else it) } }
-    val trimmed = trimSheetEdges(trimSheetEdges(replaced).take(31))
-    return trimmed.ifEmpty { "גיליון" }
+    val valid = sanitizeXml(name)
+    val spaced = buildString { valid.forEach { append(if (it == '\t' || it == '\n' || it == '\r') ' ' else it) } }
+    val replaced = buildString { spaced.forEach { append(if (it in ILLEGAL_SHEET_CHARS) ' ' else it) } }
+    val cut = takeCodePoints(replaced.trim(), 31)
+    return trimSheetEdges(cut).ifEmpty { "גיליון" }
+}
+
+private fun takeCodePoints(text: String, max: Int): String {
+    if (max <= 0) return ""
+    if (text.codePointCount(0, text.length) <= max) return text
+    return text.substring(0, text.offsetByCodePoints(0, max))
 }
 
 /** Drops leading and trailing spaces and apostrophes until the name is stable. */

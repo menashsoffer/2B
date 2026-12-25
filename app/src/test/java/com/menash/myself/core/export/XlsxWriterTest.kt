@@ -136,6 +136,42 @@ class XlsxWriterTest {
     }
 
     @Test
+    fun sheetNamesDropInvalidXmlWhitespaceAndKeepSurrogatePairs() {
+        val emoji = "😀"
+        val straddling = "א".repeat(30) + emoji + "ב"
+        val longEmoji = emoji + "א".repeat(40)
+        val bytes = writeXlsx(
+            listOf(
+                sheet("A\u0001", listOf("א"), emptyList()),
+                sheet("A", listOf("א"), emptyList()),
+                sheet("A\tB", listOf("א"), emptyList()),
+                sheet("C\nD", listOf("א"), emptyList()),
+                sheet("E\rF", listOf("א"), emptyList()),
+                sheet(straddling, listOf("א"), emptyList()),
+                sheet(longEmoji, listOf("א"), emptyList()),
+                sheet(longEmoji, listOf("א"), emptyList()),
+            ),
+        )
+        val names = readWorkbook(bytes).sheets.map { it.name }
+        assertEquals("A", names[0])
+        assertEquals("A (2)", names[1])
+        assertEquals("A B", names[2])
+        assertEquals("C D", names[3])
+        assertEquals("E F", names[4])
+        assertEquals("א".repeat(30) + emoji, names[5])
+        assertFalse(hasLoneSurrogate(names[5]))
+        assertFalse(hasLoneSurrogate(names[6]))
+        assertFalse(hasLoneSurrogate(names[7]))
+        assertTrue(names[7].endsWith(" (2)"))
+        assertTrue(names[6].codePointCount(0, names[6].length) <= 31)
+        assertTrue(names[7].codePointCount(0, names[7].length) <= 31)
+        val workbook = unzip(bytes).getValue("xl/workbook.xml")
+        assertTrue(workbook.contains("name=\"A\""))
+        assertTrue(workbook.contains("name=\"A (2)\""))
+        assertFalse(workbook.contains("\u0001"))
+    }
+
+    @Test
     fun amountsComeFromAgorotWithoutExponentAndUseShekelFormat() {
         val bytes = writeXlsx(
             listOf(
@@ -221,6 +257,22 @@ class XlsxWriterTest {
     private fun text(cell: Cell?) = (cell as Cell.Text).value
 
     private fun number(cell: Cell?) = (cell as Cell.Number).value
+
+    private fun hasLoneSurrogate(text: String): Boolean {
+        var i = 0
+        while (i < text.length) {
+            val ch = text[i]
+            when {
+                ch.isHighSurrogate() -> {
+                    if (i + 1 >= text.length || !text[i + 1].isLowSurrogate()) return true
+                    i += 2
+                }
+                ch.isLowSurrogate() -> return true
+                else -> i++
+            }
+        }
+        return false
+    }
 
     private fun unzip(bytes: ByteArray): LinkedHashMap<String, String> {
         val parts = linkedMapOf<String, String>()
