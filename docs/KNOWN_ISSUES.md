@@ -45,7 +45,6 @@
 - הבדיקה של מסמכים קיימים (`tools/check-money-docs.js`) לא מבחינה בין 5 ל-5.0, כי ה-Admin SDK קורא את שניהם כמספר.
 - Room משמש רק לשורת הגדרות אחת (`app_settings`: `usdToIlsRate` שאף מסך לא קורא, ותאריך גיבוי היסטורי). אפשרות הגיבוי המקומית הוסרה כי לא כללה נתוני כסף.
 - בדיקות שקוראות קוד מקור (`ShellAndViewModelGuardsTest`, `LayerBoundariesTest`, `NightBlueGuardTest`) תלויות בנתיבי קבצים, ונשברות כשמזיזים קבצים.
-- `testTag("skip_to_calculators_button")` ב-`SignInScreen` נשאר מהשם הישן.
 
 - Money sub-screen headers currently scroll with their content; a pinned header is planned for a later UX batch.
 
