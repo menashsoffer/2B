@@ -20,7 +20,6 @@ tags: [stories, debug13]
 - extendedWaitUntil:
     visible: {id: close_previous}
     timeout: 30000
-- tapOn: {id: close_previous}
 - scrollUntilVisible:
     element: {id: close_balances}
     direction: DOWN
