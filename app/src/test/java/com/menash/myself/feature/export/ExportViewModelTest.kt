@@ -58,7 +58,7 @@ class ExportViewModelTest {
         vm.export()
         advanceUntilIdle()
         val ready = vm.state.value as ExportState.Ready
-        assertEquals("2B-2026-12-25.xlsx", ready.fileName)
+        assertEquals("Matzpen-2026-12-25.xlsx", ready.fileName)
         val book = readWorkbook(ready.bytes)
         assertEquals("תרומות", book.sheets.single().name)
         assertEquals("עמותת דמו", (book.sheets.single().cell(1, 1) as Cell.Text).value)

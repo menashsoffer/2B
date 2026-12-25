@@ -21,7 +21,7 @@ import com.menash.myself.feature.learning.ui.LearningSheets
 import com.menash.myself.feature.learning.ui.learningViewModel
 
 /**
- * The quick way in: YouTube's "share" → 2B opens only the video sheet over YouTube, and closes when it is
+ * The quick way in: YouTube's "share" → the app opens only the video sheet over YouTube, and closes when it is
  * saved or dismissed. The widget's plus opens it with no link, for a video typed in by hand.
  */
 class ShareLessonActivity : ComponentActivity() {
