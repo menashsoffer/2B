@@ -3,7 +3,6 @@ package com.menash.myself.core.external
 import com.menash.myself.core.data.session.DefaultErrorReporter
 import com.menash.myself.core.external.boi.BoiExchangeRateClient
 import com.menash.myself.core.external.boi.BoiStalenessPolicy
-import com.menash.myself.core.external.hebcal.HebcalClient
 import com.menash.myself.core.ui.BaseViewModel
 import com.menash.myself.core.ui.ErrorMapper
 import com.menash.myself.core.data.legacy.firestore.FirestoreErrors
@@ -146,25 +145,5 @@ class ExternalDataTest {
 
         val isStale = BoiStalenessPolicy.isStale(rateDate, fetchedAtOld, nowBusinessAfter16)
         assertTrue(isStale)
-    }
-
-    @Test
-    fun testHebcalSampleJsonParsingAndNoDefaultCity() {
-        val recordedJson = """
-            {
-              "items": [
-                { "title": "Candle lighting: 16:16", "date": "2026-11-27T16:16:00+02:00", "category": "candles", "hebrew": "הדלקת נרות" },
-                { "title": "Havdalah: 17:16", "date": "2026-11-28T17:16:00+02:00", "category": "havdalah", "hebrew": "הבדלה" }
-              ]
-            }
-        """.trimIndent()
-
-        val client = HebcalClient()
-        val parsed = client.parseHebcalJson(recordedJson, geonameid = 293397, cityName = "תל אביב")
-
-        assertEquals("תל אביב", parsed.cityName)
-        assertEquals(293397, parsed.geonameid)
-        assertEquals(2, parsed.items.size)
-        assertTrue(parsed.upcomingShabbatCandles!!.contains("16:16"))
     }
 }

@@ -17,7 +17,6 @@ import com.menash.myself.core.auth.AuthManager
 import com.menash.myself.core.auth.AuthSession
 import com.menash.myself.core.auth.SignOutConfirmDialog
 import com.menash.myself.core.data.repository.ExchangeRateRepository
-import com.menash.myself.core.data.repository.HebcalRepository
 import com.menash.myself.core.di.LocalAppContainer
 import com.menash.myself.feature.account.ui.AccountManagementRoute
 import com.menash.myself.feature.settings.ui.SettingsDialog
@@ -32,7 +31,6 @@ fun MeScreen(
     onSignedOut: () -> Unit,
     onOpenHousehold: () -> Unit,
     exchangeRateRepository: ExchangeRateRepository = LocalAppContainer.current.exchangeRateRepository,
-    hebcalRepository: HebcalRepository = LocalAppContainer.current.hebcalRepository,
     dialogsInWindow: Boolean = true,
 ) {
     TabRootBack()
@@ -71,7 +69,6 @@ fun MeScreen(
             currentRate = rate?.rate ?: 0.0,
             onDismiss = { showPreferences = false },
             exchangeRateRepository = exchangeRateRepository,
-            hebcalRepository = hebcalRepository,
             inDialogWindow = dialogsInWindow,
         )
     }

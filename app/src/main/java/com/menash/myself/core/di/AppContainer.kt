@@ -5,14 +5,10 @@ import androidx.compose.runtime.compositionLocalWithComputedDefaultOf
 import androidx.compose.ui.platform.LocalContext
 import com.menash.myself.MyselfApp
 import com.menash.myself.core.data.repository.ExchangeRateRepository
-import com.menash.myself.core.data.repository.HebcalRepository
 import com.menash.myself.core.data.repository.HouseholdRepositoryInterface
-import com.menash.myself.core.data.repository.SettingsRepository
 import com.menash.myself.core.data.repository.impl.BoiExchangeRateRepository
 import com.menash.myself.core.data.repository.impl.FirestoreHoursRepository
 import com.menash.myself.core.data.repository.impl.FirestoreHouseholdRepository
-import com.menash.myself.core.data.repository.impl.HebcalRepositoryImpl
-import com.menash.myself.core.data.repository.impl.RoomSettingsRepository
 import com.menash.myself.core.data.session.DefaultErrorReporter
 import com.menash.myself.core.data.session.DefaultHouseholdSession
 import com.menash.myself.core.data.session.ErrorReporter
@@ -20,10 +16,6 @@ import com.menash.myself.core.data.session.HouseholdSession
 import com.menash.myself.core.external.boi.BoiExchangeRateClient
 import com.menash.myself.core.external.boi.BoiRateStore
 import com.menash.myself.core.external.boi.boiDataStore
-import com.menash.myself.core.external.hebcal.HebcalClient
-import com.menash.myself.core.external.hebcal.HebcalStore
-import com.menash.myself.core.external.hebcal.hebcalDataStore
-import com.menash.myself.core.data.legacy.AppDatabase
 import com.menash.myself.core.data.legacy.firestore.FirestoreManager
 import com.menash.myself.core.data.legacy.firestore.HouseholdRepository
 import kotlinx.coroutines.CoroutineScope
@@ -64,9 +56,6 @@ class AppContainer(private val context: Context) {
 
     private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
-    private val appDatabase by lazy { AppDatabase.getDatabase(context) }
-    private val appDao by lazy { appDatabase.appDao() }
-
     private val firestore by lazy { FirestoreManager.get(context) }
     private val rawHouseholdRepository by lazy { HouseholdRepository(firestore) { accountDeletionPending.uid.value } }
 
@@ -86,14 +75,6 @@ class AppContainer(private val context: Context) {
             applicationScope
         )
     }
-
-    val hebcalStore by lazy { HebcalStore(context.hebcalDataStore) }
-    val hebcalRepository: HebcalRepository by lazy {
-        HebcalRepositoryImpl(hebcalStore, HebcalClient(), applicationScope)
-    }
-
-    // Room repository for local settings (offline data)
-    val settingsRepository: SettingsRepository by lazy { RoomSettingsRepository(appDao) }
 
     val householdRepository: HouseholdRepositoryInterface by lazy { FirestoreHouseholdRepository(rawHouseholdRepository, householdSession) }
 

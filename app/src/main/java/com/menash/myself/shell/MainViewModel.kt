@@ -40,7 +40,6 @@ class MainViewModel(
         }
         safeLaunch("refreshExternalDataOnStartup") {
             runCatching { appContainer.exchangeRateRepository.refreshRateIfNeeded() }
-            runCatching { appContainer.hebcalRepository.refreshDataIfNeeded() }
         }
     }
 
