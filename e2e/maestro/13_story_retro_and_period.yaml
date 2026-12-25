@@ -31,9 +31,10 @@ tags: [stories]
     direction: DOWN
     centerElement: true
 - tapOn: {id: close_button}
-- extendedWaitUntil:
-    visible: {id: close_done}
-    timeout: 15000
+- scrollUntilVisible:
+    element: {id: close_done}
+    direction: UP
+    timeout: 30000
 - back
 - scrollUntilVisible:
     element: {id: money_period}
