@@ -6,7 +6,8 @@ data class Household(
     val ownerUid: String,
     val memberUids: List<String> = emptyList(),
     val partnerEmail: String = "",
-    val partnerUid: String = ""
+    val partnerUid: String = "",
+    val ownerEmail: String = "",
 ) {
     val isShared: Boolean
         get() = memberUids.size > 1 || partnerUid.isNotBlank()

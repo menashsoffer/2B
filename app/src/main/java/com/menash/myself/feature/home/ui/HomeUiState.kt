@@ -2,6 +2,8 @@ package com.menash.myself.feature.home.ui
 
 import com.menash.myself.core.domain.model.Money
 import com.menash.myself.feature.hours.domain.MonthHours
+import com.menash.myself.feature.learning.domain.DayProgress
+import com.menash.myself.feature.money.BigPicture
 import com.menash.myself.feature.money.MonthTask
 import com.menash.myself.feature.money.SourceFreshness
 
@@ -20,4 +22,8 @@ data class HomeUiState(
     val hours: MonthHours? = null,
     val moneyTasks: List<MonthTask> = emptyList(),
     val moneyFreshness: SourceFreshness? = null,
+    /** The money tab's own picture, for the newest month with lines and the tiles. Null until money is read. */
+    val picture: BigPicture? = null,
+    /** Today's videos; null until the person saved one. */
+    val learning: DayProgress? = null,
 )

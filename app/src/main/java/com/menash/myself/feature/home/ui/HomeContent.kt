@@ -23,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import com.menash.myself.R
 import com.menash.myself.core.designsystem.component.FloatingNavBarDefaults
 import com.menash.myself.core.designsystem.component.ProfileAvatar
@@ -30,10 +31,14 @@ import com.menash.myself.core.designsystem.theme.AppType
 import com.menash.myself.core.designsystem.theme.MyApplicationTheme
 import com.menash.myself.core.designsystem.theme.Spacing
 import com.menash.myself.core.designsystem.theme.appColors
+import com.menash.myself.feature.money.MoneyArea
 import com.menash.myself.feature.money.MonthTask
 import com.menash.myself.feature.money.ui.NextStepCard
 import com.menash.myself.feature.money.ui.sourceLabel
 import com.menash.myself.shell.ShellRoute
+import java.time.Instant
+import java.time.YearMonth
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
 @Composable
@@ -47,6 +52,7 @@ fun HomeContent(
     onOpenAccount: () -> Unit,
     modifier: Modifier = Modifier,
     onMoneyTask: (MonthTask) -> Unit = { onOpenRoute(ShellRoute.Money) },
+    onMoneyArea: (MoneyArea) -> Unit = { onOpenRoute(ShellRoute.Money) },
 ) {
     val colors = MaterialTheme.appColors
     Column(
@@ -61,7 +67,7 @@ fun HomeContent(
                 end = Spacing.s16,
                 top = Spacing.s8,
             ),
-        verticalArrangement = Arrangement.spacedBy(Spacing.s8),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(
             modifier = Modifier
@@ -94,7 +100,13 @@ fun HomeContent(
                 onClick = onOpenAccount,
             )
         }
-        MoneyVessel(state, onOpen = { onOpenRoute(ShellRoute.Money) })
+        val today = YearMonth.from(Instant.ofEpochMilli(epochMillis).atZone(ZoneId.systemDefault()))
+        val openMoney = { onOpenRoute(ShellRoute.Money) }
+        NoLinesNote(state, today, openMoney)
+        state.hours?.let { HomeHoursCard(it, onOpen = { onOpenRoute(ShellRoute.Hours) }) }
+        HomeMoneyCard(state, openMoney)
+        NextStepCard(state.moneyTasks, today, onMoneyTask)
+        HomeTiles(state, onMoneyArea, onLearning = { onOpenRoute(ShellRoute.Learning) })
         state.moneyFreshness?.let { fresh ->
             Text(
                 text = stringResource(R.string.home_money_fresh, fresh.lastLine.format(DateTimeFormatter.ofPattern("d.M")),
@@ -103,9 +115,6 @@ fun HomeContent(
                 modifier = Modifier.padding(horizontal = Spacing.s8).testTag("home_money_fresh"),
             )
         }
-        val today = java.time.YearMonth.from(java.time.Instant.ofEpochMilli(epochMillis).atZone(java.time.ZoneId.systemDefault()))
-        NextStepCard(state.moneyTasks, today, onMoneyTask)
-        state.hours?.let { HoursVessel(it, onOpen = { onOpenRoute(ShellRoute.Hours) }) }
     }
 }
 

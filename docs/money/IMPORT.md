@@ -51,6 +51,7 @@ stored lines + ImportMemory ──toTransactions──▶ engine Transaction ─
 | Hapoalim | debit to Max / Cal / Isracard / Amex / Diners | CARD_TOTAL |
 | Hapoalim | משיכה מבנקט, משיכת מזומן, הפק מזומן, כספומט | CASH_WITHDRAWAL |
 | Hapoalim | העברה, העב', bit, פייבוקס, זיכוי מבנק | TRANSFER (OWN_TRANSFER once the name is marked) |
+| Hapoalim | any other line whose name is marked as an own account (deposit, another bank) | OWN_TRANSFER |
 | Hapoalim | הוראת קבע, הו"ק | STANDING_ORDER |
 | Hapoalim | other debit / credit | EXPENSE / INCOME |
 | One Zero | ניירות ערך, המרת מט"ח | TRADING |

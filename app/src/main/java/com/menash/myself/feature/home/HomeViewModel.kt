@@ -22,6 +22,10 @@ import com.menash.myself.core.domain.model.Money
 import com.menash.myself.feature.hours.data.HoursRepository
 import com.menash.myself.feature.hours.domain.HoursCalculator
 import com.menash.myself.feature.hours.domain.MonthHours
+import com.menash.myself.feature.learning.data.LearningRepository
+import com.menash.myself.feature.learning.domain.DayProgress
+import com.menash.myself.feature.learning.domain.LearningProgress
+import com.menash.myself.feature.money.BigPicture
 import com.menash.myself.feature.money.MonthStatus
 import com.menash.myself.feature.money.MonthTask
 import com.menash.myself.feature.money.MonthView
@@ -47,9 +51,10 @@ class HomeViewModel(
     /** Where the money card is computed. The factory passes Dispatchers.Default; tests keep the collector's thread. */
     compute: CoroutineContext = EmptyCoroutineContext,
     hours: HoursRepository? = null,
+    learning: LearningRepository? = null,
 ) : BaseViewModel(errorReporter) {
 
-    private data class HomeMoney(val surplus: Money?, val open: MonthStatus.Open?, val tasks: List<MonthTask>, val freshness: SourceFreshness?)
+    private data class HomeMoney(val surplus: Money?, val open: MonthStatus.Open?, val tasks: List<MonthTask>, val freshness: SourceFreshness?, val picture: BigPicture)
 
     /** This month's money as the month tab shows it, from the same [moneyOverview]. Null without a repository. */
     private val money: Flow<HomeMoney?> = if (moneyRepository == null) {
@@ -70,6 +75,7 @@ class HomeViewModel(
                     open = overview.headline as? MonthStatus.Open,
                     tasks = overview.tasks,
                     freshness = overview.oldestSource,
+                    picture = now.bigPicture,
                 )
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
@@ -96,7 +102,16 @@ class HomeViewModel(
         }.onStart { emit(null) } // The money card never waits for the hours.
     }
 
-    val uiState: StateFlow<HomeUiState> = combine(money, hoursMonth) { money, hoursMonth ->
+    /** Only for someone who saved a video, for the same reason. */
+    private val learningDay: Flow<DayProgress?> = if (learning == null) {
+        flowOf(null)
+    } else {
+        combine(learning.observe(), days) { data, day ->
+            if (data.lessons.isEmpty()) null else LearningProgress.day(data.lessons, day, data.settings)
+        }.onStart { emit(null) }
+    }
+
+    val uiState: StateFlow<HomeUiState> = combine(money, hoursMonth, learningDay) { money, hoursMonth, learningDay ->
         HomeUiState(
             moneySurplus = money?.surplus,
             moneyLeftForCurrent = money?.open?.leftForCurrent,
@@ -104,6 +119,8 @@ class HomeViewModel(
             hours = hoursMonth,
             moneyTasks = money?.tasks.orEmpty(),
             moneyFreshness = money?.freshness,
+            picture = money?.picture,
+            learning = learningDay,
         )
     }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
@@ -116,11 +133,12 @@ class HomeViewModel(
             today: () -> LocalDate,
             transactions: TransactionRepository? = null,
             hours: HoursRepository? = null,
+            learning: LearningRepository? = null,
         ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
                 return HomeViewModel(errorReporter, moneyRepository, usdRates, today, transactions,
-                    compute = kotlinx.coroutines.Dispatchers.Default, hours = hours) as T
+                    compute = kotlinx.coroutines.Dispatchers.Default, hours = hours, learning = learning) as T
             }
         }
     }

@@ -8,7 +8,7 @@ tags: [smoke]
 - extendedWaitUntil:
     visible: {id: nav_money}
     timeout: 120000
-- tapOn: {id: nav_money}
+- runFlow: subflows/open_month.yaml
 - extendedWaitUntil:
     visible: {id: money_status_value}
     timeout: 120000
@@ -18,7 +18,7 @@ tags: [smoke]
     text: "\u2066?₪8,900\u2069?"
 - assertVisible: "עוד לא יובאו תנועות לחודש הזה"
 - takeScreenshot: story10_month
-- tapOn: "התמונה הגדולה"
+- tapOn: {id: money_month_back}
 - extendedWaitUntil:
     visible: {id: money_net_worth}
     timeout: 30000

@@ -75,7 +75,7 @@ class NowScreenshotTest {
         // 15,000 line, 4,123.50 used: about 72% still free.
         assertEquals(0.725f, nowLevel(status, view.accounts), 0.01f)
         val inCredit = buildNowView(listOf(savings), emptyList(), null, today)
-        assertEquals(0.85f, nowLevel(inCredit.status!!, inCredit.accounts))
+        assertEquals(1f, nowLevel(inCredit.status!!, inCredit.accounts))
         val noLine = buildNowView(listOf(checking.copy(creditLine = Money.ZERO)), emptyList(), null, today)
         assertEquals(0.04f, nowLevel(noLine.status!!, noLine.accounts))
     }

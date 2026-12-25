@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.menash.myself.feature.money.MoneyArea
 import com.menash.myself.feature.money.MonthCloseViewModel
 import com.menash.myself.feature.money.MonthTaskInbox
 import com.menash.myself.feature.money.MonthTask
@@ -40,6 +41,22 @@ internal fun OpenTaskFromInbox(
         inbox.take()?.let { task ->
             closeAll.forEach { it() }
             openTask(task, transactions, close, tithe)
+        }
+    }
+}
+
+/** Opens the screen of a tile tapped on the home screen, the same way. */
+@Composable
+internal fun OpenAreaFromInbox(inbox: MonthTaskInbox, vms: MoneyNavVms) {
+    val area by inbox.area.collectAsStateWithLifecycle()
+    LaunchedEffect(area) {
+        inbox.takeArea()?.let {
+            vms.closeAll()
+            when (it) {
+                MoneyArea.INVESTMENTS -> vms.investments?.open()
+                MoneyArea.CHARGING -> vms.charging.open()
+                MoneyArea.INSURANCE -> vms.insurance?.open()
+            }
         }
     }
 }

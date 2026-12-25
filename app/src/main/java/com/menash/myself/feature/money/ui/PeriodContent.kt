@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -32,10 +33,14 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.menash.myself.R
+import com.menash.myself.core.designsystem.component.DataCard
 import com.menash.myself.core.designsystem.component.EmptyState
 import com.menash.myself.core.designsystem.component.FloatingNavBarDefaults
+import com.menash.myself.core.designsystem.component.MoneyFigure
 import com.menash.myself.core.designsystem.component.PillTabs
+import com.menash.myself.core.designsystem.component.RankedBar
 import com.menash.myself.core.designsystem.theme.AppType
+import com.menash.myself.core.designsystem.theme.AreaTone
 import com.menash.myself.core.designsystem.theme.Spacing
 import com.menash.myself.core.designsystem.theme.appColors
 import com.menash.myself.core.domain.model.Money
@@ -75,7 +80,7 @@ fun PeriodContent(ui: PeriodUi, actions: PeriodActions, modifier: Modifier = Mod
             .padding(FloatingNavBarDefaults.contentPadding())
             .padding(start = Spacing.s16, end = Spacing.s16, top = Spacing.s8)
             .testTag("period_content"),
-        verticalArrangement = Arrangement.spacedBy(Spacing.s16),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         MoneySubScreen(title = stringResource(R.string.period_title), subtitle = stringResource(R.string.period_subtitle), onBack = actions.onBack)
         val view = ui.view ?: return@Column
@@ -112,8 +117,9 @@ fun PeriodContent(ui: PeriodUi, actions: PeriodActions, modifier: Modifier = Mod
         }
         if (view.classes.isNotEmpty()) {
             SectionTitle(stringResource(R.string.period_by_class))
-            MoneySurface(testTag = "period_classes") {
-                view.classes.forEach { (klass, amount) -> AmountRow(title = classLabel(klass), amount = formatMoney(amount)) }
+            val most = view.classes.maxOf { it.second.agorot }.coerceAtLeast(1L).toFloat()
+            DataCard(Modifier.testTag("period_classes")) {
+                view.classes.forEach { (klass, amount) -> RankedBar(classLabel(klass), formatMoney(amount), amount.agorot / most) }
             }
         }
         if (view.categories.isNotEmpty()) {
@@ -137,45 +143,21 @@ fun PeriodContent(ui: PeriodUi, actions: PeriodActions, modifier: Modifier = Mod
 private fun PeriodTotals(view: PeriodView) {
     val summary = view.summary ?: return
     val colors = MaterialTheme.appColors
-    MoneySurface(testTag = "period_totals") {
-        Column(Modifier.padding(horizontal = Spacing.s16, vertical = Spacing.s8), verticalArrangement = Arrangement.spacedBy(Spacing.s8)) {
-            Figure(stringResource(R.string.period_income), summary.income)
-            Figure(stringResource(R.string.period_expenses), summary.expenses)
-            Figure(stringResource(R.string.period_left), summary.saving, highlight = true)
-            summary.savingPercent?.let {
-                Text(
-                    stringResource(R.string.period_left_percent, formatMoney(summary.saving), it.toPlainString()),
-                    style = AppType.caption, color = colors.textSecondary,
-                )
-            }
-            Text(
-                stringResource(R.string.period_closed_count, summary.closedMonths.size, formatMoney(summary.averageMonthlyExpenses)),
-                style = AppType.caption, color = colors.textSecondary,
-            )
-            if (summary.missingMonths.isNotEmpty()) {
-                Text(
-                    stringResource(R.string.period_missing, summary.missingMonths.joinToString(", ") { hebrewMonthName(it.month) }),
-                    style = AppType.caption, color = colors.warning, modifier = Modifier.testTag("period_missing"),
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun Figure(label: String, amount: Money, highlight: Boolean = false) {
-    val colors = MaterialTheme.appColors
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-        Text(label, style = AppType.body, color = colors.textSecondary)
+    DataCard(Modifier.testTag("period_totals")) {
+        Quiet(stringResource(R.string.period_left))
+        MoneyFigure(summary.saving)
+        summary.savingPercent?.let { Quiet(stringResource(R.string.period_left_percent, it.toPlainString())) }
+        InAndOut(summary.income, summary.expenses)
         Text(
-            formatMoney(amount),
-            style = AppType.numberCompact,
-            color = when {
-                amount.isNegative() -> colors.danger
-                highlight -> colors.success
-                else -> colors.textPrimary
-            },
+            stringResource(R.string.period_closed_count, summary.closedMonths.size, formatMoney(summary.averageMonthlyExpenses)),
+            style = AppType.caption, color = colors.textSecondary,
         )
+        if (summary.missingMonths.isNotEmpty()) {
+            Text(
+                stringResource(R.string.period_missing, summary.missingMonths.joinToString(", ") { hebrewMonthName(it.month) }),
+                style = AppType.caption, color = colors.warning, modifier = Modifier.testTag("period_missing"),
+            )
+        }
     }
 }
 
@@ -205,7 +187,7 @@ private fun MonthBars(months: List<YearMonth>, flows: List<MonthFlow>, modifier:
                     } else {
                         Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.Bottom) {
                             Bar(flow.income.agorot.toFloat() / top, colors.accent)
-                            Bar(flow.expenses.agorot.toFloat() / top, if (flow.expenses > flow.income) colors.danger else colors.accentSoft)
+                            Bar(flow.expenses.agorot.toFloat() / top, if (flow.expenses > flow.income) colors.danger else AreaTone.Amber.color)
                         }
                     }
                 }

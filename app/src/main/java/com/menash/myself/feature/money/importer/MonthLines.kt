@@ -3,6 +3,7 @@ package com.menash.myself.feature.money.importer
 import com.menash.myself.core.domain.model.Money
 import com.menash.myself.feature.money.domain.Category
 import com.menash.myself.feature.money.domain.sumMoney
+import java.time.LocalDate
 import java.time.YearMonth
 
 /**
@@ -48,6 +49,15 @@ data class MonthLines(val month: YearMonth, val lines: List<MonthLine>) {
         }
     }
 }
+
+/** The lines of one day and what they cost together; income and lines that do not count are not in [spent]. */
+data class LineDay(val date: LocalDate, val lines: List<MonthLine>) {
+    val spent: Money get() = sumMoney(lines.filter { it.counted }.mapNotNull { it.row.charge })
+}
+
+/** [lines] by the day they were made, newest day first, each day in the order given. */
+fun linesByDay(lines: List<MonthLine>): List<LineDay> =
+    lines.groupBy { it.row.date }.toSortedMap(reverseOrder()).map { (date, ofDay) -> LineDay(date, ofDay) }
 
 /** Every stored line billed in [month], newest first. */
 fun monthLines(

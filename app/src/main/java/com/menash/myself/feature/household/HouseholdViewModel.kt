@@ -6,12 +6,12 @@ import androidx.lifecycle.viewModelScope
 import com.menash.myself.core.data.repository.HouseholdRepositoryInterface
 import com.menash.myself.core.data.session.ErrorReporter
 import com.menash.myself.core.domain.model.Household
-import com.menash.myself.core.domain.model.UiState
 import com.menash.myself.core.ui.BaseViewModel
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 
 class HouseholdViewModel(
@@ -23,17 +23,21 @@ class HouseholdViewModel(
         .catch { e -> if (e is Exception) handleException("observeHousehold", e) else throw e }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
-    val uiState: StateFlow<UiState<Household?>> = combine(household, _errorState) { h, error ->
-        when {
-            error != null && h == null -> UiState.Error(error)
-            else -> UiState.Content(h)
-        }
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), UiState.Content(null))
+    private val _invite = MutableStateFlow(InviteStatus.IDLE)
+    val invite: StateFlow<InviteStatus> = _invite.asStateFlow()
 
     fun invitePartner(householdId: String, partnerEmail: String) {
-        safeLaunch("invitePartner") {
+        if (_invite.value == InviteStatus.SENDING) return
+        _invite.value = InviteStatus.SENDING
+        safeLaunch("invitePartner", onError = { _invite.value = InviteStatus.FAILED }) {
             householdRepository.invitePartner(householdId, partnerEmail)
+            _invite.value = InviteStatus.SENT
         }
+    }
+
+    /** The address is being changed, so the last answer no longer speaks about it. */
+    fun inviteSeen() {
+        if (_invite.value != InviteStatus.SENDING) _invite.value = InviteStatus.IDLE
     }
 
     fun ensureHouseholdExists() {

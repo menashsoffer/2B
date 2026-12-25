@@ -85,6 +85,8 @@ fun classify(row: StatementRow, memory: ImportMemory = ImportMemory()): RowKind 
             has(text, "משיכה מבנקט", "משיכת מזומן", "משיכה בבנקט", "הפק מזומן", "כספומט") -> RowKind.CASH_WITHDRAWAL
             has(text, "העברה", "העב'", "פייבוקס", "paybox", "זיכוי מבנק") || hasWord(text, "bit", "ביט") ->
                 if (own) RowKind.OWN_TRANSFER else RowKind.TRANSFER
+            // Money moved to or from the household's own account or deposit, whatever the bank calls the line.
+            own -> RowKind.OWN_TRANSFER
             has(text, "הוראת קבע", "הו\"ק") -> RowKind.STANDING_ORDER
             outflow -> RowKind.EXPENSE
             else -> RowKind.INCOME

@@ -3,7 +3,9 @@ package com.menash.myself.core.designsystem
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import com.menash.myself.core.designsystem.theme.ActivePalette
+import com.menash.myself.core.designsystem.theme.AreaTone
 import com.menash.myself.core.designsystem.theme.Liquid
+import com.menash.myself.core.designsystem.theme.LiquidColors
 import com.menash.myself.core.designsystem.theme.Palette
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
@@ -32,6 +34,19 @@ class PaletteGuardTest {
         assertContrastAtLeast(ActivePalette.dark.success, ActivePalette.dark.card, 4.5)
         assertContrastAtLeast(ActivePalette.dark.warning, ActivePalette.dark.card, 4.5)
         assertContrastAtLeast(ActivePalette.dark.danger, ActivePalette.dark.card, 4.5)
+    }
+
+    /** An area's colour marks bars and icons, so it needs the 3:1 of graphics on the card. */
+    @Test
+    fun areaColours_standOutOnTheCard() {
+        AreaTone.entries.forEach { assertContrastAtLeast(it.color, ActivePalette.dark.card, 3.0) }
+    }
+
+    /** The calendar writes light text on every shade of a worked day. */
+    @Test
+    fun calendarShades_carryLightText() {
+        listOf(LiquidColors.dayFull, LiquidColors.dayPart, LiquidColors.dayLittle)
+            .forEach { assertContrastAtLeast(ActivePalette.dark.textPrimary, it, 4.5) }
     }
 
     @Test
@@ -125,38 +140,33 @@ class PaletteGuardTest {
     }
 
     private val liquidHex = mapOf(
-        "background" to 0xFF090C10.toInt(),
-        "card" to 0xFF191C22.toInt(),
-        "cardBorder" to 0xFF2B3038.toInt(),
+        "background" to 0xFF0B0E12.toInt(),
+        "card" to 0xFF161B21.toInt(),
+        "cardBorder" to 0xFF232A32.toInt(),
         "textPrimary" to 0xFFF2F3F5.toInt(),
-        "textSecondary" to 0xFFA3A9B4.toInt(),
-        "accent" to 0xFF5CF2E3.toInt(),
+        "textSecondary" to 0xFFA9B1BC.toInt(),
+        "accent" to 0xFF35D6C8.toInt(),
         "accentStrong" to 0xFF7DFBEF.toInt(),
         "accentSoft" to 0xFF123236.toInt(),
         "onAccent" to 0xFF06262A.toInt(),
         "success" to 0xFF9CE8B4.toInt(),
-        "warning" to 0xFFFFC08A.toInt(),
+        "warning" to 0xFFF0B24A.toInt(),
         "danger" to 0xFFFF9DA8.toInt(),
         "successSoft" to 0xFF16302A.toInt(),
-        "warningSoft" to 0xFF35271B.toInt(),
+        "warningSoft" to 0xFF2B2416.toInt(),
         "mint" to 0xFF9CE8D0.toInt(),
         "mintSoft" to 0xFF14302B.toInt(),
     )
 
-    private val colorAllowList = setOf(
-        "java/com/menash/myself/feature/household/ui/HouseholdCardComponents.kt",
-    )
+    private val colorAllowList = emptySet<String>()
 
     private val legacyChromeAllowList = setOf(
         "java/com/menash/myself/core/auth/SignInScreen.kt",
-        "java/com/menash/myself/feature/household/ui/HouseholdCardComponents.kt",
-        "java/com/menash/myself/feature/household/ui/HouseholdScreen.kt",
         "java/com/menash/myself/feature/settings/ui/SettingsDialog.kt",
     )
 
     private val fontSizeAllowList = setOf(
         "java/com/menash/myself/core/auth/SignInScreen.kt",
-        "java/com/menash/myself/feature/household/ui/HouseholdCardComponents.kt",
         "java/com/menash/myself/feature/settings/ui/SettingsDialog.kt",
     )
 }

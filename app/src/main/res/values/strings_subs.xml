@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="subs_entry">מנויים</string>
-    <string name="subs_entry_detail">כמה עולים המנויים, ומה ירד בפועל מהכרטיס</string>
     <string name="subs_title">מנויים</string>
     <string name="subs_subtitle">מה רשום, ומה ירד בפועל מהכרטיס</string>
     <string name="subs_total">כל המנויים בחודש</string>

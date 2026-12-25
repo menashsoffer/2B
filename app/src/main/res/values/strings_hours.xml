@@ -8,30 +8,19 @@
     <string name="hours_previous">החודש הקודם</string>
     <string name="hours_next">החודש הבא</string>
     <string name="hours_vessel_label">עבדת החודש</string>
-    <string name="hours_vessel_missing">מתוך %1$s · חסרות %2$s</string>
-    <string name="hours_vessel_done">מתוך %1$s · היעד הושלם</string>
-    <string name="hours_vessel_extra">מתוך %1$s · %2$s מעל היעד</string>
     <string name="hours_vessel_none">אין יעד לחודש הזה</string>
     <string name="hours_clock_in">נכנסתי לעבודה</string>
     <string name="hours_clock_out">יצאתי מהעבודה</string>
     <string name="hours_at_work">בעבודה מאז %1$s</string>
-    <string name="hours_balance">מאזן עד היום</string>
-    <string name="hours_needed">צריך ביום מכאן והלאה</string>
-    <string name="hours_days_left">ימי עבודה שנשארו</string>
     <string name="hours_overtime">שעות נוספות</string>
     <string name="hours_overtime_quota">מתוך מכסה של %1$s</string>
-    <string name="hours_unreported">ימים בלי דיווח</string>
     <string name="hours_estimate">החגים וימי הגישור של %1$d הם הערכה לפי חוזר 2026, עד שיגיע החוזר החדש.</string>
-    <string name="hours_chart">יום אחר יום</string>
-    <string name="hours_chart_value">%1$d ימים דווחו מתוך %2$d ימי עבודה</string>
     <string name="hours_claude">מה Claude עדכן</string>
     <string name="hours_claude_added">נוסף: %1$s</string>
     <string name="hours_claude_changed">שונה: %1$s</string>
     <string name="hours_claude_removed">נמחק</string>
     <string name="hours_claude_newer">היום השתנה מאז, אז אי אפשר לבטל</string>
     <string name="hours_undo">ביטול</string>
-    <string name="hours_until_today">הימים</string>
-    <string name="hours_later">בהמשך החודש</string>
     <string name="hours_not_reported">לא דווח</string>
     <string name="hours_target">יעד %1$s</string>
     <string name="hours_open_punch">%1$s, עוד בעבודה</string>
@@ -61,7 +50,6 @@
     <string name="hours_error_empty">צריך כניסה ויציאה, או סך שעות</string>
     <string name="hours_error_changed">היום הזה עודכן בינתיים ממקום אחר. שמירה נוספת תחליף את העדכון ההוא.</string>
     <string name="hours_settings">הגדרות השעות</string>
-    <string name="hours_settings_detail">יעד מהתלוש, תקן יומי, הפסקה ומכסת שעות נוספות</string>
     <string name="hours_settings_month">היעד של %1$s לפי התלוש (ריק: לפי החישוב)</string>
     <string name="hours_settings_annual">תקן שנתי בשעות</string>
     <string name="hours_settings_daily">שעות ביום רגיל</string>
@@ -71,5 +59,18 @@
     <string name="hours_settings_to">ועד שעה</string>
     <string name="hours_settings_error">אחד השדות לא ברור. שעות כותבים 173 או 173:20</string>
     <string name="home_money_of_budget">מתוך %1$s לשוטפות החודש</string>
-    <string name="home_hours_detail">מתוך %1$s · מאזן %2$s</string>
+    <plurals name="hours_left_days">
+        <item quantity="one">נשארו %1$s ביום אחד</item>
+        <item quantity="other">נשארו %1$s ב-%2$d ימים, %3$s ביום</item>
+    </plurals>
+    <string name="hours_left_missing">חסרו %1$s ליעד</string>
+    <string name="hours_left_done">היעד הושלם</string>
+    <string name="hours_left_extra">%1$s מעל היעד</string>
+    <plurals name="hours_unreported_days">
+        <item quantity="one">יום אחד בלי דיווח</item>
+        <item quantity="other">%1$d ימים בלי דיווח</item>
+    </plurals>
+    <string name="hours_unreported_first">הראשון הוא %1$s</string>
+    <string name="hours_weeks">שבוע אחר שבוע</string>
+    <string name="hours_week_range">%1$d עד %2$d בחודש</string>
 </resources>

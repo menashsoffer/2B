@@ -61,6 +61,7 @@ data class ImportActions(
 @Composable
 fun ImportContent(ui: ImportUi, actions: ImportActions, modifier: Modifier = Modifier) {
     val duration = Motion.duration(Motion.medium)
+    MoneyBack(actions.onClose)
     LazyColumn(
         modifier = modifier
             .fillMaxSize()

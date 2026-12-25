@@ -5,12 +5,6 @@
     <string name="money_tithe_maaser">מעשר 10%</string>
     <string name="money_tithe_chomesh">חומש 20%</string>
     <string name="tithe_title">מעשרות</string>
-    <string name="tithe_subtitle">מעשר וחומש מההכנסות ומרווחי התיק</string>
-    <string name="tithe_entry">מעשרות</string>
-    <string name="tithe_entry_start">לחשב כמה מעשר וחומש לתת</string>
-    <string name="tithe_entry_owed">עוד לתת %1$s</string>
-    <string name="tithe_entry_ahead">נתתם %1$s מעבר</string>
-    <string name="tithe_entry_settled">הכל ניתן</string>
     <string name="tithe_start_title">מאיזה חודש לחשב?</string>
     <string name="tithe_start_detail">בוחרים חודש התחלה וכמה היה פתוח עד אז. מכאן והלאה כל חודש נספר לבד: מה שנכנס בפועל, וכמה נתתם.</string>
     <string name="tithe_start">להתחיל</string>
@@ -70,4 +64,5 @@
     <string name="tithe_possible_duplicate">ייתכן שזו אותה תרומה</string>
     <string name="tithe_duplicate_detail">תרומה ידנית מ־%1$s ושורת ייבוא מ־%2$s</string>
     <string name="tithe_same_donation">זו אותה תרומה</string>
+    <string name="tithe_given_of">ניתנו %1$s מתוך %2$s</string>
 </resources>

@@ -13,24 +13,29 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import com.menash.myself.R
 import com.menash.myself.core.designsystem.component.EmptyState
 import com.menash.myself.core.designsystem.component.FloatingNavBarDefaults
+import com.menash.myself.core.designsystem.component.LevelBar
 import com.menash.myself.core.designsystem.component.PrimaryButton
 import com.menash.myself.core.designsystem.theme.AppType
+import com.menash.myself.core.designsystem.theme.AreaTone
 import com.menash.myself.core.designsystem.theme.Spacing
 import com.menash.myself.core.designsystem.theme.appColors
 import com.menash.myself.feature.money.GoalAnswer
 import com.menash.myself.feature.money.GoalsUi
 import com.menash.myself.feature.money.RateBasis
 import com.menash.myself.feature.money.domain.Goal
+import com.menash.myself.feature.money.progress
 
 data class GoalsActions(
     val onAdd: () -> Unit = {},
@@ -80,6 +85,7 @@ fun GoalsContent(ui: GoalsUi, actions: GoalsActions, modifier: Modifier = Modifi
         PrimaryButton(
             text = stringResource(R.string.goals_add),
             onClick = actions.onAdd,
+            icon = Icons.Outlined.Add,
             modifier = Modifier
                 .fillMaxWidth()
                 .testTag("goals_add"),
@@ -97,6 +103,12 @@ private fun GoalCard(item: GoalAnswer, onClick: () -> Unit) {
     ).joinToString(" · ")
     MoneySurface(modifier = Modifier.clickable(onClick = onClick), testTag = "goals_goal_${goal.id}") {
         AmountRow(title = goal.name, detail = detail, amount = null, titleStyle = AppType.title)
+        if (goal.allocated.isPositive()) {
+            LevelBar(
+                goal.progress, Modifier.padding(start = Spacing.s16, end = Spacing.s16, bottom = Spacing.s8),
+                color = AreaTone.Green.color, splashKey = goal.allocated,
+            )
+        }
         AnswerBlock(answerText(item.answer), Modifier.padding(start = Spacing.s16, end = Spacing.s16, bottom = Spacing.s8))
     }
 }
