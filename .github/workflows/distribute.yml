@@ -260,11 +260,14 @@ jobs:
           export GOOGLE_APPLICATION_CREDENTIALS="${cred}"
           npm install --prefix "${RUNNER_TEMP}/firebase" firebase-tools@15
           # https://firebase.google.com/docs/app-distribution/android/distribute-cli
+          # The CLI prints a one-hour APK download link; logs of a public repo are public, so sed hides it.
+          # pipefail (above) keeps the step red when the upload fails.
           "${RUNNER_TEMP}/firebase/node_modules/.bin/firebase" appdistribution:distribute \
             app/build/outputs/apk/release/app-release.apk \
             --app "${FIREBASE_APP_ID}" \
             --groups "family" \
-            --release-notes-file "${RUNNER_TEMP}/release-notes.txt"
+            --release-notes-file "${RUNNER_TEMP}/release-notes.txt" 2>&1 \
+            | sed -uE 's#https://(firebaseappdistribution\.googleapis|appdistribution\.firebase)[^[:space:]]*#[link hidden]#g'
 
       - name: Tag and create GitHub Release
         if: ${{ !inputs.dry_run }}
