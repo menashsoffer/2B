@@ -26,18 +26,18 @@ class InvestmentDocumentsTest {
     }
 
     @Test fun flowsEventsPaymentsRoundTrip() {
-        val f = CashFlow(d, Money(-1_000_00), Usd(-290_00))
-        assertEquals(f, InvestmentDocuments.flow(MoneyDoc(InvestmentDocuments.encode(f))))
-        val e = AccountEvent(d, AccountEventKind.DIVIDEND_TAX, Money(-123), "SPY")
-        assertEquals(e, InvestmentDocuments.event(MoneyDoc(InvestmentDocuments.encode(e))))
-        val p = ChomeshPayment(d, Money(50_000))
-        assertEquals(p, InvestmentDocuments.payment(MoneyDoc(InvestmentDocuments.encode(p))))
+        val f = CashFlow("f1", d, Money(-1_000_00), Usd(-290_00))
+        assertEquals(f, InvestmentDocuments.flow("f1", MoneyDoc(InvestmentDocuments.encode(f))))
+        val e = AccountEvent("e1", d, AccountEventKind.DIVIDEND_TAX, Money(-123), "SPY")
+        assertEquals(e, InvestmentDocuments.event("e1", MoneyDoc(InvestmentDocuments.encode(e))))
+        val p = ChomeshPayment("p1", d, Money(50_000))
+        assertEquals(p, InvestmentDocuments.payment("p1", MoneyDoc(InvestmentDocuments.encode(p))))
     }
 
     @Test fun quoteRoundTrip() {
         val q = InvestmentQuote(d, mapOf("AAA" to BigDecimal("101.25")), Usd(5_000), BigDecimal("3.3"),
             mapOf("SPY" to mapOf(d to BigDecimal("500.5"))))
         val raw = InvestmentDocuments.encode(q)
-        assertEquals(q, InvestmentDocuments.quote(MoneyDoc(raw), raw))
+        assertEquals(q, InvestmentDocuments.quote(InvestmentQuote.ID, raw))
     }
 }

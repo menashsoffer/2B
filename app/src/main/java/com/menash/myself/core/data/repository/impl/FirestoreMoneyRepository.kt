@@ -12,6 +12,7 @@ import com.menash.myself.feature.money.data.MoneyRepository
 import com.menash.myself.feature.money.domain.Asset
 import com.menash.myself.feature.money.domain.Card
 import com.menash.myself.feature.money.domain.Category
+import com.menash.myself.feature.money.domain.InvestmentData
 import com.menash.myself.feature.money.domain.MoneyItems
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -130,7 +131,7 @@ class FirestoreMoneyRepository(
             if (error != null) {
                 reportError("observeMoney:${collection.path}", error)
                 // The charging log never blocks the rest of the money, e.g. before its rules are deployed.
-                if (collection == MoneyCollection.CHARGES) trySend(emptyList())
+                if (collection in NEVER_BLOCK) trySend(emptyList())
                 else if (failOnError) close(error)
                 return@addSnapshotListener
             }
@@ -183,6 +184,21 @@ class FirestoreMoneyRepository(
             pensionFunds = entries.filterIsInstance<MoneyEntry.PensionFundEntry>().map { it.value },
             charges = entries.filterIsInstance<MoneyEntry.ChargeEntry>().map { it.value },
             bankAccounts = entries.filterIsInstance<MoneyEntry.BankAccountEntry>().map { it.value },
+            investments = InvestmentData(
+                trades = entries.filterIsInstance<MoneyEntry.TradeEntry>().map { it.value }.sortedWith(compareBy({ it.buyDate }, { it.id })),
+                flows = entries.filterIsInstance<MoneyEntry.CashFlowEntry>().map { it.value }.sortedWith(compareBy({ it.date }, { it.id })),
+                events = entries.filterIsInstance<MoneyEntry.AccountEventEntry>().map { it.value }.sortedWith(compareBy({ it.date }, { it.id })),
+                payments = entries.filterIsInstance<MoneyEntry.ChomeshPaymentEntry>().map { it.value }.sortedWith(compareBy({ it.date }, { it.id })),
+                quote = entries.filterIsInstance<MoneyEntry.InvestmentQuoteEntry>().firstOrNull()?.value,
+            ),
+        )
+    }
+
+    private companion object {
+        /** Optional collections: a failing listener (e.g. before their rules are deployed) never blocks the rest. */
+        val NEVER_BLOCK = setOf(
+            MoneyCollection.CHARGES, MoneyCollection.INVEST_TRADES, MoneyCollection.INVEST_FLOWS,
+            MoneyCollection.INVEST_EVENTS, MoneyCollection.CHOMESH_PAYMENTS, MoneyCollection.INVEST_QUOTE,
         )
     }
 }

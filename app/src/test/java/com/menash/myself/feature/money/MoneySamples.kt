@@ -10,6 +10,14 @@ import com.menash.myself.feature.money.domain.AmountHistory
 import com.menash.myself.feature.money.domain.Asset
 import com.menash.myself.feature.money.domain.AssetKind
 import com.menash.myself.feature.money.domain.BankAccount
+import com.menash.myself.feature.money.domain.AccountEvent
+import com.menash.myself.feature.money.domain.AccountEventKind
+import com.menash.myself.feature.money.domain.CashFlow
+import com.menash.myself.feature.money.domain.ChomeshPayment
+import com.menash.myself.feature.money.domain.InvestmentQuote
+import com.menash.myself.feature.money.domain.Trade
+import com.menash.myself.feature.money.domain.TradeKind
+import com.menash.myself.feature.money.domain.Usd
 import com.menash.myself.feature.money.domain.CarCharge
 import com.menash.myself.feature.money.domain.Card
 import com.menash.myself.feature.money.domain.ChargeSource
@@ -87,6 +95,27 @@ object MoneySamples {
         CarCharge("charge-2", 2026, LocalDate.of(2026, 9, 3), 1, BigDecimal.ZERO, BigDecimal("30"), place = "בית"),
         CarCharge("charge-3", 2025, LocalDate.of(2025, 12, 30), 1, BigDecimal("0.6"), BigDecimal("50")),
         CarCharge("charge-old", 2026, null, 7, BigDecimal("0.5"), BigDecimal("20"), source = ChargeSource.SHEET),
+    )
+
+    /** Made-up portfolio: one open long-term holding, one closed trade, flows both ways, ledger lines, a chomesh payment. */
+    val trades = listOf(
+        Trade("trade-open", "ETF1", TradeKind.LONG_TERM, LocalDate.of(2026, 2, 3), Usd(400_000), BigDecimal("10"),
+            buyFees = Usd(1_000), reason = "תעודת סל", stopLoss = BigDecimal("35.5")),
+        Trade("trade-sold", "STK1", TradeKind.TRADING, LocalDate.of(2026, 3, 4), Usd(250_000), BigDecimal("12.5"),
+            sale = Trade.Sale(LocalDate.of(2026, 3, 20), Usd(275_000), Usd(800), shekels(60), BigDecimal("3.61"))),
+    )
+    val investFlows = listOf(
+        CashFlow("flow-in", LocalDate.of(2026, 1, 15), shekels(20_000), Usd(550_000)),
+        CashFlow("flow-out", LocalDate.of(2026, 6, 1), shekels(-3_000), Usd(-85_000)),
+    )
+    val investEvents = listOf(
+        AccountEvent("event-dividend", LocalDate.of(2026, 4, 30), AccountEventKind.DIVIDEND, Money(4_250), "ETF1"),
+        AccountEvent("event-fee", LocalDate.of(2026, 5, 1), AccountEventKind.SUBSCRIPTION_FEE, Money(-2_500)),
+    )
+    val chomeshPayments = listOf(ChomeshPayment("chomesh-1", LocalDate.of(2026, 7, 1), shekels(150)))
+    val investQuote = InvestmentQuote(
+        LocalDate.of(2026, 10, 20), mapOf("ETF1" to BigDecimal("44.12")), Usd(12_345), BigDecimal("3.4"),
+        mapOf("SPY" to mapOf(LocalDate.of(2026, 1, 15) to BigDecimal("500.25"))),
     )
 
     /** Made-up current accounts: a positive balance with a credit rate, an overdraft within the line, and one past the line. */

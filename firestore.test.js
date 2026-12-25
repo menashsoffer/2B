@@ -334,6 +334,7 @@ const MONEY_COLLECTIONS = [
   "cards", "incomes", "fixedExpenses", "subscriptions", "variableBudgets",
   "installments", "periodicBudgets", "debts", "savings", "assets", "categories",
   "transactions", "merchantMemory", "sourceClosures", "goals", "donations", "tithe", "averagesSettings", "closedMonths", "pensionFunds", "car", "charges", "bankAccounts",
+  "investTrades", "investFlows", "investEvents", "chomeshPayments", "investQuote",
 ];
 
 function fixtures(collection) {
@@ -345,6 +346,7 @@ function fixtures(collection) {
 // The document id the app would use: settings documents are fixed, closed months are "yyyy-MM".
 function docIdFor(collection, index) {
   if (collection === "tithe" || collection === "car" || collection === "averagesSettings") return "settings";
+  if (collection === "investQuote") return "quote";
   if (collection === "closedMonths") return `2025-${String(index + 1).padStart(2, "0")}`;
   return `0b7c5f3e-money-${index + 1}`;
 }
@@ -405,23 +407,27 @@ const REQUIRED = {
   installments: "total", periodicBudgets: "categoryId", debts: "creditor", savings: "accumulated", assets: "liquid",
   categories: "klass", goals: "allocated", donations: "submittedForTaxRefund", tithe: "startMonth", closedMonths: "closedOn",
   car: "fields", pensionFunds: "feeOnBalance", transactions: "status", merchantMemory: "key", sourceClosures: "closedFrom", charges: "kwh", bankAccounts: "asOf",
+  investTrades: "quantity", investFlows: "usdCents", investEvents: "kind", chomeshPayments: "amount", investQuote: "usdIls",
 };
 // A number field, pushed past its allowed range (agorot beyond ±₪100M, or a day / count / horizon too big).
 const OUT_OF_RANGE = {
   cards: "billingDay", installments: "total", periodicBudgets: "annualAmount", debts: "balance", savings: "accumulated",
   assets: "balance", goals: "amount", donations: "amount", tithe: "opening", closedMonths: "actualIncomes",
   pensionFunds: "value", transactions: "charge", car: "horizonYears", charges: "parking",
+  investTrades: "buyCostCents", investFlows: "ils", investEvents: "ils", chomeshPayments: "amount", investQuote: "cashCents",
 };
 // A month ("yyyy-MM") or a date ("yyyy-MM-dd") field.
 const MONTH_OR_DATE = {
   installments: "firstMonth", periodicBudgets: "yearStartMonth", savings: "maturity", goals: "targetMonth", tithe: "startMonth",
   subscriptions: "renewalDate", debts: "asOf", assets: "lastUpdated", donations: "date", closedMonths: "closedOn",
   averagesSettings: "averagesFrom", pensionFunds: "lastUpdated", transactions: "date", sourceClosures: "closedFrom", charges: "date", bankAccounts: "asOf",
+  investTrades: "buyDate", investFlows: "date", investEvents: "date", chomeshPayments: "date", investQuote: "asOf",
 };
 // An enum field and a value the app never writes.
 const ENUM = {
   incomes: "titheRate", fixedExpenses: "frequency", subscriptions: "currency", variableBudgets: "klass", assets: "kind",
   categories: "klass", pensionFunds: "kind", transactions: "status", charges: "source",
+  investTrades: "kind", investEvents: "kind",
 };
 
 function wrongType(doc) {
@@ -716,4 +722,18 @@ test("Savings: optional startMonth must be a valid month on create and update", 
   await assertFails(doc.update({startMonth: "2026-13"}));
   await assertFails(doc.set({...valid, startMonth: 202601}));
   await assertSucceeds(doc.update({startMonth: FieldValue.delete()}));
+});
+
+test("Money investments: a sale is whole, flows keep one sign, chomesh payments are positive", async () => {
+  await setupHousehold();
+  const house = moneyDb();
+  const sold = fixtures("investTrades").find((c) => "saleDate" in c.doc).doc;
+  const { usdIlsAtSale: _rate, ...halfSale } = sold;
+  await assertFails(house.collection("investTrades").doc("t1").set(halfSale));
+  await assertFails(house.collection("investTrades").doc("t1").set({ ...sold, quantity: "1e5" }));
+  const flow = fixtures("investFlows")[0].doc;
+  await assertFails(house.collection("investFlows").doc("f1").set({ ...flow, usdCents: -flow.usdCents }));
+  await assertFails(house.collection("investFlows").doc("f1").set({ ...flow, ils: 0, usdCents: 0 }));
+  await assertFails(house.collection("chomeshPayments").doc("p1").set({ ...fixtures("chomeshPayments")[0].doc, amount: 0 }));
+  await assertFails(house.collection("investQuote").doc("other").set(fixtures("investQuote")[0].doc));
 });

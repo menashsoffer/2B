@@ -73,12 +73,12 @@ class InvestmentsTest {
         val trades = listOf(closed("a", "1000", "1200", tax = 10_000, rate = "3.5"), closed("b", "1000", "900", rate = "3.5"))
         // a: 700 − 100 = 600 ₪; b: −350 ₪; trades total 250 ₪ → 50 ₪
         val events = listOf(
-            AccountEvent(d, AccountEventKind.TAX_CREDIT, Money(10_000)),
-            AccountEvent(d, AccountEventKind.DIVIDEND, Money(20_000), "SPY"),
-            AccountEvent(d, AccountEventKind.DIVIDEND_TAX, Money(-5_000), "SPY"),
-            AccountEvent(d, AccountEventKind.SUBSCRIPTION_FEE, Money(-8_900)),
+            AccountEvent("e", d, AccountEventKind.TAX_CREDIT, Money(10_000)),
+            AccountEvent("e", d, AccountEventKind.DIVIDEND, Money(20_000), "SPY"),
+            AccountEvent("e", d, AccountEventKind.DIVIDEND_TAX, Money(-5_000), "SPY"),
+            AccountEvent("e", d, AccountEventKind.SUBSCRIPTION_FEE, Money(-8_900)),
         )
-        val c = investmentChomesh(trades, events, listOf(ChomeshPayment(d, Money(10_000))))
+        val c = investmentChomesh(trades, events, listOf(ChomeshPayment("p", d, Money(10_000))))
         assertEquals(Money(5_000), c.fromTrades)
         assertEquals(Money(2_000), c.fromTaxCredits)
         assertEquals(Money(3_000), c.fromDividends)
@@ -88,15 +88,15 @@ class InvestmentsTest {
     }
 
     @Test fun chomesh_canDeductFees_andShowsCredit() {
-        val events = listOf(AccountEvent(d, AccountEventKind.SUBSCRIPTION_FEE, Money(-10_000)), AccountEvent(d, AccountEventKind.INTEREST, Money(-500)))
-        val c = investmentChomesh(emptyList(), events, listOf(ChomeshPayment(d, Money(1_000))), deductFees = true)
+        val events = listOf(AccountEvent("e", d, AccountEventKind.SUBSCRIPTION_FEE, Money(-10_000)), AccountEvent("e", d, AccountEventKind.INTEREST, Money(-500)))
+        val c = investmentChomesh(emptyList(), events, listOf(ChomeshPayment("p", d, Money(1_000))), deductFees = true)
         assertEquals(Money(-2_100), c.fromFees)
         assertEquals(Money(-3_100), c.balance)
     }
 
     @Test fun portfolioReturn_splitsTheCurrencyEffect() {
         // Deposited 3,600 ₪ = 1,000 $ at 3.6; withdrew 350 ₪ = 100 $ at 3.5. Now 1,000 $ at 3.0.
-        val flows = listOf(CashFlow(d, Money(360_000), usd("1000")), CashFlow(d.plusDays(30), Money(-35_000), usd("-100")))
+        val flows = listOf(CashFlow("f1", d, Money(360_000), usd("1000")), CashFlow("f2", d.plusDays(30), Money(-35_000), usd("-100")))
         val r = portfolioReturn(flows, usd("1000"), bd("3.0"))
         assertEquals(Money(325_000), r.depositedIls)
         assertEquals(Money(300_000), r.valueIls)
@@ -108,7 +108,7 @@ class InvestmentsTest {
     }
 
     @Test fun benchmark_countsEveryFlow_includingWithdrawals() {
-        val flows = listOf(CashFlow(d, Money(350_000), usd("1000")), CashFlow(d.plusDays(1), Money(-70_000), usd("-200")))
+        val flows = listOf(CashFlow("f1", d, Money(350_000), usd("1000")), CashFlow("f2", d.plusDays(1), Money(-70_000), usd("-200")))
         val prices = mapOf(d to bd("100"), d.plusDays(1) to bd("200"))
         // 10 units − 1 unit = 9 units × 300
         assertEquals(usd("2700"), benchmarkValue(flows, { prices[it] }, bd("300")))
@@ -125,6 +125,6 @@ class InvestmentsTest {
     }
 
     @Test(expected = IllegalArgumentException::class) fun cashFlow_signsMustAgree() {
-        CashFlow(d, Money(100), usd("-1"))
+        CashFlow("f1", d, Money(100), usd("-1"))
     }
 }

@@ -82,16 +82,18 @@ fun Trade.afterTaxIls(): Money? {
 }
 
 /** A transfer into the account (positive) or out of it (negative), in both currencies as the bank did it. */
-data class CashFlow(val date: LocalDate, val ils: Money, val usd: Usd) {
-    init { require(!ils.isZero() && ils.isPositive() == (usd > Usd.ZERO)) { "ILS and USD must have the same sign" } }
+data class CashFlow(val id: String, val date: LocalDate, val ils: Money, val usd: Usd) {
+    init { requireId(id); require(!ils.isZero() && ils.isPositive() == (usd > Usd.ZERO)) { "ILS and USD must have the same sign" } }
 }
 
 enum class AccountEventKind { SUBSCRIPTION_FEE, FEE_REFUND, INTEREST, DIVIDEND, DIVIDEND_TAX, TAX_CREDIT, TRADE_TAX }
 
 /** A line in the account's own ledger (sheet AH:AJ), signed: money in is positive. */
-data class AccountEvent(val date: LocalDate, val kind: AccountEventKind, val ils: Money, val symbol: String? = null)
+data class AccountEvent(val id: String, val date: LocalDate, val kind: AccountEventKind, val ils: Money, val symbol: String? = null) {
+    init { requireId(id) }
+}
 
-data class ChomeshPayment(val date: LocalDate, val amount: Money) { init { require(amount.isPositive()) } }
+data class ChomeshPayment(val id: String, val date: LocalDate, val amount: Money) { init { requireId(id); require(amount.isPositive()) } }
 
 // ---------- open positions ----------
 
@@ -255,4 +257,15 @@ data class InvestmentQuote(
     init { require(usdIls.signum() > 0 && prices.values.all { it.signum() > 0 }) }
 
     companion object { const val ID = "quote" }
+}
+
+/** Everything stored about the portfolio. Empty until the first update file is opened. */
+data class InvestmentData(
+    val trades: List<Trade> = emptyList(),
+    val flows: List<CashFlow> = emptyList(),
+    val events: List<AccountEvent> = emptyList(),
+    val payments: List<ChomeshPayment> = emptyList(),
+    val quote: InvestmentQuote? = null,
+) {
+    val isEmpty get() = trades.isEmpty() && flows.isEmpty() && events.isEmpty() && payments.isEmpty() && quote == null
 }

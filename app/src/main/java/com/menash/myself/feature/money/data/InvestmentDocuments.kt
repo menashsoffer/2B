@@ -18,12 +18,6 @@ import java.time.LocalDate
  * plain text so nothing is rounded on the way.
  */
 internal object InvestmentDocuments {
-    const val TRADES = "investTrades"
-    const val FLOWS = "investFlows"
-    const val EVENTS = "investEvents"
-    const val CHOMESH_PAYMENTS = "chomeshPayments"
-    const val QUOTE = "investQuote"
-
     fun encode(t: Trade): Map<String, Any> = buildMap {
         put("symbol", t.symbol)
         put("kind", t.kind.name)
@@ -65,22 +59,22 @@ internal object InvestmentDocuments {
 
     fun encode(f: CashFlow): Map<String, Any> = mapOf("date" to f.date.toString(), "ils" to f.ils.agorot, "usdCents" to f.usd.cents)
 
-    fun flow(doc: MoneyDoc): CashFlow = CashFlow(LocalDate.parse(doc.string("date")), doc.money("ils"), Usd(doc.long("usdCents")))
+    fun flow(id: String, doc: MoneyDoc): CashFlow = CashFlow(id, LocalDate.parse(doc.string("date")), doc.money("ils"), Usd(doc.long("usdCents")))
 
     fun encode(e: AccountEvent): Map<String, Any> = buildMap {
         put("date", e.date.toString()); put("kind", e.kind.name); put("ils", e.ils.agorot)
         e.symbol?.let { put("symbol", it) }
     }
 
-    fun event(doc: MoneyDoc): AccountEvent = AccountEvent(
-        LocalDate.parse(doc.string("date")),
+    fun event(id: String, doc: MoneyDoc): AccountEvent = AccountEvent(
+        id, LocalDate.parse(doc.string("date")),
         requireNotNull(doc.enumOrNull("kind", AccountEventKind.entries)) { "Unknown event kind" },
         doc.money("ils"), doc.stringOrNull("symbol"),
     )
 
     fun encode(p: ChomeshPayment): Map<String, Any> = mapOf("date" to p.date.toString(), "amount" to p.amount.agorot)
 
-    fun payment(doc: MoneyDoc): ChomeshPayment = ChomeshPayment(LocalDate.parse(doc.string("date")), doc.money("amount"))
+    fun payment(id: String, doc: MoneyDoc): ChomeshPayment = ChomeshPayment(id, LocalDate.parse(doc.string("date")), doc.money("amount"))
 
     fun encode(q: InvestmentQuote): Map<String, Any> = mapOf(
         "asOf" to q.asOf.toString(),
@@ -90,7 +84,7 @@ internal object InvestmentDocuments {
         "benchmarks" to q.benchmarkPrices.mapValues { (_, byDate) -> byDate.entries.associate { it.key.toString() to it.value.toPlainString() } },
     )
 
-    fun quote(doc: MoneyDoc, raw: Map<String, Any?>): InvestmentQuote = InvestmentQuote(
+    fun quote(id: String, raw: Map<String, Any?>): InvestmentQuote = MoneyDoc(raw).let { doc -> require(id == InvestmentQuote.ID) { "Unexpected quote id '$id'" }; InvestmentQuote(
         asOf = LocalDate.parse(doc.string("asOf")),
         prices = (raw["prices"] as? Map<*, *>).orEmpty().entries.associate { it.key as String to BigDecimal(it.value as String) },
         cashUsd = Usd(doc.longOrNull("cashCents") ?: 0),
@@ -98,5 +92,5 @@ internal object InvestmentDocuments {
         benchmarkPrices = (raw["benchmarks"] as? Map<*, *>).orEmpty().entries.associate { (symbol, byDate) ->
             symbol as String to (byDate as Map<*, *>).entries.associate { LocalDate.parse(it.key as String) to BigDecimal(it.value as String) }
         },
-    )
+    ) }
 }
