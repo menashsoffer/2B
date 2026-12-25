@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="charging_title">טעינות</string>
+    <string name="charging_subtitle">כמה עולה להטעין את הרכב</string>
+    <string name="charging_entry">טעינות הרכב</string>
+    <string name="charging_entry_detail">רישום טעינה, כמה עלה השנה ומחיר לקוט״ש</string>
+    <string name="charging_pick">טעינת רכב</string>
+    <string name="charging_add">טעינה חדשה</string>
+    <string name="charging_loading">טוען את הטעינות…</string>
+    <string name="charging_empty_label">עוד אין טעינות</string>
+    <string name="charging_empty_detail">כל טעינה שתרשום תוסיף נוזל</string>
+    <string name="charging_year_label">טעינות ב-%1$d</string>
+    <string name="charging_share">הנוזל: %1$d%% חשמל · האוויר: %2$d%% חניה</string>
+    <string name="charging_free_year">כל הטעינות השנה היו חינם</string>
+    <string name="charging_count">טעינות</string>
+    <string name="charging_kwh">חשמל שנטען</string>
+    <string name="charging_kwh_value">%1$s קוט״ש</string>
+    <string name="charging_per_kwh">מחיר אמיתי לקוט״ש, כולל חניה</string>
+    <string name="charging_average">בממוצע לטעינה</string>
+    <string name="charging_parking">חניה</string>
+    <string name="charging_free_kwh">נטען בחינם</string>
+    <string name="charging_months">לפי חודשים</string>
+    <string name="charging_month_value">%1$s: %2$s</string>
+    <string name="charging_undated">%1$d טעינות בלי תאריך, לכן הן נספרות בשנה ולא בחודש.</string>
+    <string name="charging_list">כל הטעינות</string>
+    <string name="charging_no_date">בלי תאריך</string>
+    <string name="charging_row_energy">%1$s קוט״ש · ₪%2$s לקוט״ש</string>
+    <string name="charging_row_parking">חניה %1$s</string>
+    <string name="charging_by_claude">נרשם על ידי Claude</string>
+    <string name="charging_edit">עריכת טעינה</string>
+    <string name="charging_field_kwh">כמה קוט״ש</string>
+    <string name="charging_field_price">מחיר לקוט״ש (0 אם חינם)</string>
+    <string name="charging_field_parking">חניה, אם שילמת</string>
+    <string name="charging_field_place">איפה</string>
+    <string name="charging_other_date">תאריך אחר</string>
+    <string name="charging_pick_date">לבחור</string>
+    <string name="charging_total">סה״כ %1$s</string>
+    <string name="charging_error">צריך קוט״ש גדול מאפס ומחיר תקין לקוט״ש</string>
+    <string name="charging_save">שמירה</string>
+    <string name="charging_delete">מחיקת הטעינה</string>
+    <string name="charging_delete_title">למחוק את הטעינה הזו?</string>
+    <string name="charging_delete_confirm">למחוק</string>
+    <string name="charging_keep">להשאיר</string>
+</resources>

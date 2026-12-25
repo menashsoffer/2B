@@ -1,11 +1,8 @@
 package com.menash.myself.feature.settings.ui
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.LocationCity
 import androidx.compose.material3.*
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.window.Dialog
@@ -27,12 +24,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.menash.myself.BuildConfig
 import com.menash.myself.R
 import com.menash.myself.core.data.repository.ExchangeRateRepository
-import com.menash.myself.core.data.repository.HebcalRepository
 import com.menash.myself.shell.GalleryIndex
 import com.menash.myself.core.designsystem.theme.AppType
 import com.menash.myself.core.designsystem.theme.appColors
 import com.menash.myself.core.di.LocalAppContainer
-import com.menash.myself.core.external.hebcal.IsraeliCity
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
@@ -44,18 +39,13 @@ fun SettingsDialog(
     currentRate: Double,
     onDismiss: () -> Unit,
     exchangeRateRepository: ExchangeRateRepository = LocalAppContainer.current.exchangeRateRepository,
-    hebcalRepository: HebcalRepository = LocalAppContainer.current.hebcalRepository,
     inDialogWindow: Boolean = true,
 ) {
     var rateInput by rememberSaveable { mutableStateOf(currentRate.toString()) }
     val scope = rememberCoroutineScope()
 
-    var showCityDropdown by remember { mutableStateOf(false) }
-    var draftCityId by rememberSaveable { mutableStateOf<Int?>(null) }
-    var cityEdited by rememberSaveable { mutableStateOf(false) }
     var showDesignGallery by remember { mutableStateOf(false) }
     val boiRateState by exchangeRateRepository.currentRateFlow.collectAsStateWithLifecycle()
-    val selectedCityState by hebcalRepository.selectedCityFlow.collectAsStateWithLifecycle()
     var useManualRate by rememberSaveable(boiRateState?.isManualOverride) { mutableStateOf(boiRateState?.isManualOverride == true) }
 
     val title: @Composable () -> Unit = {
@@ -63,52 +53,6 @@ fun SettingsDialog(
     }
     val body: @Composable () -> Unit = {
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            // Hebcal City Picker Section
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable { showCityDropdown = true }
-                    .testTag("hebcal_city_picker_card"),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
-            ) {
-                Row(
-                    modifier = Modifier.padding(12.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(Icons.Default.LocationCity, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                    Spacer(modifier = Modifier.width(10.dp))
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text("עיר לזמני שבת וחגים:", fontSize = 12.sp, color = Color.Gray)
-                        val shownCity = if (cityEdited) {
-                            IsraeliCity.DEFAULT_CITIES.firstOrNull { it.geonameid == draftCityId }
-                        } else selectedCityState
-                        Text(
-                            text = shownCity?.nameHebrew ?: "בחר עיר",
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 15.sp,
-                            color = if (shownCity == null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
-                        )
-                        Text("נתונים: Hebcal.com", fontSize = 10.sp, color = Color.Gray)
-                    }
-                }
-            }
-
-            DropdownMenu(
-                expanded = showCityDropdown,
-                onDismissRequest = { showCityDropdown = false }
-            ) {
-                IsraeliCity.DEFAULT_CITIES.forEach { city ->
-                    DropdownMenuItem(
-                        text = { Text(city.nameHebrew) },
-                        onClick = {
-                            showCityDropdown = false
-                            draftCityId = city.geonameid
-                            cityEdited = true
-                        }
-                    )
-                }
-            }
-
             // BOI USD/ILS Rate Section
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("בנק ישראל, שער יציג:", fontWeight = FontWeight.Bold, fontSize = 13.sp)
@@ -186,10 +130,8 @@ fun SettingsDialog(
                 val rate = rateInput.toDoubleOrNull() ?: currentRate
                 val manualWasOn = boiRateState?.isManualOverride == true
                 val rateEdited = useManualRate != manualWasOn || (useManualRate && rateInput != currentRate.toString())
-                val city = IsraeliCity.DEFAULT_CITIES.firstOrNull { it.geonameid == draftCityId }
                 scope.launch(start = CoroutineStart.UNDISPATCHED) {
                     withContext(NonCancellable) {
-                        if (cityEdited && city != null && city != selectedCityState) hebcalRepository.selectCity(city)
                         if (rateEdited && useManualRate) exchangeRateRepository.setManualRate(rate)
                         else if (rateEdited) exchangeRateRepository.clearManualRate()
                     }

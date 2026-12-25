@@ -1,6 +1,9 @@
 package com.menash.myself.feature.money.ui
 
 import androidx.compose.runtime.staticCompositionLocalOf
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 
 /** Depth preserves the existing nested flows: close → import, maaser → transactions and close → month summary. */
 sealed class MoneyDestination(val depth: Int) {
@@ -8,6 +11,8 @@ sealed class MoneyDestination(val depth: Int) {
     data object Goals : MoneyDestination(1)
     data object Tithe : MoneyDestination(1)
     data object Car : MoneyDestination(1)
+    data object Charging : MoneyDestination(1)
+    data object Now : MoneyDestination(1)
     data object Pension : MoneyDestination(1)
     data object Close : MoneyDestination(1)
     data object Subscriptions : MoneyDestination(1)
@@ -32,6 +37,8 @@ data class MoneyOpenFlags(
     val period: Boolean = false,
     val summary: Boolean = false,
     val trend: Boolean = false,
+    val charging: Boolean = false,
+    val now: Boolean = false,
 )
 
 fun moneyDestination(flags: MoneyOpenFlags): MoneyDestination = when {
@@ -42,9 +49,20 @@ fun moneyDestination(flags: MoneyOpenFlags): MoneyDestination = when {
     flags.goals -> MoneyDestination.Goals
     flags.tithe -> MoneyDestination.Tithe
     flags.car -> MoneyDestination.Car
+    flags.charging -> MoneyDestination.Charging
+    flags.now -> MoneyDestination.Now
     flags.pension -> MoneyDestination.Pension
     flags.close -> MoneyDestination.Close
     flags.subscriptions -> MoneyDestination.Subscriptions
     flags.period -> MoneyDestination.Period
     else -> MoneyDestination.Root
 }
+
+/** Second tap on כסף. [AppShell] sends it; the money screen closes its stack and scrolls up. */
+class MoneyReselectBus {
+    private val events = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    val ticks: SharedFlow<Unit> = events.asSharedFlow()
+    fun send() { events.tryEmit(Unit) }
+}
+
+val LocalMoneyReselect = staticCompositionLocalOf { MoneyReselectBus() }

@@ -10,10 +10,11 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.snapshotFlow
-import androidx.compose.runtime.staticCompositionLocalOf
 import com.menash.myself.feature.money.CarViewModel
 import com.menash.myself.feature.money.CategoryTrendUi
 import com.menash.myself.feature.money.CategoryTrendViewModel
+import com.menash.myself.feature.money.ChargingViewModel
+import com.menash.myself.feature.money.NowViewModel
 import com.menash.myself.feature.money.GoalsViewModel
 import com.menash.myself.feature.money.ImportViewModel
 import com.menash.myself.feature.money.MoneyFrame
@@ -38,12 +39,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.menash.myself.feature.money.ImportInbox
 import java.time.YearMonth
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asSharedFlow
 
 /** Open money screens, in the order a brand-new pair should stack (parent, then child). */
 class MoneyNavInputs(
@@ -58,11 +57,15 @@ class MoneyNavInputs(
     val periodOpen: Boolean,
     val summary: MonthSummaryUi,
     val trend: CategoryTrendUi,
+    val chargingOpen: Boolean = false,
+    val nowOpen: Boolean = false,
 ) {
     fun frames(): List<MoneyFrame> = buildList {
         if (goalsOpen) add(MoneyFrame(MoneyPlace.Goals))
         if (titheOpen) add(MoneyFrame(MoneyPlace.Tithe))
         if (carOpen) add(MoneyFrame(MoneyPlace.Car))
+        if (chargingOpen) add(MoneyFrame(MoneyPlace.Charging))
+        if (nowOpen) add(MoneyFrame(MoneyPlace.Now))
         if (pensionOpen) add(MoneyFrame(MoneyPlace.Pension))
         if (subscriptionsOpen) add(MoneyFrame(MoneyPlace.Subscriptions))
         if (periodOpen) add(MoneyFrame(MoneyPlace.Period))
@@ -86,6 +89,8 @@ class MoneyNavVms(
     val subscriptions: SubscriptionsViewModel,
     val period: PeriodViewModel,
     val import: ImportViewModel,
+    val charging: ChargingViewModel,
+    val now: NowViewModel? = null,
 ) {
     fun closeAll() {
         import.close()
@@ -95,6 +100,8 @@ class MoneyNavVms(
         goals.close()
         tithe.close()
         car.close()
+        charging.close()
+        now?.close()
         pension.close()
         close.close()
         subscriptions.close()
@@ -107,6 +114,8 @@ class MoneyNavVms(
             MoneyPlace.Goals -> goals.open()
             MoneyPlace.Tithe -> tithe.open()
             MoneyPlace.Car -> car.open()
+            MoneyPlace.Charging -> charging.open()
+            MoneyPlace.Now -> now?.open()
             MoneyPlace.Pension -> pension.open()
             MoneyPlace.Subscriptions -> subscriptions.open()
             MoneyPlace.Period -> period.open()
@@ -269,6 +278,8 @@ private fun MoneyPlace?.toMoneyDestination(): MoneyDestination = when (this) {
     MoneyPlace.Goals -> MoneyDestination.Goals
     MoneyPlace.Tithe -> MoneyDestination.Tithe
     MoneyPlace.Car -> MoneyDestination.Car
+    MoneyPlace.Charging -> MoneyDestination.Charging
+    MoneyPlace.Now -> MoneyDestination.Now
     MoneyPlace.Pension -> MoneyDestination.Pension
     MoneyPlace.Subscriptions -> MoneyDestination.Subscriptions
     MoneyPlace.Period -> MoneyDestination.Period
@@ -278,12 +289,3 @@ private fun MoneyPlace?.toMoneyDestination(): MoneyDestination = when (this) {
     MoneyPlace.Trend -> MoneyDestination.Trend
     MoneyPlace.Import -> MoneyDestination.Import
 }
-
-/** Second tap on כסף. [AppShell] sends it; the money screen closes its stack and scrolls up. */
-class MoneyReselectBus {
-    private val events = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
-    val ticks: SharedFlow<Unit> = events.asSharedFlow()
-    fun send() { events.tryEmit(Unit) }
-}
-
-val LocalMoneyReselect = staticCompositionLocalOf { MoneyReselectBus() }

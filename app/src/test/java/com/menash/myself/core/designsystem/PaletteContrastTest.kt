@@ -34,10 +34,7 @@ class PaletteContrastTest {
     )
 
     /** "mode:foreground/background" -> ratio measured when it was listed. Fix the colour, then remove the line. */
-    private val knownBelow = mapOf(
-        // UX-C1: secondary text on the soft accent surface (chips, selected rows) in light mode.
-        "light:textSecondary/accentSoft" to 4.08,
-    )
+    private val knownBelow = emptyMap<String, Double>()
 
     @Test
     fun paletteTextPairs_meetWcagAa_inLightAndDark() {

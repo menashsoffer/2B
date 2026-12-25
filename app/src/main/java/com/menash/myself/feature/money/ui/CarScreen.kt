@@ -87,7 +87,7 @@ fun CarCategoriesForm(categories: List<Category>, selected: Set<String>, onToggl
             categories.forEach { category ->
                 Chip(
                     text = category.name,
-                    variant = if (category.id in selected) ChipVariant.Success else ChipVariant.Default,
+                    variant = if (category.id in selected) ChipVariant.Selected else ChipVariant.Default,
                     onClick = { onToggle(category.id) },
                     modifier = Modifier.testTag("car_category_${category.id}"),
                 )
@@ -149,7 +149,7 @@ fun CarCompareForm(draft: CarCompareDraft, onChange: ((CarCompareDraft) -> CarCo
                 val on = item in draft.leaseIncluded
                 Chip(
                     text = stringResource(label),
-                    variant = if (on) ChipVariant.Success else ChipVariant.Default,
+                    variant = if (on) ChipVariant.Selected else ChipVariant.Default,
                     onClick = { onChange { it.copy(leaseIncluded = if (on) it.leaseIncluded - item else it.leaseIncluded + item) } },
                 )
             }

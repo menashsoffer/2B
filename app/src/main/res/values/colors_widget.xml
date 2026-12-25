@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The learning widget, in the Liquid palette (theme/Palette.kt). RemoteViews cannot read Compose colors. -->
+    <color name="widget_background">#F20D1117</color>
+    <color name="widget_text">#FFF2F4F7</color>
+    <color name="widget_text_secondary">#FFA3A9B4</color>
+    <color name="widget_accent">#FF5CF2E3</color>
+    <color name="widget_track">#335CF2E3</color>
+</resources>

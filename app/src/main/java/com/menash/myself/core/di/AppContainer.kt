@@ -5,13 +5,12 @@ import androidx.compose.runtime.compositionLocalWithComputedDefaultOf
 import androidx.compose.ui.platform.LocalContext
 import com.menash.myself.MyselfApp
 import com.menash.myself.core.data.repository.ExchangeRateRepository
-import com.menash.myself.core.data.repository.HebcalRepository
 import com.menash.myself.core.data.repository.HouseholdRepositoryInterface
-import com.menash.myself.core.data.repository.SettingsRepository
 import com.menash.myself.core.data.repository.impl.BoiExchangeRateRepository
+import com.menash.myself.core.data.repository.impl.FirestoreHoursRepository
+import com.menash.myself.core.data.repository.impl.FirestoreLearningRepository
+import com.menash.myself.core.external.youtube.OEmbedVideoTitles
 import com.menash.myself.core.data.repository.impl.FirestoreHouseholdRepository
-import com.menash.myself.core.data.repository.impl.HebcalRepositoryImpl
-import com.menash.myself.core.data.repository.impl.RoomSettingsRepository
 import com.menash.myself.core.data.session.DefaultErrorReporter
 import com.menash.myself.core.data.session.DefaultHouseholdSession
 import com.menash.myself.core.data.session.ErrorReporter
@@ -19,10 +18,6 @@ import com.menash.myself.core.data.session.HouseholdSession
 import com.menash.myself.core.external.boi.BoiExchangeRateClient
 import com.menash.myself.core.external.boi.BoiRateStore
 import com.menash.myself.core.external.boi.boiDataStore
-import com.menash.myself.core.external.hebcal.HebcalClient
-import com.menash.myself.core.external.hebcal.HebcalStore
-import com.menash.myself.core.external.hebcal.hebcalDataStore
-import com.menash.myself.core.data.legacy.AppDatabase
 import com.menash.myself.core.data.legacy.firestore.FirestoreManager
 import com.menash.myself.core.data.legacy.firestore.HouseholdRepository
 import kotlinx.coroutines.CoroutineScope
@@ -34,6 +29,10 @@ import kotlinx.coroutines.flow.map
 import java.math.BigDecimal
 import com.menash.myself.core.data.repository.impl.FirestoreMoneyRepository
 import com.menash.myself.core.data.repository.impl.FirestoreTransactionRepository
+import com.menash.myself.feature.hours.data.HoursRepository
+import com.menash.myself.feature.learning.data.LearningRepository
+import com.menash.myself.feature.learning.data.VideoTitles
+import com.menash.myself.feature.learning.widget.LearningWidgetStore
 import com.menash.myself.feature.money.data.MoneyRepository
 import com.menash.myself.feature.money.data.TransactionRepository
 import com.menash.myself.feature.money.ImportInbox
@@ -62,9 +61,6 @@ class AppContainer(private val context: Context) {
 
     private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
-    private val appDatabase by lazy { AppDatabase.getDatabase(context) }
-    private val appDao by lazy { appDatabase.appDao() }
-
     private val firestore by lazy { FirestoreManager.get(context) }
     private val rawHouseholdRepository by lazy { HouseholdRepository(firestore) { accountDeletionPending.uid.value } }
 
@@ -85,14 +81,6 @@ class AppContainer(private val context: Context) {
         )
     }
 
-    val hebcalStore by lazy { HebcalStore(context.hebcalDataStore) }
-    val hebcalRepository: HebcalRepository by lazy {
-        HebcalRepositoryImpl(hebcalStore, HebcalClient(), applicationScope)
-    }
-
-    // Room repository for local settings (offline data)
-    val settingsRepository: SettingsRepository by lazy { RoomSettingsRepository(appDao) }
-
     val householdRepository: HouseholdRepositoryInterface by lazy { FirestoreHouseholdRepository(rawHouseholdRepository, householdSession) }
 
     // Money pillar: household-shared Firestore documents read by the money engine
@@ -102,6 +90,19 @@ class AppContainer(private val context: Context) {
     // Imported bank and card lines (households/{hid}/transactions) and the merchant memory
     private val firestoreTransactionRepository by lazy { FirestoreTransactionRepository({ firestore }, householdSession) }
     val transactionRepository: TransactionRepository get() = firestoreTransactionRepository
+
+    // Work hours: private to the signed-in person, never in the household
+    private val firestoreHoursRepository by lazy { FirestoreHoursRepository({ firestore }) }
+    val hoursRepository: HoursRepository get() = firestoreHoursRepository
+
+    // Learning videos: private to the signed-in person, like the hours
+    private val firestoreLearningRepository by lazy { FirestoreLearningRepository({ firestore }) }
+    val learningRepository: LearningRepository get() = firestoreLearningRepository
+    val videoTitles: VideoTitles by lazy { OEmbedVideoTitles() }
+    val learningWidget by lazy { LearningWidgetStore(context.applicationContext) }
+
+    /** A tab another screen asked to open (the learning widget opens the learning tab). */
+    val routeRequests = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
 
     /** Files shared into the app, waiting for the money tab's import. */
     val importInbox = ImportInbox()
@@ -119,7 +120,8 @@ class AppContainer(private val context: Context) {
             firestoreTransactionRepository.errorFlow,
         ) { vmErr, hhErr, moneyErr, importErr ->
             vmErr ?: hhErr ?: moneyErr ?: importErr
-        }
+        }.combine(firestoreHoursRepository.errorFlow) { others, hoursErr -> others ?: hoursErr }
+            .combine(firestoreLearningRepository.errorFlow) { others, learningErr -> others ?: learningErr }
     }
 
     fun clearErrors() {
@@ -127,5 +129,7 @@ class AppContainer(private val context: Context) {
         rawHouseholdRepository.clearError()
         firestoreMoneyRepository.clearError()
         firestoreTransactionRepository.clearError()
+        firestoreHoursRepository.clearError()
+        firestoreLearningRepository.clearError()
     }
 }

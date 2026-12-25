@@ -71,7 +71,7 @@ sealed interface MonthView {
 data class AssetRow(val asset: Asset, val stale: Boolean)
 
 data class BigPicture(
-    /** Null when no asset or liability is stored, so no invented zero is shown. */
+    /** Assets minus liabilities plus bank balances (signed); null when none is stored, so no invented zero is shown. */
     val netWorth: Money?,
     val assets: List<AssetRow>,
     /** Null while the month has no plan or no planned expenses. */
@@ -96,6 +96,8 @@ data class BigPicture(
     val worth: List<WorthPoint> = emptyList(),
     val averagesFrom: YearMonth? = null,
     val averagesCurrentMonth: YearMonth? = null,
+    /** Today's accounts, overdraft and interest ("עכשיו"). Built against today's month; the view model keeps the current month's. */
+    val now: NowView = NowView(emptyList(), null, null, null),
 )
 
 /** [month] is the month shown; [current] is today's month. The big picture is always today's. */
@@ -151,7 +153,11 @@ fun buildMoneyMonth(
     val planned = (view as? MonthView.Planned)?.plan
     val closed = closedFigures(data.closedMonths, data.averagesFrom)
     val closedCushion = closed.averageExpenses?.let { cushionMonths(data.assets, it) }
-    val liquidWorth = data.assets.takeIf { it.isNotEmpty() }?.let { netWorth(it) }
+    // Bank accounts count with their sign: an overdraft lowers the net worth like a liability.
+    val liquidWorth = listOfNotNull(
+        data.assets.takeIf { it.isNotEmpty() }?.let { netWorth(it) },
+        data.bankAccounts.takeIf { it.isNotEmpty() }?.let { accounts -> com.menash.myself.feature.money.domain.sumMoney(accounts.map { it.balance }) },
+    ).takeIf { it.isNotEmpty() }?.let { com.menash.myself.feature.money.domain.sumMoney(it) }
     val pension = data.pensionFunds.takeIf { it.isNotEmpty() }?.let { pensionSnapshot(it, today) }
     return MoneyMonth(
         month = month,
@@ -174,6 +180,7 @@ fun buildMoneyMonth(
             totalWorth = totalWorth(liquidWorth, pension),
             flows = monthFlows(data.closedMonths, transactions, memory, data.categories, YearMonth.from(today)),
             worth = worthHistory(data.closedMonths, liquidWorth, YearMonth.from(today)),
+            now = buildNowView(data.bankAccounts, data.items.debts, view.takeIf { month == YearMonth.from(today) }, today),
         ),
     )
 }

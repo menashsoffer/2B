@@ -5,6 +5,10 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.LayoutDirection
 import com.menash.myself.core.domain.model.Money
+import com.menash.myself.feature.hours.domain.DayType
+import com.menash.myself.feature.hours.domain.HoursCalculator
+import com.menash.myself.feature.hours.domain.HoursSettings
+import com.menash.myself.feature.hours.domain.WorkDay
 import com.menash.myself.feature.money.MonthTask
 import com.menash.myself.feature.money.SourceFreshness
 import com.menash.myself.feature.money.StatementSource
@@ -38,6 +42,11 @@ class HomeMoneyScreenshotTest {
         firstName = "דנה",
         moneySurplus = Money(410_000),
         moneyLeftForCurrent = Money(126_500),
+        moneyCurrentBudget = Money(250_000),
+        hours = october.let { month ->
+            val days = (1..22).map(month::atDay).associateWith { WorkDay(it, DayType.WORK, manualMinutes = 480) }.filterKeys { it.dayOfWeek.value !in 5..6 }
+            HoursCalculator(HoursSettings(start = month.atDay(1))).month(month, days, month.atDay(23))
+        },
         moneyTasks = listOf(
             MonthTask.Assign(october, 4),
             MonthTask.Close(october),

@@ -4,6 +4,7 @@ import com.menash.myself.core.domain.model.Money
 import com.menash.myself.feature.money.MoneySamples
 import com.menash.myself.feature.money.domain.AmountChange
 import com.menash.myself.feature.money.domain.AmountHistory
+import com.menash.myself.feature.money.domain.BankAccount
 import com.menash.myself.feature.money.domain.Category
 import com.menash.myself.feature.money.domain.ExpenseClass
 import com.menash.myself.feature.money.domain.Income
@@ -140,6 +141,20 @@ class MoneyDocumentsTest {
         val entry = MoneyEntry.ClosedMonthEntry(closed)
         assertEquals("2026-09", entry.id)
         assertRoundTrip(entry)
+    }
+
+    @Test
+    fun bankAccount_keepsNegativeBalanceAndRate() {
+        val account = BankAccount(
+            "acct-overdraft", "עו\"ש דנה", Money(-250_000), java.time.LocalDate.of(2026, 10, 18),
+            creditLine = Money(500_000), overdraftRatePercent = java.math.BigDecimal("6.25"),
+        )
+        val entry = MoneyEntry.BankAccountEntry(account)
+        assertRoundTrip(entry)
+        val encoded = MoneyDocuments.encode(entry)
+        assertEquals(-250_000L, encoded["balance"])
+        assertEquals("6.25", encoded["overdraftRatePercent"])
+        assertFalse("the document id is not stored in the body", "id" in encoded)
     }
 
     @Test

@@ -1,6 +1,7 @@
 package com.menash.myself.feature.home.ui
 
 import com.menash.myself.core.domain.model.Money
+import com.menash.myself.feature.hours.domain.MonthHours
 import com.menash.myself.feature.money.MonthTask
 import com.menash.myself.feature.money.SourceFreshness
 
@@ -13,6 +14,10 @@ data class HomeUiState(
     val firstName: String? = null,
     val moneySurplus: Money? = null,
     val moneyLeftForCurrent: Money? = null,
+    /** The budget [moneyLeftForCurrent] is left of; it sets how full the money vessel is. */
+    val moneyCurrentBudget: Money? = null,
+    /** This month of work; null until the person reported a day. */
+    val hours: MonthHours? = null,
     val moneyTasks: List<MonthTask> = emptyList(),
     val moneyFreshness: SourceFreshness? = null,
 )

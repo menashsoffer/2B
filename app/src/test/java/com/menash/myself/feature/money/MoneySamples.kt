@@ -9,7 +9,10 @@ import com.menash.myself.feature.money.domain.AmountChange
 import com.menash.myself.feature.money.domain.AmountHistory
 import com.menash.myself.feature.money.domain.Asset
 import com.menash.myself.feature.money.domain.AssetKind
+import com.menash.myself.feature.money.domain.BankAccount
+import com.menash.myself.feature.money.domain.CarCharge
 import com.menash.myself.feature.money.domain.Card
+import com.menash.myself.feature.money.domain.ChargeSource
 import com.menash.myself.feature.money.domain.Category
 import com.menash.myself.feature.money.domain.Currency
 import com.menash.myself.feature.money.domain.Debt
@@ -77,6 +80,30 @@ object MoneySamples {
     )
     /** Counting from September, with the One Zero portfolio as the "fund" asset and 70,000 deposited before. */
     val tithe = TitheSettings(YearMonth.of(2026, 9), opening = shekels(250), portfolioAssetId = "asset-fund", depositsBefore = shekels(70_000))
+
+    /** Made-up charges: parking and energy, free, a second year, and one from the old sheet without a date. */
+    val charges = listOf(
+        CarCharge("charge-1", 2026, LocalDate.of(2026, 10, 12), 2, BigDecimal("1.05"), BigDecimal("40.125"), shekels(12), "חניון לדוגמה"),
+        CarCharge("charge-2", 2026, LocalDate.of(2026, 9, 3), 1, BigDecimal.ZERO, BigDecimal("30"), place = "בית"),
+        CarCharge("charge-3", 2025, LocalDate.of(2025, 12, 30), 1, BigDecimal("0.6"), BigDecimal("50")),
+        CarCharge("charge-old", 2026, null, 7, BigDecimal("0.5"), BigDecimal("20"), source = ChargeSource.SHEET),
+    )
+
+    /** Made-up current accounts: a positive balance with a credit rate, an overdraft within the line, and one past the line. */
+    val bankAccounts = listOf(
+        BankAccount(
+            "acct-positive", "עו\"ש דנה", shekels(12_500), LocalDate.of(2026, 10, 20),
+            creditLine = shekels(5_000), overdraftRatePercent = BigDecimal("8.5"), creditRatePercent = BigDecimal("0.1"),
+        ),
+        BankAccount(
+            "acct-overdraft", "עו\"ש משותף", Money(-250_000), LocalDate.of(2026, 10, 18),
+            creditLine = shekels(5_000), overdraftRatePercent = BigDecimal("6.25"),
+        ),
+        BankAccount(
+            "acct-over-limit", "עו\"ש נוסף", Money(-800_000), LocalDate.of(2026, 10, 15),
+            creditLine = shekels(5_000), overdraftRatePercent = BigDecimal("9"),
+        ),
+    )
 
     val filled = MoneyData(
         householdReady = true,

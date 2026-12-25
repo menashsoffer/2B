@@ -14,7 +14,7 @@ com.menash.myself
 │   ├── auth/  crash/  di/  time/  ui/
 │   ├── designsystem/          theme/, component/, gallery/
 │   ├── domain/                model/, search/, util/
-│   ├── external/              boi/, hebcal/
+│   ├── external/              boi/
 │   └── data/                  account/, mapper/, model/, repository/(impl/), session/, legacy/
 ├── feature/
 │   ├── money/                 state + ViewModels; ui/, domain/, importer/, data/, search/
@@ -30,7 +30,7 @@ com.menash.myself
 ## זרימת נתונים
 
 ```
-Screen (Compose) ──> ViewModel (BaseViewModel.safeLaunch) ──> Repository interface ──> impl ──> Firestore / DataStore / Room
+Screen (Compose) ──> ViewModel (BaseViewModel.safeLaunch) ──> Repository interface ──> impl ──> Firestore / DataStore
                          │                                                                        │
                          └── domain: פונקציות טהורות, בלי Android ──────────────────────────────────┘
 ```
