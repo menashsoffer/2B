@@ -10,7 +10,6 @@ import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.ByteArrayInputStream
-import java.io.File
 import java.math.BigDecimal
 import java.time.LocalDate
 import java.util.zip.ZipInputStream
@@ -92,6 +91,7 @@ class XlsxWriterTest {
     @Test
     fun sheetNamesAreSanitizedTruncatedAndMadeUnique() {
         val long = "א".repeat(40)
+        val spaced = "ב".repeat(30) + " " + "ג".repeat(9)
         val bytes = writeXlsx(
             listOf(
                 sheet("דוח:שנתי/1", listOf("א"), emptyList()),
@@ -102,6 +102,11 @@ class XlsxWriterTest {
                 sheet(long, listOf("א"), emptyList()),
                 sheet("Sales", listOf("א"), emptyList()),
                 sheet("sales", listOf("א"), emptyList()),
+                sheet(spaced, listOf("א"), emptyList()),
+                sheet(spaced, listOf("א"), emptyList()),
+                sheet("'דנה'", listOf("א"), emptyList()),
+                sheet("''", listOf("א"), emptyList()),
+                sheet("'  '", listOf("א"), emptyList()),
             ),
         )
         val names = readWorkbook(bytes).sheets.map { it.name }
@@ -114,6 +119,17 @@ class XlsxWriterTest {
         assertEquals(31, names[5].length)
         assertEquals("Sales", names[6])
         assertEquals("sales (2)", names[7])
+        assertEquals("ב".repeat(30), names[8])
+        assertFalse(names[8].endsWith(" "))
+        assertEquals("ב".repeat(27) + " (2)", names[9])
+        assertFalse(names[9].contains("  "))
+        assertEquals(31, names[9].length)
+        assertEquals("דנה", names[10])
+        assertEquals("גיליון (2)", names[11])
+        assertEquals("גיליון (3)", names[12])
+        names.forEach { name ->
+            assertFalse(name.startsWith("'") || name.endsWith("'") || name.startsWith(" ") || name.endsWith(" "))
+        }
         assertEquals(names.size, names.map { it.lowercase() }.toSet().size)
         val workbook = unzip(bytes).getValue("xl/workbook.xml")
         assertTrue(workbook.contains("name=\"דוח שנתי 1\""))
@@ -153,6 +169,11 @@ class XlsxWriterTest {
         assertEquals("שם", text(book.cell(0, 0)))
         assertEquals("סכום", text(book.cell(0, 1)))
         assertEquals(1, book.rows.size)
+        val empty = writeXlsx(listOf(sheet("ריק", emptyList(), emptyList())))
+        val emptyXml = unzip(empty).getValue("xl/worksheets/sheet1.xml")
+        assertFalse(emptyXml.contains("<cols"))
+        assertFalse(emptyXml.contains("<row"))
+        assertTrue(emptyXml.contains("<sheetData></sheetData>"))
     }
 
     @Test
@@ -192,7 +213,6 @@ class XlsxWriterTest {
         assertThrows(IllegalArgumentException::class.java) {
             writeXlsx(listOf(sheet("זמן", listOf("משך"), listOf(listOf(ExportCell.Duration(-1))))))
         }
-        writeSample(bytes)
     }
 
     private fun sheet(name: String, header: List<String>, rows: List<List<ExportCell?>>) =
@@ -211,28 +231,5 @@ class XlsxWriterTest {
             }
         }
         return parts
-    }
-
-    private fun writeSample(bytes: ByteArray) {
-        val dir = File("build").apply { mkdirs() }
-        File(dir, "xlsx-sample.xlsx").writeBytes(bytes)
-        val rich = writeXlsx(
-            listOf(
-                ExportSheet(
-                    "ייצוא",
-                    listOf("שם", "סכום", "תאריך", "משך", "הערה"),
-                    listOf(
-                        listOf(
-                            ExportCell.Text("דנה"),
-                            ExportCell.Amount(Money(123456)),
-                            ExportCell.Date(LocalDate.of(2026, 12, 25)),
-                            ExportCell.Duration(90),
-                            ExportCell.Text("=1+1"),
-                        ),
-                    ),
-                ),
-            ),
-        )
-        File(dir, "xlsx-open-check.xlsx").writeBytes(rich)
     }
 }

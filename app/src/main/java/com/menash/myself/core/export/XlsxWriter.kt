@@ -73,7 +73,8 @@ private fun uniqueSheetNames(rawNames: List<String>): List<String> {
         var n = 2
         while (!used.add(candidate.lowercase())) {
             val suffix = " ($n)"
-            candidate = base.take((31 - suffix.length).coerceAtLeast(0)) + suffix
+            val stem = trimSheetEdges(base.take((31 - suffix.length).coerceAtLeast(0))).ifEmpty { "גיליון" }
+            candidate = stem + suffix
             n++
         }
         candidate
@@ -82,8 +83,17 @@ private fun uniqueSheetNames(rawNames: List<String>): List<String> {
 
 private fun baseSheetName(name: String): String {
     val replaced = buildString { name.forEach { append(if (it in ILLEGAL_SHEET_CHARS) ' ' else it) } }
-    val trimmed = replaced.trim().take(31)
+    val trimmed = trimSheetEdges(trimSheetEdges(replaced).take(31))
     return trimmed.ifEmpty { "גיליון" }
+}
+
+/** Drops leading and trailing spaces and apostrophes until the name is stable. */
+private fun trimSheetEdges(value: String): String {
+    var start = 0
+    var end = value.length
+    while (start < end && (value[start].isWhitespace() || value[start] == '\'')) start++
+    while (end > start && (value[end - 1].isWhitespace() || value[end - 1] == '\'')) end--
+    return value.substring(start, end)
 }
 
 private fun worksheetXml(sheet: ExportSheet): String {
@@ -93,24 +103,28 @@ private fun worksheetXml(sheet: ExportSheet): String {
         widths[index] = maxOf(widths[index], displayWidth(sanitizeXml(title)))
     }
     val body = StringBuilder()
-    body.append(headerRow(sheet.header))
+    if (sheet.header.isNotEmpty()) body.append(headerRow(sheet.header))
     sheet.rows.forEachIndexed { rowIndex, row ->
         val excelRow = rowIndex + 2
-        body.append("<row r=\"$excelRow\">")
+        val cells = StringBuilder()
         row.forEachIndexed { col, cell ->
             if (cell == null) return@forEachIndexed
-            val ref = cellRef(col, excelRow)
-            body.append(cellXml(ref, cell))
+            cells.append(cellXml(cellRef(col, excelRow), cell))
             widths[col] = maxOf(widths[col], cellWidth(cell))
         }
-        body.append("</row>")
+        if (cells.isNotEmpty()) body.append("<row r=\"$excelRow\">$cells</row>")
     }
-    val cols = widths.mapIndexed { index, width ->
-        val clamped = width.coerceIn(8, 50)
-        "<col min=\"${index + 1}\" max=\"${index + 1}\" width=\"$clamped\" customWidth=\"1\"/>"
-    }.joinToString("")
+    val cols = if (columnCount == 0) {
+        ""
+    } else {
+        val colXml = widths.mapIndexed { index, width ->
+            val clamped = width.coerceIn(8, 50)
+            "<col min=\"${index + 1}\" max=\"${index + 1}\" width=\"$clamped\" customWidth=\"1\"/>"
+        }.joinToString("")
+        "<cols>$colXml</cols>"
+    }
     return """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView rightToLeft="1" workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>$cols</cols><sheetData>$body</sheetData></worksheet>"""
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView rightToLeft="1" workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>$cols<sheetData>$body</sheetData></worksheet>"""
 }
 
 private fun headerRow(header: List<String>): String {
