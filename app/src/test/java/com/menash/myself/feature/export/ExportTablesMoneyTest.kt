@@ -4,6 +4,7 @@ import com.menash.myself.core.domain.model.Money
 import com.menash.myself.core.export.ExportCell
 import com.menash.myself.feature.export.ExportTablesTestHelper.charges
 import com.menash.myself.feature.export.ExportTablesTestHelper.filled
+import com.menash.myself.feature.export.ExportTablesTestHelper.line
 import com.menash.myself.feature.export.ExportTablesTestHelper.month
 import com.menash.myself.feature.export.ExportTablesTestHelper.periodic
 import com.menash.myself.feature.money.domain.AmountChange
@@ -11,6 +12,7 @@ import com.menash.myself.feature.money.domain.AmountHistory
 import com.menash.myself.feature.money.domain.amountFor
 import com.menash.myself.feature.money.domain.chargeYears
 import com.menash.myself.feature.money.domain.monthlyReserve
+import com.menash.myself.feature.money.importer.Source
 import com.menash.myself.feature.money.importer.monthLines
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -158,7 +160,11 @@ class ExportTablesMoneyTest {
 
     @Test
     fun rule4_transactionsUseDisplayNameCategorySignAndNoAccountNumber() {
-        val input = filled()
+        val salary = line(
+            "inc-line", LocalDate.of(2026, 12, 5), "SALARY DEMO", Money(-100_00),
+            Source.HAPOALIM, "hapoalim", categoryId = "inc-dana",
+        )
+        val input = filled().let { it.copy(transactions = it.transactions + salary) }
         val sheet = exportSheets(input).single { it.name == "תנועות" }
         val grocery = input.transactions.single { it.row.description == "GROCERY DEMO" }
         assertEquals(input.memory.displayName(grocery.row.description), (sheet.rows[0][2] as ExportCell.Text).value)
@@ -170,6 +176,7 @@ class ExportTablesMoneyTest {
         val chosenLine = december.lines.single { it.id == chosen.id }
         assertEquals("current-1", chosenLine.categoryId)
         assertEquals(ExportCell.Amount(Money(4_00)), sheet.rows.single { (it[2] as ExportCell.Text).value == "CAFE DEMO" }[3])
+        assertEquals(ExportCell.Amount(Money(-100_00)), sheet.rows.single { (it[2] as ExportCell.Text).value == "SALARY DEMO" }[3])
         val waiting = sheet.rows.single { (it[2] as ExportCell.Text).value == "FX DEMO" }
         assertNull(waiting[3])
         assertEquals(ExportCell.Text("מחכה לשער"), waiting[6])

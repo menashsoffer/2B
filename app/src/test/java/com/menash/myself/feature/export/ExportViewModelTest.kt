@@ -125,6 +125,18 @@ class ExportViewModelTest {
     }
 
     @Test
+    fun tapWhileWorking_isIgnored() = runTest(dispatcher) {
+        val hours = countingHours()
+        val vm = viewModel(money = filledMoney(), hours = hours)
+        vm.export()
+        assertEquals(ExportState.Working, vm.state.value)
+        vm.export()
+        advanceUntilIdle()
+        assertEquals(1, hours.reads)
+        assertTrue(vm.state.value is ExportState.Ready)
+    }
+
+    @Test
     fun ready_isHandledOnce() = runTest(dispatcher) {
         val vm = viewModel(money = filledMoney())
         vm.export()
