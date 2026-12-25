@@ -14,6 +14,7 @@ import com.menash.myself.feature.money.domain.AmountChange
 import com.menash.myself.feature.money.domain.AmountHistory
 import com.menash.myself.feature.money.domain.Asset
 import com.menash.myself.feature.money.domain.AssetKind
+import com.menash.myself.feature.money.domain.BankAccount
 import com.menash.myself.feature.money.domain.CarCharge
 import com.menash.myself.feature.money.domain.Card
 import com.menash.myself.feature.money.domain.Category
@@ -114,6 +115,22 @@ class ExportTablesTest {
     }
 
     @Test
+    fun bankAccountsSheet_oneRowPerAccount_negativeBalanceKept() {
+        val sheet = exportSheets(filled()).single { it.name == "חשבונות עו״ש" }
+        assertEquals(listOf("שם", "יתרה", "נכון לתאריך", "מסגרת", "ריבית על המינוס באחוזים", "ריבית זכות באחוזים"), sheet.header)
+        assertEquals(1, sheet.rows.size)
+        assertEquals(6, sheet.rows[0].size)
+        assertEquals(ExportCell.Text("עו״ש של דנה"), sheet.rows[0][0])
+        assertEquals(ExportCell.Amount(Money(-1_250_00)), sheet.rows[0][1])
+        assertEquals(ExportCell.Date(LocalDate.of(2026, 12, 20)), sheet.rows[0][2])
+        assertEquals(ExportCell.Amount(Money(5_000_00)), sheet.rows[0][3])
+        assertEquals(ExportCell.Number(BigDecimal("8.5")), sheet.rows[0][4])
+        assertEquals(ExportCell.Number(BigDecimal("0.1")), sheet.rows[0][5])
+        val names = exportSheets(filled()).map { it.name }
+        assertEquals(names.indexOf("חובות") + 1, names.indexOf("חשבונות עו״ש"))
+    }
+
+    @Test
     fun savingsSheet_savingAssetAndPension() {
         val sheet = exportSheets(filled()).single { it.name == "חסכונות ונכסים" }
         assertEquals(listOf("סוג", "שם", "יתרה", "הפקדה חודשית", "עודכן בתאריך"), sheet.header)
@@ -181,6 +198,25 @@ class ExportTablesTest {
         assertNull(sheet.rows[1][5])
         assertEquals(ExportCell.Duration(90), sheet.rows[2][4])
         assertEquals(ExportCell.Text("חופש"), sheet.rows[3][1])
+    }
+
+    @Test
+    fun badPunch_exitNotAfterEntry_leavesHoursEmptyAndKeepsTimes() {
+        val day = WorkDay(
+            LocalDate.of(2026, 12, 18), DayType.WORK,
+            punches = listOf(
+                Punch(LocalTime.of(17, 0), LocalTime.of(9, 0)),
+                Punch(LocalTime.of(10, 0), LocalTime.of(10, 0)),
+            ),
+        )
+        val sheet = exportSheets(empty().copy(hours = HoursData(days = mapOf(day.date to day)))).single()
+        assertEquals(2, sheet.rows.size)
+        assertEquals(ExportCell.Text("17:00"), sheet.rows[0][2])
+        assertEquals(ExportCell.Text("09:00"), sheet.rows[0][3])
+        assertNull(sheet.rows[0][4])
+        assertEquals(ExportCell.Text("10:00"), sheet.rows[1][2])
+        assertEquals(ExportCell.Text("10:00"), sheet.rows[1][3])
+        assertNull(sheet.rows[1][4])
     }
 
     @Test
@@ -437,6 +473,7 @@ class ExportTablesTest {
             closedMonths = closedMonths(),
             pensionFunds = listOf(pension()),
             charges = charges(),
+            bankAccounts = listOf(bankAccount()),
         ),
         transactions = transactions(),
         memory = ImportMemory(
@@ -458,6 +495,10 @@ class ExportTablesTest {
     private fun periodic() = PeriodicBudget("per-holidays", "current-1", "חגים דמו", Money(4_800_00), YearMonth.of(2026, 1))
     private fun installment() = InstallmentPurchase("inst-fridge", "מקרר של דנה", Money(60_000), month, 6, YearMonth.of(2026, 11), card)
     private fun debt() = Debt("debt-demo", "קופת דמו", Money(24_000_00), LocalDate.of(2026, 11, 30), BigDecimal("3.5"), 12, Money(2_000_00))
+    private fun bankAccount() = BankAccount(
+        "bank-dana", "עו״ש של דנה", Money(-1_250_00), LocalDate.of(2026, 12, 20),
+        Money(5_000_00), BigDecimal("8.5"), BigDecimal("0.1"),
+    )
     private fun saving() = Saving("save-dana", "חיסכון של דנה", Money(500_00), Money(12_000_00))
     private fun asset() = Asset("asset-demo", "עובר ושב דמו", "bank", Money(8_000_00), AssetKind.ASSET, true, LocalDate.of(2026, 12, 1))
     private fun pension() = PensionFund(

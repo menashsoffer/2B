@@ -34,7 +34,9 @@ private fun hourRow(day: WorkDay, punch: Punch?, note: String, first: Boolean): 
 )
 
 private fun hoursCell(day: WorkDay, punch: Punch?): ExportCell? = when {
-    punch != null -> punch.end?.let { end -> ExportCell.Duration(punchMinutes(punch.start, end)) }
+    punch != null -> punch.end?.let { end ->
+        punchMinutes(punch.start, end).takeIf { it > 0 }?.let { ExportCell.Duration(it) }
+    }
     day.manualMinutes != null -> ExportCell.Duration(day.manualMinutes)
     else -> null
 }

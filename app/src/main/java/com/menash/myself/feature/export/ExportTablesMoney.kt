@@ -4,6 +4,7 @@ import com.menash.myself.core.domain.model.Money
 import com.menash.myself.core.export.ExportCell
 import com.menash.myself.core.export.ExportSheet
 import com.menash.myself.feature.money.domain.Currency
+import com.menash.myself.feature.money.domain.Donation
 import com.menash.myself.feature.money.domain.Frequency
 import com.menash.myself.feature.money.domain.amountFor
 import com.menash.myself.feature.money.domain.chargeYears
@@ -14,6 +15,7 @@ import java.time.YearMonth
 private val planHeader = listOf("סוג", "שם", "סכום", "מטבע", "תדירות", "קטגוריה", "כרטיס")
 private val installmentHeader = listOf("שם", "סכום כולל", "מספר תשלומים", "חודש ראשון", "כרטיס")
 private val debtHeader = listOf("נושה", "יתרה", "נכון לתאריך", "ריבית שנתית באחוזים", "תשלומים שנותרו", "תשלום חודשי")
+private val bankHeader = listOf("שם", "יתרה", "נכון לתאריך", "מסגרת", "ריבית על המינוס באחוזים", "ריבית זכות באחוזים")
 private val savingsHeader = listOf("סוג", "שם", "יתרה", "הפקדה חודשית", "עודכן בתאריך")
 private val donationHeader = listOf("תאריך", "ארגון", "סכום", "הוגש להחזר מס")
 private val closedHeader = listOf("חודש", "הכנסות", "הוצאות", "הפרש")
@@ -101,6 +103,21 @@ internal fun debtsSheet(input: ExportInput): ExportSheet? = sheet(
     },
 )
 
+internal fun bankAccountsSheet(input: ExportInput): ExportSheet? = sheet(
+    "חשבונות עו״ש",
+    bankHeader,
+    input.money.bankAccounts.map { account ->
+        listOf(
+            text(account.name),
+            amount(account.balance),
+            date(account.asOf),
+            amount(account.creditLine),
+            number(account.overdraftRatePercent),
+            number(account.creditRatePercent),
+        )
+    },
+)
+
 internal fun savingsSheet(input: ExportInput): ExportSheet? {
     val rows = buildList {
         input.money.items.savings.forEach { saving ->
@@ -119,7 +136,7 @@ internal fun savingsSheet(input: ExportInput): ExportSheet? {
 internal fun donationsSheet(input: ExportInput): ExportSheet? = sheet(
     "תרומות",
     donationHeader,
-    input.money.donations.sortedWith(compareByDescending<com.menash.myself.feature.money.domain.Donation> { it.date }.thenBy { it.id }).map { donation ->
+    input.money.donations.sortedWith(compareByDescending<Donation> { it.date }.thenBy { it.id }).map { donation ->
         listOf(date(donation.date), text(donation.organisation), amount(donation.amount), text(yesNo(donation.submittedForTaxRefund)))
     },
 )
