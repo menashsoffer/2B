@@ -73,10 +73,10 @@ class MainActivity : ComponentActivity() {
         offerSharedFiles(intent)
     }
 
-    /** A bank or card file shared into the app waits in the inbox until the money tab reads it. */
+    /** An update file from Claude waits for a yes; a bank or card file waits until the money tab reads it. */
     private fun offerSharedFiles(intent: Intent?) {
         val uris = sharedFileUris(intent)
-        if (uris.isNotEmpty()) (application as MyselfApp).appContainer.importInbox.offer(uris.map { it.toString() })
+        if (uris.isNotEmpty()) (application as MyselfApp).appContainer.receiveSharedFiles(uris.map { it.toString() })
     }
 }
 

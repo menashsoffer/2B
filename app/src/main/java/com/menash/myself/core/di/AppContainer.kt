@@ -1,6 +1,7 @@
 package com.menash.myself.core.di
 
 import android.content.Context
+import androidx.core.net.toUri
 import androidx.compose.runtime.compositionLocalWithComputedDefaultOf
 import androidx.compose.ui.platform.LocalContext
 import com.menash.myself.MyselfApp
@@ -32,6 +33,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import java.math.BigDecimal
 import com.menash.myself.core.data.repository.impl.FirestoreMoneyRepository
 import com.menash.myself.core.data.repository.impl.FirestoreTransactionRepository
@@ -39,6 +41,9 @@ import com.menash.myself.feature.hours.data.HoursRepository
 import com.menash.myself.feature.money.data.MoneyRepository
 import com.menash.myself.feature.money.data.TransactionRepository
 import com.menash.myself.feature.money.ImportInbox
+import com.menash.myself.feature.money.ui.readImportFile
+import com.menash.myself.feature.update.UpdateInbox
+import com.menash.myself.feature.update.sortSharedFiles
 import com.menash.myself.feature.money.usdRateOf
 
 /**
@@ -111,6 +116,16 @@ class AppContainer(private val context: Context) {
 
     /** Files shared into the app, waiting for the money tab's import. */
     val importInbox = ImportInbox()
+
+    /** Update files that Claude prepared, waiting for a yes. */
+    val updateInbox = UpdateInbox()
+
+    fun receiveSharedFiles(uris: List<String>) {
+        applicationScope.launch(Dispatchers.IO) {
+            sortSharedFiles(uris, { readImportFile(context.contentResolver, it.toUri()).bytes }, updateInbox, importInbox)
+        }
+    }
+
     val monthTaskInbox = com.menash.myself.feature.money.MonthTaskInbox()
 
     /** The stored Bank of Israel USD rate for the money engine; null when none is stored. */
