@@ -77,6 +77,14 @@ Current values only, no projection (Menash's decision).
 - `carActualYearly(rows, carCategoryIds, endMonth)`: counted transactions in the car categories over the 12 billing months ending at `endMonth`, refunds reducing it. Null when there is none. It feeds `Energy.Known` and the other yearly costs of the current car.
 - Noticed, not changed: `BankLoan` does not charge a lost return on its down payment while `Cash` does. Compare cash and loan with a down payment of zero, or add the field later.
 
+## Car charging
+
+- `CarCharge(id, year, date?, order, pricePerKwh, kwh, parking = 0, place, source)` is one charge of the electric car; `source` is `APP`, `SHEET` or `CLAUDE`. `pricePerKwh` is a `BigDecimal` in ₪ because prices such as 1.015 are not whole agorot. A blank id, a date outside its year, and a negative price, kWh or parking are rejected.
+- `energy = pricePerKwh × kwh`, rounded once HALF_UP to agorot; `total = energy + parking`.
+- Undated charges: `date` is null for charges from the old spreadsheet, which kept only the year; it is never guessed. They count in the year's totals and kWh, are sorted after the dated charges, are counted in `undated`, and belong to no month.
+- `chargeYears(charges)` returns one `ChargeYear` per year that has charges, newest year first. Its charges are newest first (date, then `order` descending, then id), with total, energy, parking and kWh summed. `months` holds twelve `ChargeMonth(month, total, count)` only when the year has a dated charge; otherwise it is empty.
+- `ChargeYear.perKwh` = total / kWh, parking included, to 2 decimals HALF_UP, and null when nothing was charged. `average` = total / number of charges (Money division), null with no charges. `freeKwh` sums the kWh of charges whose total is zero.
+
 ## Rounding
 
 Uses existing `core.domain.model.Money` in integer minor units. Annual equivalents divide by 12. USD conversion multiplies by the caller's decimal rate; annual division and currency conversion round together once to agorot, HALF_UP. Installments use integer division and put the entire remainder on the first payment, so their sum exactly equals the total, even when the total is smaller than the payment count. Snapshot averages use Money's HALF_UP division. Summation and surplus/net-worth subtraction detect Long overflow instead of wrapping. Cushion ratios use Double and are not rounded to currency.
