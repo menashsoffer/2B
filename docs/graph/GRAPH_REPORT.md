@@ -1,280 +1,293 @@
 # Graph Report - 2B  (2026-12-25)
 
 ## Corpus Check
-- 665 files · ~247,330 words
+- 688 files · ~255,657 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 68 file(s) not represented in the graph (top: .xml 49, .xls 4, .ttf 3)
+- Unclassified: 70 file(s) not represented in the graph (top: .xml 51, .xls 4, .ttf 3)
 
 ## Summary
-- 7624 nodes · 26115 edges · 366 communities (185 shown, 181 thin omitted)
-- Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 2724 edges (avg confidence: 0.86)
+- 7923 nodes · 27585 edges · 385 communities (195 shown, 190 thin omitted)
+- Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 2777 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f7ca4052`
+- Built from commit: `9321d087`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- Communities (379 total, 193 thin omitted)
-- MoneyParts.kt
-- MoneyRepository
+- Communities (366 total, 181 thin omitted)
 - localdate
-- r
-- ShareBackTest.kt
-- FloatingNavBar.kt
-- GreetingLine.kt
-- FakeTransactionRepository
-- CarScreenshotTest.kt
-- MonthSnapshot
-- MoneyViewModel
-- PrimaryButton
-- padding
-- ColumnChart.kt
-- AppContainer
-- BoiSyncWorkerTest.kt
-- FakeMoneyRepository
-- MyApplicationTheme
-- Text
-- toTransactions
-- MoneyChartsScreenshotTest.kt
-- PensionScreenshotTest.kt
-- FirestoreTransactionRepository
-- Category
-- FirestoreMoneyRepositoryTest.kt
-- Money
-- ClosedMonth
-- planVsActual
-- MoneyScreenshotTest.kt
-- StatementSource
-- MainActivity.kt
-- MonthCloseFlow.kt
-- Goal
-- ChargingScreenshotTest.kt
-- StoredTransaction
-- MoneyPlace
-- .parse
-- NowScreenshotTest.kt
-- .decode
-- with
-- ExportCell
-- Sheet
-- LiquidVessel.kt
-- Lesson
-- .shekels
-- MeScreen.kt
-- LearningViewModel
-- HoursSettings
-- LearningWidgetTest.kt
-- TransactionsViewModel
-- make_fixtures.py
-- SignInFlowTest.kt
 - MoneyEntry
-- CrashlyticsNonFatalTest.kt
-- HomeMoneyHeroTest.kt
-- buildMoneyMonth
-- HouseholdRepositoryInterface
-- PlanFromHistoryTest
-- firestore.test.js
+- MoneyParts.kt
+- materialtheme
+- Money
+- DataCard
+- Text
 - MoneyEngine2Test
-- LearningScreenshotTest.kt
-- ImportMemory
-- compareOptions
-- TitheScreenshotTest.kt
-- HomeChromeTest.kt
-- HoursCalculator
+- MoneyRepository
+- FloatingNavBar.kt
+- dp
+- sumMoney
+- StoredTransaction
+- ClosedMonth
+- MoneyChartsContent.kt
+- AmountHistory
+- MyApplicationTheme
+- LevelBar.kt
+- ShareBackTest.kt
+- FirestoreMoneyRepositoryTest.kt
+- BoiRate
+- HouseholdContent.kt
 - Usd
-- amountFor
-- nowStatus
-- ImportFilesTest.kt
-- LineSearchScope
-- buildLesson
+- AppContainer
+- PlanImport.kt
+- createcomposerule
+- .parse
+- buildMoneyMonth
+- FakeTransactionRepository
+- FirestoreHoursRepository.kt
+- BoiSyncWorkerTest.kt
+- planVsActual
+- ChartsGalleryScreenshotTest.kt
+- MoneyRestoreTest.kt
+- ChargingContent.kt
+- HoursUpdate
 - suggestPlan
-- XlsxReader
-- MoneyDestination
-- FixedClock.kt
-- HoursScreenshotTest.kt
-- E2eActivity.kt
-- DayType
-- MoneyDoc
-- ExportViewModelTest
-- GreetingVisitStoreTest.kt
 - MoneyCollection
-- GoalsScreenshotTest.kt
-- MoneyViewModelTest
-- MoneyData
-- HomeGreeting.kt
-- HoursData
-- Punch
-- Trade
-- Donation
-- captureR2Screen
-- LearningData
-- ClosedMonthDocumentsTest
-- XlsxWriter.kt
-- LearningProgress
-- ImportText.kt
-- .read
-- MonthStatus
+- with
+- MeContentTest.kt
+- FirestoreTransactionRepository
+- HoursContent.kt
+- ChargingScreenshotTest.kt
+- MoneyDocumentsTest
+- CrashlyticsNonFatalTest.kt
+- TransactionsContent.kt
+- MonthCloseViewModel
+- Lesson
+- WorkDay
+- TransactionRepository
+- LearningWidgetTest.kt
+- .parse
+- nowStatus
+- .safeLaunch
+- ExportCell
+- NowContent.kt
+- make_fixtures.py
 - AuthManager.kt
-- OfflineIndicator.kt
-- AccountHousehold
-- TextSearchTest
+- SignInFlowTest.kt
+- CategoryTrend.kt
+- firestore.test.js
+- HoursScreenshotTest.kt
+- TransactionsViewModel
+- FixedClock.kt
+- HouseholdScreenshotTest.kt
+- closeChecks
+- toTransactions
+- ImportFile
+- MonthCloseScreenshotTest.kt
+- HomeChromeTest.kt
+- buildLesson
+- E2eActivity.kt
+- MoneyDestination
+- HomeGreeting.kt
+- HoursCalculator
+- TitheScreenshotTest.kt
+- ExternalDataRefreshTest.kt
+- InsuranceKind
+- GreetingVisitStoreTest.kt
+- CarProfile
+- ExportViewModelTest
+- MoneyViewModelTest
+- exportSheets
+- MoneyScreenshotTest
 - readWorkbook
-- FakeDeletionPort
+- HoursData
+- HoursSettings
+- LearningData
+- LearningScreenshotTest.kt
+- insuranceSnapshot
+- XlsxReader
 - AuthManagerSignOutTest.kt
-- BoiSyncWorkerTest
-- .filled
+- Household
+- AwaitFirestoreWriteTest.kt
+- LineSearchScope
+- LearningProgress
+- HomeMoneyHeroTest.kt
+- CarCompareDraft
+- ClosedMonthDocumentsTest
+- MonthRange
+- חוקי הפיתוח והארכיטקטורה (Development Rules) — 2B
 - ShellBackTest.kt
 - graphify.yml
-- .bytes
-- steps
-- roundingmode
-- Coverage
-- MonthCloseViewModelTest
-- AccountManagementScreenshotTest.kt
-- WorkDay
-- InsuranceView.kt
-- InsuranceScreenshotTest.kt
-- ExportTablesTest
+- CarScreenshotTest.kt
+- InsurancePolicy
+- ImportTextTest
+- PensionScreenshotTest.kt
 - TransactionsScreenshotTest.kt
-- categoryTrend
-- PeriodicStatus
+- steps
+- FakeDeletionPort
+- LearningViewModel
+- Coverage
+- PeriodView.kt
+- MonthCloseViewModelTest
+- XlsxWriter.kt
 - .merchantKey
-- BoiExchangeRateRepositoryTest
+- Money engine
+- ExpandOrigin.kt
+- readPaamonimPlan
+- MoneyViewModel
+- MonthPickerCell
+- Subscriptions.kt
 - ChipScreenshotTest
-- MeScreenExportTest.kt
-- .save
-- FirebaseAccountDeletionPort
-- HouseholdRepository
-- GreetingAnimationTest.kt
+- ImportScreenshotTest.kt
+- ExportShareTest.kt
+- HomeContent
 - HoursViewModel
-- InvestmentData
 - CfbReader
-- monthSummary
-- UpdateScreenshotTest.kt
+- monthLines
+- InsuranceScreenshotTest.kt
 - AppShellScreenshotTest.kt
 - MonthCloseSnapshotTest
-- ImportScreenshotTest.kt
-- NextStepCardTest.kt
+- UpdateViewModelTest
 - ContentPaddingTest.kt
-- ExternalDataTest
+- AppNavHost.kt
+- AccountManagementViewModelTest
 - FirestoreHoursRepository
-- AccountManagementContent
-- insuranceSnapshot
-- buildGoal
-- ImportFile
+- ExportTablesText.kt
+- layoutdirection
+- carCompare
+- reviewImport
+- .read
+- NextStepCardTest.kt
+- FloatingNavBarScreenshotTest.kt
 - AmountRowActionTest.kt
-- createcomposerule
 - steps
-- ExportTablesTest.kt
-- averageMonthlyExpenses
-- yearSummary
-- FirestoreLearningRepository
+- ImportCheck
+- UxRules
+- file
+- ChargingViewModelTest
+- LineSearchScreenshotTest.kt
 - LiquidSurface
-- exportSheets
-- MonthCloseFlowTest
+- compareOptions
+- MoneyOverview.kt
 - PeriodScreenshotTest.kt
+- MainActivity.kt
+- .filled
+- .error
 - PlanImportScreenshotTest.kt
 - UxRulesTest
 - with
 - DeletionStep
-- CarUi
-- InsuranceKind
-- categoryBaseline
-- InvestmentsTest
+- HoursCalculatorTest.kt
+- pensionSnapshot
+- PensionView.kt
+- UpdateScreenshotTest.kt
+- PaletteGuardTest
 - MonthTasksTest
+- PlanImportViewModelTest
 - TransactionsSearchTest
 - SubscriptionsScreenshotTest.kt
-- ActualIncome
+- monthSummary
+- MonthTaskInbox
+- CarFinancingTest
 - GoalsViewModelTest
-- MonthSummaryScreenshotTest.kt
-- UpdateFileTest.kt
-- UpdateViewModelTest
-- ShellAndViewModelGuardsTest
-- UxRules
-- ARCHITECTURE.md
+- .bytes
+- .save
+- LineSearchTest
+- CarView.kt
 - .read
+- MoneyPresentTest
+- PensionContent
 - darkqualifiers
-- lightqualifiers
-- PaletteGuardTest
-- MoneyStoriesTest
-- Graph Report - 2B  (2026-12-25)
+- TextSearchTest
+- CategoryTrendScreenshotTest.kt
+- MonthSummaryScreenshotTest.kt
 - deploy_rules
-- ExportShare.kt
-- FloatingNavBarScreenshotTest.kt
+- PaletteGuardTest.kt
+- HoursWeeksTest.kt
+- PlanLineStatus
+- PillTabsScreenshotTest.kt
 - ProfileAvatarScreenshotTest.kt
 - HomeContentScreenshotTest.kt
 - HomeMoneyScreenshotTest.kt
+- HouseholdViewModelTest
+- NowViewModelTest
 - TitheViewModelTest
-- file
-- MonthStatusHeadlineTest.kt
+- Graph Report - 2B  (2026-12-25)
 - TodayProvider
 - AccountDeletionPort
 - ForWhom
+- Theme.kt
+- yearSummary
+- compareYears
 - InsuranceViewModel
-- ProfileAvatarSemanticsTest.kt
+- box
 - NewComponentsContrastTest.kt
-- .all
-- PaamonimPlanFixtureTest
-- .view
+- AccountManagementScreenshotTest.kt
+- DayChangeTest
+- lightqualifiers
 - Phase 2: Productivity, Energy & Smart Radar (מאופיין ונעול — LOCKED SPECIFICATION)
 - .fromShekels
-- carActualYearly
-- LoadingScreensTest.kt
-- PaletteContrastTest
+- MonthTask
+- EditKind
+- ProfileAvatarSemanticsTest.kt
 - .portfolio
 - CarViewModelTest
+- PaamonimPlanFixtureTest
 - .planned
 - FloatingNavBarStructureTest.kt
+- captureR2Screen
 - env
-- .flow
-- sumMoney
-- PaamonimPlanReaderTest
-- PeriodViewModelTest
-- חוקי הפיתוח והארכיטקטורה (Development Rules) — 2B
-- rules
-- BoiStalenessPolicy
 - Feature inventory (archived)
-- AccountEventKind
-- ExportState
-- GreetingStore
-- DayError
-- Subscriptions.kt
+- AccountPhase
+- ExportTablesHours.kt
+- RowKind
+- DraftField
+- PaletteContrastTest
 - MoneyFactoriesTest
-- .waitsForDataAndOnlyShowsClosedMonth
-- .deletingExistingFundCallsRepositoryAndClosesEditor
-- SubscriptionsViewModelTest
+- .close
+- rules
+- HomeViewModel
+- LoadingScreensTest.kt
 - distribute
-- InsurancePolicy
+- StatementSource
 - InvestmentsViewModel
-- HebrewDateLineTest.kt
+- MeContentExportTest.kt
+- applicationprovider
 - הפצה ל־Play: בדיקות פנימיות
 - distribute.yml
 - with
 - e2e.yml
 - on
 - ExampleInstrumentedTest.kt
-- awaitFirestoreWrite
-- monthLeft
+- BoiExchangeRateClient
 - DesignSystemTokensTest
-- RobolectricSmokeTest.kt
-- ארכיטקטורה — 2B
-- Money engine
+- .modifiedWorkbook
+- MoneyScreenshotTest.kt
 - Stage 0 baseline
 - steps
 - e2e
-- ExportTablesHours.kt
+- AccountHousehold
+- UiState
+- BankAccountField
+- .policy
+- Step 3b: "מעשרות" (maaser and chomesh), with the One Zero portfolio
 - ForWhomTest
-- LearningRepository
 - tags
+- categoryYear
+- SkipReason
 - InsuranceField
-- DeletionCollectionsTest.kt
+- TxState
+- .policy
 - steps
-- Palette
+- .export
 - Factory
 - Factory
 - Factory
+- AppTypeNumberCompactTest
+- ExportTablesLearningTest.kt
+- EditorDirtyTest.kt
 - .gapsAreCalculatedPerSourceAndDuplicatesAreIgnored
 - 01_sign_in_money_tab.yaml
 - 02_import_same_file_twice.yaml
@@ -284,274 +297,285 @@
 - 12_story_close_month.yaml
 - 13_story_retro_and_period.yaml
 - 14_story_states_gallery.yaml
+- Factory
+- GalleryPage
+- open_month.yaml
 - run-maestro.sh
 
 ## God Nodes (most connected - your core abstractions)
-1. `Money` - 841 edges
-2. `Communities (379 total, 193 thin omitted)` - 187 edges
-3. `StoredTransaction` - 158 edges
-4. `ImportMemory` - 152 edges
+1. `Money` - 867 edges
+2. `Communities (366 total, 181 thin omitted)` - 186 edges
+3. `StoredTransaction` - 162 edges
+4. `ImportMemory` - 158 edges
 5. `MoneyData` - 141 edges
-6. `Text` - 123 edges
-7. `DefaultErrorReporter` - 115 edges
+6. `Text` - 127 edges
+7. `DefaultErrorReporter` - 118 edges
 8. `MoneyEntry` - 104 edges
-9. `MyApplicationTheme()` - 97 edges
-10. `ClosedMonth` - 88 edges
+9. `MyApplicationTheme()` - 102 edges
+10. `AppType` - 93 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `צבע` --references--> `AreaTone`  [INFERRED]
+  docs/design/PRESENTATION.md → app/src/main/java/com/menash/myself/core/designsystem/theme/AreaTone.kt
 - `Gaps found` --references--> `Money`  [INFERRED]
   docs/archive/INVENTORY-4204866.md → app/src/main/java/com/menash/myself/core/domain/model/Money.kt
 - `Rounding` --references--> `Money`  [INFERRED]
   docs/money/ENGINE.md → app/src/main/java/com/menash/myself/core/domain/model/Money.kt
 - `[Issue 4] [`external-review`] - Severity: Major (P2)` --references--> `moneyOverview()`  [INFERRED]
   docs/archive/goldfish-review-pr58.md → app/src/main/java/com/menash/myself/feature/money/MoneyOverview.kt
-- `Nits` --references--> `planVsActual()`  [INFERRED]
-  docs/archive/goldfish-review-pr58.md → app/src/main/java/com/menash/myself/feature/money/domain/Actuals.kt
-- `5. "בשביל השנה" הוא בעיקר הצגה של מה שכבר מחושב` --references--> `periodicStatus()`  [INFERRED]
-  docs/archive/concepts_brief-2026-11-07.md → app/src/main/java/com/menash/myself/feature/money/domain/Actuals.kt
+- `Storage` --references--> `categoryId()`  [INFERRED]
+  docs/money/IMPORT.md → app/src/main/java/com/menash/myself/feature/money/MonthActuals.kt
 
 ## Import Cycles
 - None detected.
 
-## Communities (366 total, 181 thin omitted)
+## Communities (385 total, 190 thin omitted)
 
-### Community 0 - "Communities (379 total, 193 thin omitted)"
+### Community 0 - "Communities (366 total, 181 thin omitted)"
 Cohesion: 0.01
-Nodes (184): Communities (379 total, 193 thin omitted), Community 0 - "Communities (368 total, 182 thin omitted)", Community 102 - "חוקי הפיתוח והארכיטקטורה (Development Rules) — 2B", Community 103 - "graphify.yml", Community 105 - "CarProfile", Community 106 - "ImportFile", Community 108 - "steps", Community 109 - "readWorkbook" (+176 more)
+Nodes (184): Communities (366 total, 181 thin omitted), Community 0 - "Communities (379 total, 193 thin omitted)", Community 102 - "AccountHousehold", Community 103 - "TextSearchTest", Community 104 - "readWorkbook", Community 107 - "BoiSyncWorkerTest", Community 109 - "ShellBackTest.kt", Community 10 - "MonthSnapshot" (+176 more)
 
-### Community 1 - "MoneyParts.kt"
+### Community 1 - "localdate"
+Cohesion: 0.04
+Nodes (21): DefaultErrorReporter, PensionFundEntry, PensionDocuments, FundKind, GEMEL, HISHTALMUT, PENSION, FundSnapshot (+13 more)
+
+### Community 2 - "MoneyEntry"
+Cohesion: 0.04
+Nodes (96): Stories, Story, CloseBalanceDraft, parseCloseBalance(), BankAccountDocuments, ChargeDocuments, InvestmentDocuments, AccountEventEntry (+88 more)
+
+### Community 3 - "MoneyParts.kt"
+Cohesion: 0.04
+Nodes (70): FloatingNavBarDefaults, averagesWindowCaption(), AveragesWindowPicker(), CategoryTrendActions, CategoryTrendContent(), Figures(), Suggestion(), TrendBars() (+62 more)
+
+### Community 4 - "materialtheme"
+Cohesion: 0.12
+Nodes (10): ChipVariant, Default, Selected, Success, Warning, TextInput(), Spacing, AppType (+2 more)
+
+### Community 5 - "Money"
 Cohesion: 0.03
-Nodes (104): Chart(), ClaudeUpdates(), Clock(), DayRow(), days(), HoursContent(), MonthPicker(), Numbers() (+96 more)
+Nodes (34): Money, carActualYearly(), PlanImpact, planImpact(), PeriodicSuggestion, suggestPeriodic(), categoryForHint(), MerchantChoice (+26 more)
 
-### Community 2 - "MoneyRepository"
+### Community 6 - "DataCard"
 Cohesion: 0.05
-Nodes (29): ErrorReporter, BaseViewModel, ErrorMapper, CategoryAssigned, DELETED, DONATION_SAVED, ExportEmpty, ExportFailed (+21 more)
+Nodes (64): AreaLabel(), arriving(), ColorKey(), DataCard(), GroupTitle(), KnowCard(), MiniColumns(), OpenMark() (+56 more)
 
-### Community 3 - "localdate"
-Cohesion: 0.07
-Nodes (3): DefaultErrorReporter, ImportIds, ImportFixtures
+### Community 7 - "Text"
+Cohesion: 0.04
+Nodes (69): PrimaryButton(), AccountManagementState, AccountConfirmationDialogs(), AccountManagementContent(), ActionGroup(), ActionRow(), ActionRows(), stepString() (+61 more)
 
-### Community 4 - "r"
-Cohesion: 0.09
-Nodes (15): SignOutConfirmDialog(), ChipVariant, Default, Selected, Success, Warning, TextInput(), Spacing (+7 more)
-
-### Community 5 - "ShareBackTest.kt"
+### Community 8 - "MoneyEngine2Test"
 Cohesion: 0.05
-Nodes (39): CarViewModel, CategoryTrendUi, CategoryTrendViewModel, TrendQuery, ChargingViewModel, GoalsViewModel, isDirty(), CloseInputs (+31 more)
+Nodes (37): ceilDiv(), Cut, Feasibility, Installments, isItPossible(), Lever, minus(), monthsLeft() (+29 more)
 
-### Community 6 - "FloatingNavBar.kt"
-Cohesion: 0.04
-Nodes (26): FloatingNavBar(), FloatingNavBarPreview(), FloatingNavItemCell(), HeroCard(), HeroCardDarkPreview(), MetricCard(), MetricValueStyle, Compact (+18 more)
-
-### Community 7 - "GreetingLine.kt"
-Cohesion: 0.04
-Nodes (18): ListRow(), QuickAddButton(), ScreenHeader(), SharedBadge(), DesignSystemGallery(), GalleryDarkPreview(), sourceLabel(), WindowBars() (+10 more)
-
-### Community 8 - "FakeTransactionRepository"
-Cohesion: 0.04
-Nodes (19): Categorise, Later, MerchantDecision, OwnTransfer, Done, ImportViewModel, Factory, PlanDone (+11 more)
-
-### Community 9 - "CarScreenshotTest.kt"
-Cohesion: 0.05
-Nodes (46): Bad, build(), Built, carCompare(), CarCompareView, CarOption, BANK_LOAN, CASH (+38 more)
-
-### Community 10 - "MonthSnapshot"
-Cohesion: 0.09
-Nodes (40): planChange(), CarCharge, savingRate(), AmountChange, AmountHistory, Asset, AssetKind, ASSET (+32 more)
-
-### Community 11 - "MoneyViewModel"
-Cohesion: 0.04
-Nodes (43): AmountScope, FROM_NOW, THIS_MONTH, DraftField, AMOUNT, BILLING_DAY, NAME, PAYMENTS (+35 more)
-
-### Community 12 - "PrimaryButton"
-Cohesion: 0.05
-Nodes (44): Chip(), ChipBody(), ChipPreviewRow(), PrimaryButton(), DayForm(), DaySheet(), HoursScreen(), WorkFields() (+36 more)
-
-### Community 13 - "padding"
-Cohesion: 0.10
-Nodes (16): EmptyState(), ErrorState(), FloatingNavBarDefaults, LoadingState(), SearchField(), sourceLabel(), InvestmentsContent(), ratioText() (+8 more)
-
-### Community 14 - "ColumnChart.kt"
-Cohesion: 0.06
-Nodes (32): ChartSeries, ChartTone, Accent, Danger, Neutral, Soft, Strong, Success (+24 more)
-
-### Community 15 - "AppContainer"
-Cohesion: 0.04
-Nodes (22): AppContainer, BoiExchangeRateClient, OEmbedVideoTitles, LearningRepository, VideoTitles, usdRateOf(), sortSharedFiles(), UpdateInbox (+14 more)
-
-### Community 16 - "BoiSyncWorkerTest.kt"
-Cohesion: 0.04
-Nodes (6): BoiExchangeRateRepository, BoiRateSource, BoiRateStore, BoiSyncWorker, ExternalDataRefreshTest, TodayProviderTest
-
-### Community 17 - "FakeMoneyRepository"
-Cohesion: 0.06
-Nodes (19): ImportPlan, applyDecisions(), ImportReview, MemoryUpdate, ImportInbox, SharedImportEffect(), ChargingViewModelTest, MoneyRepository (+11 more)
-
-### Community 18 - "MyApplicationTheme"
-Cohesion: 0.07
-Nodes (16): ExchangeRateRepository, MyApplicationTheme(), BoiRate, MeActions, MeContent(), MeGroup(), MeRow(), MeSection() (+8 more)
-
-### Community 19 - "Text"
-Cohesion: 0.06
-Nodes (40): PartnerInviteCard(), PartnerStatusBanner(), SpaceInfoRow(), SpacesInfoCard(), UserProfileCard(), HouseholdScreen(), Text, MonthPickerCell (+32 more)
-
-### Community 20 - "toTransactions"
-Cohesion: 0.06
-Nodes (45): actualIncome(), classify(), detailedBills(), has(), hasWord(), Issuer, AMEX, CAL (+37 more)
-
-### Community 21 - "MoneyChartsScreenshotTest.kt"
-Cohesion: 0.07
-Nodes (31): CategoryActual, CategoryTop, ClassBar, classBars(), FlowState, CLOSED, MISSING, SO_FAR (+23 more)
-
-### Community 22 - "PensionScreenshotTest.kt"
+### Community 9 - "MoneyRepository"
 Cohesion: 0.08
-Nodes (30): exactFee(), FundSnapshot, fundSnapshot(), liquidOn(), pensionMoney(), pensionSnapshot(), amount(), buildFund() (+22 more)
+Nodes (19): ErrorReporter, BaseViewModel, ErrorMapper, CategoryAssigned, DELETED, DONATION_SAVED, ExportEmpty, ExportFailed (+11 more)
 
-### Community 23 - "FirestoreTransactionRepository"
-Cohesion: 0.07
-Nodes (6): FirestoreTransactionRepository, ImportDocuments, NewerSchemaException, SchemaVersion, ImportDocumentsTest, SchemaVersionTest
+### Community 10 - "FloatingNavBar.kt"
+Cohesion: 0.04
+Nodes (30): Chip(), ChipBody(), ChipPreviewRow(), FloatingNavBar(), FloatingNavBarPreview(), FloatingNavItem, FloatingNavItemCell(), HeroCard() (+22 more)
 
-### Community 24 - "Category"
-Cohesion: 0.07
-Nodes (51): CategoryEntry, PeriodicBudgetEntry, categoriesToSeed(), cat(), Category, defaultCategories(), newCategory(), PeriodicBudget (+43 more)
+### Community 11 - "dp"
+Cohesion: 0.04
+Nodes (24): EmptyState(), ListRow(), QuickAddButton(), SharedBadge(), DesignSystemGallery(), GalleryDarkPreview(), LessonRow(), sourceLabel() (+16 more)
 
-### Community 25 - "FirestoreMoneyRepositoryTest.kt"
+### Community 12 - "sumMoney"
 Cohesion: 0.05
-Nodes (8): AccountDeletionPending, FirestoreErrors, DefaultHouseholdSession, HouseholdSession, load(), retry(), FirebaseAccountDeletionPortSignOutTest, FirestoreMoneyRepositoryTest
+Nodes (46): BankAccountDraft, bankAccountDraftOf(), buildBankAccount(), invalidField(), parseRate(), plainRate(), TitheEntry, TitheDocuments (+38 more)
 
-### Community 26 - "Money"
-Cohesion: 0.08
-Nodes (11): Money, PlanImpact, planImpact(), PeriodicSuggestion, suggestPeriodic(), PlanSuggestion, BankAccountTest, CarFinancingTest (+3 more)
+### Community 13 - "StoredTransaction"
+Cohesion: 0.06
+Nodes (29): MoneyData, CategoryActual, InstallmentInfo, defaultCategories(), roundUp(), actualIncome(), ImportMemory, RowStatus (+21 more)
 
-### Community 27 - "ClosedMonth"
-Cohesion: 0.10
-Nodes (31): ClosedMonthEntry, ClosedMonth, categoryPeriod(), MonthFlow, MonthRange, netWorthChange(), percentOf(), periodicAtPeriodEnd() (+23 more)
-
-### Community 28 - "planVsActual"
-Cohesion: 0.09
-Nodes (23): ImportCheck, importCheck(), InstallmentActual, learn(), MerchantMemory, Mismatch, normalizeMerchant(), Ok (+15 more)
-
-### Community 29 - "MoneyScreenshotTest.kt"
-Cohesion: 0.09
-Nodes (9): earliestMonth(), MonthCellState, CLOSED, EMPTY, IMPORTED, pickerMonths(), MonthPickerTest, MoneyScreenshotTest (+1 more)
-
-### Community 30 - "StatementSource"
-Cohesion: 0.08
-Nodes (29): HomeMoney, PlanNoHistory, MoneyOverview, moneyOverview(), MonthTaskInbox, oldestSource(), SourceFreshness, StatementSource (+21 more)
-
-### Community 31 - "MainActivity.kt"
+### Community 14 - "ClosedMonth"
 Cohesion: 0.07
-Nodes (12): toColorScheme(), withPaletteSurfaces(), ShareLessonActivity, ShareSheet(), exportCsv(), LearningScreen(), LearningSheets(), learningViewModel() (+4 more)
+Nodes (29): PeriodicStatus, BalancesAtClose, Current, Entered, hasSuspectBalances(), needsHistoricalBalances(), Unknown, MonthSnapshot (+21 more)
 
-### Community 32 - "MonthCloseFlow.kt"
-Cohesion: 0.10
-Nodes (27): CloseBalanceDraft, parseCloseBalance(), BalancesAtClose, Current, Entered, hasSuspectBalances(), needsHistoricalBalances(), Unknown (+19 more)
+### Community 15 - "MoneyChartsContent.kt"
+Cohesion: 0.06
+Nodes (46): CategoryTop, classBars(), FlowState, CLOSED, MISSING, SO_FAR, TopCategory, Empty (+38 more)
 
-### Community 33 - "Goal"
+### Community 16 - "AmountHistory"
+Cohesion: 0.08
+Nodes (23): planChange(), savingRate(), AmountChange, AmountHistory, TitheRate, CHOMESH, MAASER, NONE (+15 more)
+
+### Community 17 - "MyApplicationTheme"
+Cohesion: 0.08
+Nodes (31): MyApplicationTheme(), CarViewModel, ChargingViewModel, GoalsViewModel, ImportReview, ImportInbox, ImportViewModel, isDirty() (+23 more)
+
+### Community 18 - "LevelBar.kt"
+Cohesion: 0.04
+Nodes (9): SignOutConfirmDialog(), drawLiquid(), LevelBar(), SplitBar(), OfflineIndicator(), waterRings(), LiquidColors, Motion (+1 more)
+
+### Community 19 - "ShareBackTest.kt"
+Cohesion: 0.05
+Nodes (18): CategoryTrendUi, CategoryTrendViewModel, Factory, TrendQuery, MonthCloseUi, MonthSummaryUi, DiscardChangesDialog(), MoneyNavInputs (+10 more)
+
+### Community 20 - "FirestoreMoneyRepositoryTest.kt"
+Cohesion: 0.05
+Nodes (11): HouseholdMembershipChanged, AccountDeletionPending, accountHousehold(), FirebaseAccountDeletionPort, reauthenticateGoogle(), DefaultHouseholdSession, HouseholdSession, NewerSchemaException (+3 more)
+
+### Community 21 - "BoiRate"
+Cohesion: 0.06
+Nodes (9): ExchangeRateRepository, BoiExchangeRateRepository, BoiRate, BoiRateSource, BoiRateStore, BoiExchangeRateRepositoryTest, FakeBoiRateSource, Harness (+1 more)
+
+### Community 22 - "HouseholdContent.kt"
+Cohesion: 0.07
+Nodes (21): ScreenHeader(), SearchField(), HouseholdContent(), HouseholdUi, InviteCard(), PeopleCard(), Person(), Sees() (+13 more)
+
+### Community 23 - "Usd"
+Cohesion: 0.09
+Nodes (29): afterTaxIls(), benchmarkValue(), grossProfit(), InvestmentChomesh, investmentChomesh(), netProfit(), OpenPortfolio, openPortfolio() (+21 more)
+
+### Community 24 - "AppContainer"
+Cohesion: 0.05
+Nodes (23): AppContainer, OEmbedVideoTitles, LearningRepository, VideoTitles, usdRateOf(), ReadUpdate, readUpdate(), Ready (+15 more)
+
+### Community 25 - "PlanImport.kt"
 Cohesion: 0.11
-Nodes (31): canWe(), CanWeView, GoalAnswer, inputFor(), plannedMonth(), previewAnswer(), RateBasis, CLOSED_MONTHS (+23 more)
+Nodes (30): amountFor(), PaamonimLine, PaamonimPlan, PlanGroup, CURRENT, FIXED, INCOME, PERIODIC (+22 more)
 
-### Community 34 - "ChargingScreenshotTest.kt"
+### Community 26 - "createcomposerule"
+Cohesion: 0.06
+Nodes (5): GreetingAnimationTest, MeScreenExportTest, ImportDoneTest, MoneyPlanRowTest, MonthStatusHeadlineTest
+
+### Community 27 - ".parse"
 Cohesion: 0.09
-Nodes (22): buildCharge(), ChargeDraft, chargeDraftOf(), ChargePlace, chargePreview(), parseDecimal(), plain(), recentPlaces() (+14 more)
+Nodes (33): accountLast4(), balanceBreak(), currencyCode(), Draft, HapoalimParser, keyText(), OneZeroParser, withIds() (+25 more)
 
-### Community 35 - "StoredTransaction"
+### Community 28 - "buildMoneyMonth"
 Cohesion: 0.10
-Nodes (15): InstallmentInfo, RowStatus, COUNTED, PENDING, WAITING_FX, Source, CAL, HAPOALIM (+7 more)
+Nodes (36): canWe(), CanWeView, GoalAnswer, inputFor(), plannedMonth(), previewAnswer(), RateBasis, CLOSED_MONTHS (+28 more)
 
-### Community 36 - "MoneyPlace"
+### Community 29 - "FakeTransactionRepository"
+Cohesion: 0.07
+Nodes (8): FakeTransactionRepository, ImportViewModelTest, TransactionRepository, TransactionRepository, MoneyRepository, TransactionRepository, FailingMoneyRepository, ScreenLoadingViewModelTest
+
+### Community 30 - "FirestoreHoursRepository.kt"
+Cohesion: 0.06
+Nodes (10): FirestoreErrors, FirestoreLearningRepository, AccountAction, DELETE_ACCOUNT, DELETE_HOUSEHOLD, LEAVE, TRANSFER, choose() (+2 more)
+
+### Community 31 - "BoiSyncWorkerTest.kt"
+Cohesion: 0.07
+Nodes (5): BoiSyncWorker, BoiSyncWorkerFactory, BoiSyncWorkerTest, FakeBoiRateSource, WorkSnapshot
+
+### Community 32 - "planVsActual"
+Cohesion: 0.10
+Nodes (18): InstallmentActual, learn(), MerchantMemory, normalizeMerchant(), periodicStatus(), PlanVsActual, planVsActual(), scheduledPayment() (+10 more)
+
+### Community 33 - "ChartsGalleryScreenshotTest.kt"
 Cohesion: 0.08
+Nodes (27): ChartSeries, ChartTone, Accent, Danger, Neutral, Soft, Strong, Success (+19 more)
+
+### Community 34 - "MoneyRestoreTest.kt"
+Cohesion: 0.09
 Nodes (30): decodeMoneyHistory(), encodeMoneyHistory(), framesToReplay(), MoneyFrame, MoneyPlace, Car, Charging, Close (+22 more)
 
-### Community 37 - ".parse"
-Cohesion: 0.15
-Nodes (5): planImport(), totalCheck(), ImportMergeTest, StatementParsersTest, Community 118 - "planImport"
+### Community 35 - "ChargingContent.kt"
+Cohesion: 0.08
+Nodes (21): CountColumn, CountColumns(), MoneyFormatter, MoneyText(), cheapCharges(), PriceGroup, priceGroups(), Answer() (+13 more)
 
-### Community 38 - "NowScreenshotTest.kt"
+### Community 36 - "HoursUpdate"
+Cohesion: 0.07
+Nodes (14): HoursDocuments, HoursSource, APP, CLAUDE, HoursUpdate, Conflict, planUndo(), Restore (+6 more)
+
+### Community 37 - "suggestPlan"
 Cohesion: 0.09
-Nodes (26): BankAccountDraft, bankAccountDraftOf(), BankAccountField, BALANCE, CREDIT_LINE, CREDIT_RATE, NAME, OVERDRAFT_RATE (+18 more)
+Nodes (21): CalibrationBaseline, CategoryBaseline, categoryBaseline(), suggestPlan(), PlanCalibrationBaselineTest, PlanCalibrationSuggestionsTest, 0. הטענה החזקה ביותר נגד הכיוון כולו (לקרוא קודם), 1. לא רואים מה לחיץ (+13 more)
 
-### Community 39 - ".decode"
-Cohesion: 0.11
-Nodes (5): PensionFundEntry, MoneyDocuments, PensionDocuments, PensionFund, MoneyDocumentsTest
+### Community 38 - "MoneyCollection"
+Cohesion: 0.07
+Nodes (29): FirestoreMoneyRepository, RawDoc, MoneyCollection, ASSETS, AVERAGES_SETTINGS, BANK_ACCOUNTS, CAR, CARDS (+21 more)
 
-### Community 40 - "with"
+### Community 39 - "with"
 Cohesion: 0.05
 Nodes (45): concurrency, cancel-in-progress, group, ANDROID_HOME, record, jobs, record-goldens, unit-tests (+37 more)
 
-### Community 41 - "ExportCell"
-Cohesion: 0.17
-Nodes (40): Amount, Date, Duration, ExportCell, ExportSheet, Number, amount(), categoryCell() (+32 more)
+### Community 40 - "MeContentTest.kt"
+Cohesion: 0.10
+Nodes (10): MeActions, MeContent(), MeGroup(), MeSection(), MeState, ProfileCard(), MeScreen(), FakeExchangeRateRepository (+2 more)
 
-### Community 42 - "Sheet"
-Cohesion: 0.09
-Nodes (28): accountLast4(), balanceBreak(), currencyCode(), Draft, HapoalimParser, keyText(), OneZeroParser, withIds() (+20 more)
+### Community 41 - "FirestoreTransactionRepository"
+Cohesion: 0.11
+Nodes (3): FirestoreTransactionRepository, ImportDocuments, ImportDocumentsTest
 
-### Community 43 - "LiquidVessel.kt"
+### Community 42 - "HoursContent.kt"
+Cohesion: 0.12
+Nodes (25): HomeHoursCard(), DayHours, MonthHours, DayCell(), dayDetail(), HoursCalendar(), iconOf(), isMissing() (+17 more)
+
+### Community 43 - "ChargingScreenshotTest.kt"
+Cohesion: 0.10
+Nodes (18): buildCharge(), ChargeDraft, chargeDraftOf(), ChargePlace, chargePreview(), parseDecimal(), plain(), recentPlaces() (+10 more)
+
+### Community 44 - "MoneyDocumentsTest"
+Cohesion: 0.11
+Nodes (3): MoneyDocumentsTest, Json, MoneyFixturesTest
+
+### Community 45 - "CrashlyticsNonFatalTest.kt"
 Cohesion: 0.08
-Nodes (15): centred(), drawBubbles(), drawTexts(), LiquidVessel(), TextLayouts, waterline(), widthOf(), MoneyFormatter (+7 more)
+Nodes (4): CrashlyticsNonFatal, SanitizingUncaughtExceptionHandler, CrashlyticsNonFatalTest, SelfCause
 
-### Community 44 - "Lesson"
-Cohesion: 0.09
-Nodes (13): LearningDocuments, LearningSettings, Lesson, LessonSource, CLAUDE, INSTINCT, SELF, buildSettings() (+5 more)
+### Community 46 - "TransactionsContent.kt"
+Cohesion: 0.12
+Nodes (23): ErrorState(), LoadingState(), LineDay, linesByDay(), MonthLine, MonthLines, teachesMemory(), LineSearchResult (+15 more)
 
-### Community 45 - ".shekels"
-Cohesion: 0.13
-Nodes (21): CharityBalance, charityBalance(), Credit, Owed, percentOf(), Settled, UnsubmittedDonations, unsubmittedThisYear() (+13 more)
-
-### Community 46 - "MeScreen.kt"
+### Community 47 - "MonthCloseViewModel"
 Cohesion: 0.07
-Nodes (9): AuthSession, toAuthSession(), SignInScreen(), hourOf(), HomeScreen(), AppNavHost(), LegacyPage(), defaultShellScreens() (+1 more)
+Nodes (9): CloseQuery, MonthCloseViewModel, Factory, Error, Loading, Ready, ScreenLoad, screenLoad() (+1 more)
 
-### Community 47 - "LearningViewModel"
-Cohesion: 0.08
-Nodes (5): LearningViewModel, Factory, LessonEditor, Search, teachesMemory()
+### Community 48 - "Lesson"
+Cohesion: 0.09
+Nodes (11): LearningDocuments, LearningSettings, Lesson, LessonSource, CLAUDE, INSTINCT, SELF, LearningRepository (+3 more)
 
-### Community 48 - "HoursSettings"
-Cohesion: 0.06
-Nodes (10): Conflict, UndoPlan, HoursSettings, HoursRepository, HoursRepository, HoursRepository, HoursRepository, HoursRepository (+2 more)
+### Community 49 - "WorkDay"
+Cohesion: 0.12
+Nodes (24): dayTypeWord(), DayType, ABSENT, CHOICE, LEARNING, SICK, VACATION, WORK (+16 more)
 
-### Community 49 - "LearningWidgetTest.kt"
+### Community 50 - "TransactionRepository"
+Cohesion: 0.07
+Nodes (13): Empty, ExportState, ExportViewModel, Factory, Failed, Idle, Working, HoursRepository (+5 more)
+
+### Community 51 - "LearningWidgetTest.kt"
 Cohesion: 0.10
 Nodes (5): LearningWidgetSink, WidgetSnapshot, LearningWidgetProvider, LearningWidgetStore, LearningWidgetTest
 
-### Community 50 - "TransactionsViewModel"
-Cohesion: 0.07
-Nodes (15): LineFilter, ALL, PENDING, UNASSIGNED, Error, Loading, Ready, ScreenLoad (+7 more)
+### Community 52 - ".parse"
+Cohesion: 0.16
+Nodes (7): FileCheck, ImportPlan, planImport(), totalCheck(), ImportMergeTest, StatementParsersTest, Merge (`planImport`)
 
-### Community 51 - "make_fixtures.py"
+### Community 53 - "nowStatus"
+Cohesion: 0.12
+Nodes (21): accountRate(), creditLeftOf(), debtRate(), earned(), expectedEndOf(), monthlyCost(), NowStatus, nowStatus() (+13 more)
+
+### Community 54 - ".safeLaunch"
+Cohesion: 0.08
+Nodes (5): HouseholdViewModel, Factory, ExternalDataTest, TestViewModel, 9. Crashlytics (release only)
+
+### Community 55 - "ExportCell"
+Cohesion: 0.20
+Nodes (36): Amount, Date, Duration, ExportCell, ExportSheet, Number, amount(), categoryCell() (+28 more)
+
+### Community 56 - "NowContent.kt"
+Cohesion: 0.12
+Nodes (18): buildNowView(), NowView, BankAccountEditor, NowUi, Accounts(), Balance(), exactMoney(), Interest() (+10 more)
+
+### Community 57 - "make_fixtures.py"
 Cohesion: 0.08
 Nodes (13): methods(), source_functions(), balance_after(), bank_rows(), cal_file(), encrypted_copy(), hapoalim(), main() (+5 more)
 
-### Community 52 - "SignInFlowTest.kt"
+### Community 58 - "AuthManager.kt"
+Cohesion: 0.10
+Nodes (4): AuthManager, HouseholdRepository, Household, Table 1 — screens and features
+
+### Community 59 - "SignInFlowTest.kt"
 Cohesion: 0.09
-Nodes (12): SignInCopy, openShellRoute(), openTab(), RequireSignIn, RequireSignInEffect(), shellShowsNavBar(), TabRootBack(), BackProbe (+4 more)
+Nodes (11): SignInCopy, openShellRoute(), openTab(), RequireSignIn, RequireSignInEffect(), shellShowsNavBar(), BackProbe, Harness() (+3 more)
 
-### Community 53 - "MoneyEntry"
-Cohesion: 0.06
-Nodes (29): Stories, Story, Item, Manual, NewBudget, PlanTarget, planTarget(), BankAccountDocuments (+21 more)
+### Community 60 - "CategoryTrend.kt"
+Cohesion: 0.10
+Nodes (17): categoryTrend(), CategoryTrendView, Item, Manual, NewBudget, PlanTarget, planTarget(), TrendMonth (+9 more)
 
-### Community 54 - "CrashlyticsNonFatalTest.kt"
-Cohesion: 0.09
-Nodes (5): CrashlyticsNonFatal, SanitizingUncaughtExceptionHandler, CrashlyticsNonFatalTest, SelfCause, 9. Crashlytics (release only)
-
-### Community 55 - "HomeMoneyHeroTest.kt"
-Cohesion: 0.08
-Nodes (4): HomeViewModel, Factory, HomeMoneyHeroTest, DayChangeTest
-
-### Community 56 - "buildMoneyMonth"
-Cohesion: 0.13
-Nodes (31): cushionMonths(), isStale(), netWorth(), totalWorth(), billedAmount(), CardCharge, chargeDate(), convert() (+23 more)
-
-### Community 57 - "HouseholdRepositoryInterface"
-Cohesion: 0.09
-Nodes (11): HouseholdMappers, HouseholdRepositoryInterface, FirestoreHouseholdRepository, Household, Content, Empty, Error, Loading (+3 more)
-
-### Community 58 - "PlanFromHistoryTest"
-Cohesion: 0.09
-Nodes (20): roundUp(), planFromHistory(), spendingHistory(), SpendingMonth, PlanFromHistoryTest, Major, [R2-C2 + R2-C3] [`codebase_details`] Periodic change still reaches closed and past months; the closed-year check ignores renewal and empty months (re-opens round 1, issue 1), [R2-C4] [`codebase_details`] History plan turns a yearly fixed expense into a monthly one ×12 (+12 more)
-
-### Community 59 - "firestore.test.js"
+### Community 61 - "firestore.test.js"
 Cohesion: 0.06
 Nodes (24): assert, [emulatorHost, emulatorPortStr], emulatorPort, ENUM, firebase, FIXTURES_DIR, fs, {
   initializeTestEnvironment,
@@ -559,293 +583,289 @@ Nodes (24): assert, [emulatorHost, emulatorPortStr], emulatorPort, ENUM, firebas
   assertSucceeds,
 } (+16 more)
 
-### Community 61 - "LearningScreenshotTest.kt"
-Cohesion: 0.13
-Nodes (15): DayProgress, LearningSettingsEditor, LearningUi, IfThenLine(), LearningActions, LearningContent(), library(), Note() (+7 more)
+### Community 62 - "HoursScreenshotTest.kt"
+Cohesion: 0.11
+Nodes (18): DayError, CHANGED, EMPTY, LENGTH, OPEN, ORDER, OVERLAP, TIME (+10 more)
 
-### Community 62 - "ImportMemory"
-Cohesion: 0.17
-Nodes (6): ImportMemory, reviewImport(), choiceFor(), monthLines(), ImportSessionTest, MonthLinesTest
+### Community 63 - "TransactionsViewModel"
+Cohesion: 0.08
+Nodes (10): LineFilter, ALL, PENDING, UNASSIGNED, TransactionsQuery, TransactionsViewModel, Factory, OpenAreaFromInbox() (+2 more)
 
-### Community 63 - "compareOptions"
+### Community 64 - "FixedClock.kt"
+Cohesion: 0.11
+Nodes (10): hebrewDateLine(), HebrewDateLineTest, HomeNoFakeNumberTest, dateLineText(), greetingText(), HomeContentAtFixedClock(), r2HomeShell(), r2NavBar() (+2 more)
+
+### Community 65 - "HouseholdScreenshotTest.kt"
+Cohesion: 0.11
+Nodes (15): HouseholdPeople, householdPeople(), InviteStatus, FAILED, IDLE, SENDING, SENT, isInviteEmail() (+7 more)
+
+### Community 66 - "closeChecks"
+Cohesion: 0.15
+Nodes (12): canClose(), CloseCheck, CloseCheckKind, MISSING_SOURCE, MONTH_NOT_OVER, PENDING, STALE_BALANCE, UNASSIGNED (+4 more)
+
+### Community 67 - "toTransactions"
 Cohesion: 0.14
-Nodes (24): carMoney(), CarProfile, decimal(), Electric, Energy, energyYearly(), Fuel, Known (+16 more)
+Nodes (19): classify(), detailedBills(), has(), hasWord(), Issuer, AMEX, CAL, DINERS (+11 more)
 
-### Community 64 - "TitheScreenshotTest.kt"
-Cohesion: 0.13
-Nodes (10): DonationDraft, DonationEditor, TitheUi, Rtl(), TitheScreenshotTest, Behaviour, Golden changes, Step 3b: "מעשרות" (maaser and chomesh), with the One Zero portfolio (+2 more)
+### Community 68 - "ImportFile"
+Cohesion: 0.10
+Nodes (7): ImportFile, readImportFile(), readImportFiles(), sharedFileUris(), ImportFilesTest, ImportShareTest, toImportFiles()
 
-### Community 65 - "HomeChromeTest.kt"
+### Community 69 - "MonthCloseScreenshotTest.kt"
+Cohesion: 0.10
+Nodes (18): MonthCloseScreenshotTest, Rtl(), Blocker, Major, Nits, [R2-C4] [`codebase_details`] History plan turns a yearly fixed expense into a monthly one ×12, [R2-C5] [`codebase_details`] Case-only or sub-category name matches create a second item, [R2-C6] [`codebase_details`] Confirm writes the snapshot taken when the review opened (+10 more)
+
+### Community 70 - "HomeChromeTest.kt"
 Cohesion: 0.10
 Nodes (9): GreetingLineTest, HomeChromeTest, collectDescriptions(), collectHeadings(), collectTestTags(), containsBounds(), hasNumeralDigit(), isHeading() (+1 more)
 
-### Community 66 - "HoursCalculator"
-Cohesion: 0.19
-Nodes (4): DayHours, HoursCalculator, MonthHours, HoursCalculatorTest
-
-### Community 67 - "Usd"
-Cohesion: 0.14
-Nodes (23): afterTaxIls(), benchmarkValue(), grossProfit(), InvestmentChomesh, netProfit(), OpenPortfolio, openPortfolio(), OpenPosition (+15 more)
-
-### Community 68 - "amountFor"
-Cohesion: 0.18
-Nodes (8): amountFor(), groupOf(), monthOf(), number(), PaamonimPlan, readPaamonimPlan(), text(), PlanImportTest
-
-### Community 69 - "nowStatus"
-Cohesion: 0.17
-Nodes (14): accountRate(), creditLeftOf(), debtRate(), earned(), expectedEndOf(), monthlyCost(), nowStatus(), overdraftOf() (+6 more)
-
-### Community 70 - "ImportFilesTest.kt"
-Cohesion: 0.10
-Nodes (5): readImportFile(), readImportFiles(), sharedFileUris(), ImportFilesTest, ImportShareTest
-
-### Community 71 - "LineSearchScope"
-Cohesion: 0.13
-Nodes (13): MonthLines, LineSearchResult, LineSearchScope, matching(), searchBounds(), searchLines(), SearchPeriod, ALL (+5 more)
-
-### Community 72 - "buildLesson"
+### Community 71 - "buildLesson"
 Cohesion: 0.13
 Nodes (14): SharedLink, YouTubeLink, buildLesson(), draftOf(), Invalid, LessonDraft, LessonError, FUTURE (+6 more)
 
-### Community 73 - "suggestPlan"
-Cohesion: 0.12
-Nodes (17): suggestPlan(), PlanCalibrationSuggestionsTest, 0. הטענה החזקה ביותר נגד הכיוון כולו (לקרוא קודם), 1. לא רואים מה לחיץ, 2. מסך הבית מראה תוצאה, לא הוראה, והוא גם לא יודע הרבה, 3. עמוד הכסף מערבב מצב, משימות וכלים, 4. הכנסת הנתונים: התשתית קרובה יותר ממה שנראה, 5. "בשביל השנה" הוא בעיקר הצגה של מה שכבר מחושב (+9 more)
+### Community 72 - "E2eActivity.kt"
+Cohesion: 0.08
+Nodes (11): E2eActivity, FirestoreManager, CI (`.github/workflows/e2e.yml`), איך זה בנוי, בדיקות קצה לקצה (E2E) — Maestro, הגנות, הרצה מקומית, סיפורים בדיוניים (+3 more)
 
-### Community 74 - "XlsxReader"
-Cohesion: 0.11
-Nodes (6): checkRowCount(), XlsxReader, DefaultHandler, DefaultHandler, DefaultHandler, DefaultHandler
-
-### Community 75 - "MoneyDestination"
+### Community 73 - "MoneyDestination"
 Cohesion: 0.08
 Nodes (23): Car, Charging, Close, Goals, Import, Insurance, Investments, MoneyDestination (+15 more)
 
-### Community 76 - "FixedClock.kt"
+### Community 74 - "HomeGreeting.kt"
 Cohesion: 0.13
-Nodes (12): FloatingNavItem, combinedGreeting(), greetingFor(), hebrewDateLine(), HomeNoFakeNumberTest, dateLineText(), greetingText(), HomeContentAtFixedClock() (+4 more)
+Nodes (18): GreetingDecision, rememberGreetingDecision(), rememberVisitGreeting(), greetingLeafFraction(), greetingUnderlineFraction(), combinedGreeting(), firstNameOf(), greetingFor() (+10 more)
 
-### Community 77 - "HoursScreenshotTest.kt"
-Cohesion: 0.15
-Nodes (10): typedMinutes(), ClaudeUpdate, HoursUi, buildSettings(), parseHours(), SettingsDraft, settingsDraftOf(), SettingsEditor (+2 more)
-
-### Community 78 - "E2eActivity.kt"
-Cohesion: 0.09
-Nodes (11): E2eActivity, FirestoreManager, CI (`.github/workflows/e2e.yml`), איך זה בנוי, בדיקות קצה לקצה (E2E) — Maestro, הגנות, הרצה מקומית, סיפורים בדיוניים (+3 more)
-
-### Community 79 - "DayType"
-Cohesion: 0.09
-Nodes (20): CalendarDay, CalendarKind, CHOICE_DAY, CHOL_HAMOED, COLLECTIVE_VACATION, FAST, HOLIDAY_EVE, INFO (+12 more)
-
-### Community 80 - "MoneyDoc"
-Cohesion: 0.11
-Nodes (12): ChargeDocuments, MoneyDoc, plain(), ReadUpdate, readUpdate(), Ready, rows(), text() (+4 more)
-
-### Community 82 - "GreetingVisitStoreTest.kt"
-Cohesion: 0.14
-Nodes (5): HomeContent(), HomePreview(), HomeUiState, MoneyVessel(), GreetingVisitStoreTest
-
-### Community 83 - "MoneyCollection"
-Cohesion: 0.07
-Nodes (27): MoneyCollection, ASSETS, AVERAGES_SETTINGS, BANK_ACCOUNTS, CAR, CARDS, CATEGORIES, CHARGES (+19 more)
-
-### Community 84 - "GoalsScreenshotTest.kt"
-Cohesion: 0.15
-Nodes (5): GoalsUi, GoalsActions, GoalsScreen(), GoalsScreenshotTest, Rtl()
-
-### Community 86 - "MoneyData"
+### Community 76 - "TitheScreenshotTest.kt"
 Cohesion: 0.16
-Nodes (3): FirestoreMoneyRepository, RawDoc, MoneyData
+Nodes (6): DonationDraft, DonationEditor, TitheSheets, TitheUi, Rtl(), TitheScreenshotTest
 
-### Community 87 - "HomeGreeting.kt"
-Cohesion: 0.13
-Nodes (16): GreetingDecision, rememberGreetingDecision(), rememberVisitGreeting(), greetingLeafFraction(), greetingUnderlineFraction(), firstNameOf(), greetingLine(), greetingName() (+8 more)
+### Community 77 - "ExternalDataRefreshTest.kt"
+Cohesion: 0.10
+Nodes (3): BoiStalenessPolicy, ExternalDataRefreshTest, TodayProviderTest
 
-### Community 88 - "HoursData"
-Cohesion: 0.16
+### Community 78 - "InsuranceKind"
+Cohesion: 0.08
+Nodes (18): InsuranceKind, CAR_COMPREHENSIVE, CAR_MANDATORY, CRITICAL_ILLNESS, DENTAL, DISABILITY, HEALTH, HOME_CONTENTS (+10 more)
+
+### Community 80 - "CarProfile"
+Cohesion: 0.17
+Nodes (18): carMoney(), CarProfile, decimal(), Electric, Energy, energyYearly(), Fuel, Known (+10 more)
+
+### Community 85 - "readWorkbook"
+Cohesion: 0.25
+Nodes (6): writeXlsx(), zipParts(), readWorkbook(), startsWith(), Workbook, XlsxWriterTest
+
+### Community 86 - "HoursData"
+Cohesion: 0.17
 Nodes (3): HoursData, FakeHoursRepository, HoursViewModelTest
 
-### Community 89 - "Punch"
-Cohesion: 0.19
-Nodes (15): Punch, Ask, buildDay(), ClockStep, clockStep(), DayDraft, dayDraftOf(), DayResult (+7 more)
+### Community 87 - "HoursSettings"
+Cohesion: 0.15
+Nodes (11): HoursSettings, typedMinutes(), buildSettings(), parseHours(), SettingsDraft, settingsDraftOf(), SettingsEditor, SettingsForm() (+3 more)
 
-### Community 90 - "Trade"
-Cohesion: 0.16
-Nodes (17): InvestmentDocuments, AccountEventEntry, CashFlowEntry, ChomeshPaymentEntry, InvestmentQuoteEntry, TradeEntry, AccountEvent, CashFlow (+9 more)
-
-### Community 91 - "Donation"
-Cohesion: 0.14
-Nodes (13): DonationEntry, TitheEntry, TitheDocuments, Donation, TitheSettings, amountText(), buildDonation(), buildSettings() (+5 more)
-
-### Community 92 - "captureR2Screen"
-Cohesion: 0.12
-Nodes (7): CategoryTrendScreenshotTest, Rtl(), captureR2FullWidth(), captureR2Screen(), captureR2Wrap(), captureTagged(), ProvideR2FontScale()
-
-### Community 93 - "LearningData"
+### Community 88 - "LearningData"
 Cohesion: 0.22
 Nodes (3): LearningData, FakeLearningRepository, LearningViewModelTest
 
-### Community 95 - "XlsxWriter.kt"
-Cohesion: 0.16
-Nodes (21): allowedXml(), amountDisplay(), baseSheetName(), cellRef(), cellWidth(), cellXml(), contentTypes(), displayWidth() (+13 more)
+### Community 89 - "LearningScreenshotTest.kt"
+Cohesion: 0.17
+Nodes (8): buildSettings(), LearningSettingsDraft, LearningSettingsEditor, settingsDraftOf(), LearningUi, LearningSettingsForm(), LearningSettingsSheet(), LearningScreenshotTest
+
+### Community 90 - "insuranceSnapshot"
+Cohesion: 0.23
+Nodes (10): coverageOverlaps(), InsuranceSnapshot, insuranceSnapshot(), KindCost, kindCosts(), Overlap, PersonCost, personCosts() (+2 more)
+
+### Community 91 - "XlsxReader"
+Cohesion: 0.13
+Nodes (6): checkRowCount(), XlsxReader, DefaultHandler, DefaultHandler, DefaultHandler, DefaultHandler
+
+### Community 93 - "Household"
+Cohesion: 0.14
+Nodes (4): HouseholdMappers, HouseholdRepositoryInterface, FirestoreHouseholdRepository, Household
+
+### Community 94 - "AwaitFirestoreWriteTest.kt"
+Cohesion: 0.10
+Nodes (9): awaitFirestoreWrite(), AwaitFirestoreWriteTest, LayerBoundariesTest, CI, ארכיטקטורה — 2B, בדיקות, הלשוניות והניווט, זרימת נתונים (+1 more)
+
+### Community 95 - "LineSearchScope"
+Cohesion: 0.15
+Nodes (15): search(), SearchAmount, SearchQuery, SearchTerm, TextSearch, LineSearchScope, matching(), searchBounds() (+7 more)
 
 ### Community 96 - "LearningProgress"
 Cohesion: 0.14
 Nodes (6): LearningCsv, LearningProgress, TopicCount, LearningCsvTest, LearningProgressTest, lesson()
 
-### Community 97 - "ImportText.kt"
-Cohesion: 0.15
-Nodes (12): AmountCell, amountOf(), Bad, Blank, cleanText(), dateOf(), fixReversedHebrew(), installmentOf() (+4 more)
+### Community 98 - "CarCompareDraft"
+Cohesion: 0.20
+Nodes (6): CarCompareDraft, CarPlan, CarDocuments, CarEntry, CarViewTest, SettingsDocumentsTest
 
-### Community 98 - ".read"
-Cohesion: 0.19
-Nodes (4): Record, StringCursor, XlsReader, XlsReaderEdgeTest
-
-### Community 99 - "MonthStatus"
-Cohesion: 0.15
-Nodes (12): Closed, MonthStatus, monthStatus(), NoCurrentBudget, Open, PlanOnly, UsageLevel, usageLevel() (+4 more)
-
-### Community 102 - "AccountHousehold"
-Cohesion: 0.12
-Nodes (3): AccountHousehold, shouldRecoverHousehold(), AccountManagementViewModelTest
-
-### Community 103 - "TextSearchTest"
-Cohesion: 0.19
-Nodes (6): search(), SearchAmount, SearchQuery, SearchTerm, TextSearch, TextSearchTest
-
-### Community 104 - "readWorkbook"
+### Community 100 - "MonthRange"
 Cohesion: 0.27
-Nodes (5): writeXlsx(), zipParts(), readWorkbook(), startsWith(), XlsxWriterTest
+Nodes (11): categoryPeriod(), MonthFlow, MonthRange, netWorthChange(), percentOf(), periodicAtPeriodEnd(), PeriodSummary, periodSummary() (+3 more)
 
-### Community 107 - "BoiSyncWorkerTest"
-Cohesion: 0.15
-Nodes (4): BoiSyncWorkerFactory, BoiSyncWorkerTest, FakeBoiRateSource, WorkSnapshot
+### Community 101 - "חוקי הפיתוח והארכיטקטורה (Development Rules) — 2B"
+Cohesion: 0.09
+Nodes (13): ShellAndViewModelGuardsTest, BaseViewModel, 10. איך בונים (Builders and branches), 11. Account and household deletion (task 13), 1. כללי יסוד, 3. איכות קוד וחישובים, 4. מודל משק הבית והמרחבים (Space Model), 5. ממשק משתמש ומערכת עיצוב (Design System & Cognitive Load) (+5 more)
 
-### Community 109 - "ShellBackTest.kt"
+### Community 102 - "ShellBackTest.kt"
 Cohesion: 0.14
 Nodes (4): BackHarness(), OnBackPressedCallback, MonthHolder, ShellBackTest
 
-### Community 110 - "graphify.yml"
+### Community 103 - "graphify.yml"
 Cohesion: 0.08
 Nodes (24): concurrency, cancel-in-progress, group, runs-on, steps, timeout-minutes, jobs, graph (+16 more)
 
-### Community 111 - ".bytes"
-Cohesion: 0.16
-Nodes (9): FileSummary, parseStatement(), FileProblem, CORRUPT, ENCRYPTED, NO_TRANSACTIONS, TOO_LARGE, UNKNOWN_FORMAT (+1 more)
+### Community 104 - "CarScreenshotTest.kt"
+Cohesion: 0.18
+Nodes (6): CarSheet, CarUi, Categories, Compare, CarScreenshotTest, Rtl()
 
-### Community 112 - "steps"
+### Community 105 - "InsurancePolicy"
+Cohesion: 0.20
+Nodes (12): InsurancePolicy, buildPolicy(), InsuranceDraft, insuranceDraftOf(), InsuranceResult, InsuranceView, insuranceView(), insuredNames() (+4 more)
+
+### Community 106 - "ImportTextTest"
+Cohesion: 0.13
+Nodes (10): installmentOf(), ImportTextTest, Classification (`classify`, computed on read, never stored), Closed sources and historical coverage, Flow, Ids: the rule that prevents duplicates, Importing bank and card files (IMPORT-1, part 1a), Not verified yet (+2 more)
+
+### Community 107 - "PensionScreenshotTest.kt"
+Cohesion: 0.23
+Nodes (7): FundRow, PensionView, pensionView(), FundEditor, PensionUi, PensionScreenshotTest, Rtl()
+
+### Community 109 - "steps"
 Cohesion: 0.08
 Nodes (23): runs-on, steps, FIREBASE_SERVICE_ACCOUNT, HOUSEHOLD, default, description, required, household (+15 more)
 
-### Community 113 - "roundingmode"
-Cohesion: 0.13
-Nodes (12): SuggestionStatus, NO_PLAN, NOT_ENOUGH_DATA, OK, OVER_PLANNED, UNDER_PLANNED, UNUSED, CategoryYearComparison (+4 more)
+### Community 111 - "LearningViewModel"
+Cohesion: 0.15
+Nodes (4): LearningViewModel, Factory, LessonEditor, Search
 
-### Community 114 - "Coverage"
+### Community 112 - "Coverage"
 Cohesion: 0.09
 Nodes (22): Coverage, ALTERNATIVE_MEDICINE, CAR_DAMAGE, CAR_THIRD_PARTY, CRITICAL_ILLNESS, DEATH, DENTAL, DISABILITY (+14 more)
 
-### Community 116 - "AccountManagementScreenshotTest.kt"
-Cohesion: 0.13
-Nodes (11): AccountPhase, COMPLETE, CONFIRM, DELETED, FAILED, LOADING, READY, RUNNING (+3 more)
-
-### Community 117 - "WorkDay"
-Cohesion: 0.25
-Nodes (6): HoursDocuments, HoursUpdate, planUndo(), Restore, WorkDay, HoursDocumentsTest
-
-### Community 118 - "InsuranceView.kt"
+### Community 113 - "PeriodView.kt"
 Cohesion: 0.18
-Nodes (9): buildPolicy(), InsuranceDraft, insuranceDraftOf(), InsuranceResult, insuredNames(), Invalid, Ok, parseInsuranceDate() (+1 more)
+Nodes (13): defaultPreset(), PeriodCategoryRow, PeriodPreset, LAST_3, LAST_6, LAST_YEAR, THIS_YEAR, periodRange() (+5 more)
 
-### Community 119 - "InsuranceScreenshotTest.kt"
-Cohesion: 0.23
-Nodes (6): InsuranceView, insuranceView(), InsuranceEditor, InsuranceUi, InsuranceScreenshotTest, Rtl()
+### Community 115 - "XlsxWriter.kt"
+Cohesion: 0.20
+Nodes (21): allowedXml(), amountDisplay(), baseSheetName(), cellRef(), cellWidth(), cellXml(), contentTypes(), displayWidth() (+13 more)
 
-### Community 122 - "categoryTrend"
-Cohesion: 0.19
-Nodes (4): categoryTrend(), CategoryTrendView, TrendMonth, CategoryTrendTest
-
-### Community 123 - "PeriodicStatus"
-Cohesion: 0.23
-Nodes (4): PeriodicStatus, periodicAtYearEnd(), MonthCloseRenewalTest, YearSummaryWorthTest
-
-### Community 125 - "BoiExchangeRateRepositoryTest"
-Cohesion: 0.18
-Nodes (4): BoiExchangeRateRepositoryTest, FakeBoiRateSource, Harness, InMemoryPreferencesDataStore
-
-### Community 128 - ".save"
-Cohesion: 0.14
-Nodes (5): MoneyWriteSafetyTest, MoneyRepository, MoneyRepository, MoneyRepository, MoneyRepository
-
-### Community 129 - "FirebaseAccountDeletionPort"
+### Community 117 - "Money engine"
 Cohesion: 0.15
-Nodes (4): HouseholdMembershipChanged, accountHousehold(), FirebaseAccountDeletionPort, reauthenticateGoogle()
+Nodes (11): הוראות לסוכנים, מפת הקוד (Graphify), Car charging, Money engine, Not included / Noticed, not changed, Now (`nowStatus`), Pension snapshot (CODEX-6), Plan calibration (+3 more)
 
-### Community 130 - "HouseholdRepository"
-Cohesion: 0.19
-Nodes (3): HouseholdRepository, Household, Table 1 — screens and features
+### Community 118 - "ExpandOrigin.kt"
+Cohesion: 0.13
+Nodes (11): CardPlace, expandingClick(), ExpandOrigin, placedIn(), איזו תמונה למה, אייקון במקום מילה, העיקרון, הצגת הנתונים (+3 more)
 
-### Community 131 - "GreetingAnimationTest.kt"
+### Community 119 - "readPaamonimPlan"
 Cohesion: 0.17
-Nodes (4): GreetingLine(), GreetingReserve(), leafShape(), GreetingAnimationTest
+Nodes (7): groupOf(), monthOf(), number(), readPaamonimPlan(), text(), readPlanOrNull(), PaamonimPlanReaderTest
 
-### Community 132 - "HoursViewModel"
-Cohesion: 0.16
-Nodes (3): DayEditor, HoursViewModel, Factory
+### Community 120 - "MoneyViewModel"
+Cohesion: 0.13
+Nodes (4): EditorState, MoneyScreenState, MoneyViewModel, MoneyEditorHost()
 
-### Community 133 - "InvestmentData"
-Cohesion: 0.21
-Nodes (5): InvestmentData, buildInvestmentsView(), investmentsWorth(), InvestmentsViewTest, InvestmentsScreenshotTest
+### Community 121 - "MonthPickerCell"
+Cohesion: 0.15
+Nodes (8): earliestMonth(), MonthCellState, CLOSED, EMPTY, IMPORTED, MonthPickerCell, pickerMonths(), MonthPickerTest
 
-### Community 134 - "CfbReader"
+### Community 122 - "Subscriptions.kt"
+Cohesion: 0.22
+Nodes (8): LastCharge, lastCharge(), nextRenewal(), SubscriptionRow, SubscriptionsView, subscriptionsView(), UnlistedCharge, SubscriptionsTest
+
+### Community 125 - "ExportShareTest.kt"
+Cohesion: 0.18
+Nodes (5): openExportShare(), shareExport(), writeExportFile(), writeExportWorkbook(), ExportShareTest
+
+### Community 126 - "HomeContent"
+Cohesion: 0.14
+Nodes (7): GreetingLine(), GreetingReserve(), leafShape(), HomeContent(), HomePreview(), hourOf(), HomeScreen()
+
+### Community 128 - "CfbReader"
 Cohesion: 0.24
 Nodes (3): CfbReader, Entry, ImportException
 
-### Community 135 - "monthSummary"
-Cohesion: 0.28
-Nodes (9): left(), monthSummary(), MonthSummaryView, percent(), SummaryClassRow, SummaryOverrun, SummaryPeriodic, SummarySuggestion (+1 more)
-
-### Community 136 - "UpdateScreenshotTest.kt"
+### Community 129 - "monthLines"
 Cohesion: 0.25
-Nodes (7): Changes, changes(), InvestmentChanges, planUpdate(), UpdatePlan, UpdateUi, UpdateScreenshotTest
+Nodes (5): choiceFor(), monthLines(), Done, PlanDone, MonthLinesTest
 
-### Community 137 - "AppShellScreenshotTest.kt"
+### Community 130 - "InsuranceScreenshotTest.kt"
+Cohesion: 0.25
+Nodes (4): InsuranceEditor, InsuranceUi, InsuranceScreenshotTest, Rtl()
+
+### Community 131 - "AppShellScreenshotTest.kt"
 Cohesion: 0.18
 Nodes (6): AppShell(), AppShellContent(), AppShellState, ShellErrorBanner(), AppShellHomeAtFixedClock(), AppShellScreenshotTest
 
-### Community 141 - "ContentPaddingTest.kt"
+### Community 134 - "ContentPaddingTest.kt"
 Cohesion: 0.17
 Nodes (4): clearInsetListener(), ContentPaddingTest, InjectNavigationInset(), PaddingReadout()
 
-### Community 144 - "AccountManagementContent"
-Cohesion: 0.15
-Nodes (15): AccountAction, DELETE_ACCOUNT, DELETE_HOUSEHOLD, LEAVE, TRANSFER, AccountManagementState, choose(), AccountConfirmationDialogs() (+7 more)
+### Community 135 - "AppNavHost.kt"
+Cohesion: 0.16
+Nodes (7): AuthSession, toAuthSession(), SignInScreen(), HouseholdScreen(), AppNavHost(), defaultShellScreens(), ShellScreens
 
-### Community 145 - "insuranceSnapshot"
-Cohesion: 0.33
-Nodes (3): insuranceSnapshot(), InsuranceSnapshotTest, Community 232 - "InsuranceSnapshot"
+### Community 138 - "ExportTablesText.kt"
+Cohesion: 0.11
+Nodes (18): accountEventKindWord(), assetKindWord(), currencyCode(), frequencyWord(), fundKindWord(), lessonSourceWord(), lineStateWord(), sourceWord() (+10 more)
 
-### Community 146 - "buildGoal"
-Cohesion: 0.22
-Nodes (12): buildGoal(), GoalDraft, goalDraftOf(), GoalField, AMOUNT, NAME, GoalResult, Invalid (+4 more)
+### Community 139 - "layoutdirection"
+Cohesion: 0.19
+Nodes (8): ShareLessonActivity, ShareSheet(), exportCsv(), LearningScreen(), LearningSheets(), learningViewModel(), LessonSheet(), openVideo()
 
-### Community 150 - "steps"
+### Community 140 - "carCompare"
+Cohesion: 0.19
+Nodes (17): Bad, build(), Built, carCompare(), CarCompareView, CarOption, BANK_LOAN, CASH (+9 more)
+
+### Community 141 - "reviewImport"
+Cohesion: 0.23
+Nodes (9): applyDecisions(), Categorise, Later, MemoryUpdate, MerchantDecision, OwnTransfer, reviewImport(), Review (+1 more)
+
+### Community 142 - ".read"
+Cohesion: 0.27
+Nodes (3): Record, StringCursor, XlsReader
+
+### Community 143 - "NextStepCardTest.kt"
+Cohesion: 0.24
+Nodes (3): NextStepCard(), NextStepCardTest, Rtl()
+
+### Community 144 - "FloatingNavBarScreenshotTest.kt"
+Cohesion: 0.20
+Nodes (3): ShellRoute, ShellTab, FloatingNavBarScreenshotTest
+
+### Community 146 - "steps"
 Cohesion: 0.11
 Nodes (18): runs-on, steps, FIREBASE_SERVICE_ACCOUNT, jobs, deploy-rules, name, on, workflow_call (+10 more)
 
-### Community 151 - "ExportTablesTest.kt"
+### Community 147 - "ImportCheck"
 Cohesion: 0.12
-Nodes (10): assetKindWord(), fundKindWord(), lessonSourceWord(), sourceWord(), tradeKindWord(), yesNo(), FundKind, GEMEL (+2 more)
+Nodes (17): ImportCheck, importCheck(), Mismatch, Ok, PaymentMethod, CASH, CHECK, CREDIT_CARD (+9 more)
 
-### Community 152 - "averageMonthlyExpenses"
-Cohesion: 0.30
-Nodes (4): averageMonthlyExpenses(), monthlySaving(), upsert(), MonthCloseHistoryTest
+### Community 148 - "UxRules"
+Cohesion: 0.22
+Nodes (4): FixedClock, Finding, UxRules, Community 160 - "UxRulesTest"
 
-### Community 153 - "yearSummary"
-Cohesion: 0.23
-Nodes (7): subtractMoney(), yearCloses(), YearSummary, yearSummary(), NetWorthChange, netWorthChange(), YearSummaryTest
+### Community 149 - "file"
+Cohesion: 0.14
+Nodes (4): DeletionCollectionsTest, TodayGuardTest, PackageMatchesDirectoryTest, StructureGuardTest
 
-### Community 155 - "LiquidSurface"
+### Community 152 - "LiquidSurface"
 Cohesion: 0.23
 Nodes (3): Drop, LiquidSurface, LiquidSurfaceTest
+
+### Community 153 - "compareOptions"
+Cohesion: 0.26
+Nodes (13): NotComparable, NotComparableReason, LEASE_SHORTER_THAN_HORIZON, MISSING_ANNUAL_DISTANCE, Option, OptionComparison, OptionCost, compareOptions() (+5 more)
+
+### Community 154 - "MoneyOverview.kt"
+Cohesion: 0.28
+Nodes (5): MoneyOverview, moneyOverview(), oldestSource(), SourceFreshness, MoneyOverviewTest
+
+### Community 155 - "PeriodScreenshotTest.kt"
+Cohesion: 0.24
+Nodes (4): PeriodUi, PeriodActions, PeriodScreenshotTest, Rtl()
 
 ### Community 160 - "UxRulesTest"
 Cohesion: 0.15
@@ -859,225 +879,261 @@ Nodes (17): with, api-level, arch, cores, disable-animations, disk-size, distrib
 Cohesion: 0.14
 Nodes (14): DeletionCollections, DeletionFailure, DeletionStep, AUTH_ACCOUNT, HOUSEHOLD, HOUSEHOLD_DATA, HOUSEHOLD_DOCUMENT, INVITES (+6 more)
 
-### Community 163 - "CarUi"
-Cohesion: 0.24
-Nodes (11): CarUi, CarActions, CarContent(), carOptionLabel(), Compare(), Current(), CarCategoriesForm(), CarCompareForm() (+3 more)
-
-### Community 164 - "InsuranceKind"
-Cohesion: 0.12
-Nodes (15): InsuranceKind, CAR_COMPREHENSIVE, CAR_MANDATORY, CRITICAL_ILLNESS, DENTAL, DISABILITY, HEALTH, HOME_CONTENTS (+7 more)
-
-### Community 165 - "categoryBaseline"
-Cohesion: 0.33
-Nodes (4): CalibrationBaseline, CategoryBaseline, categoryBaseline(), PlanCalibrationBaselineTest
-
-### Community 170 - "ActualIncome"
-Cohesion: 0.30
-Nodes (6): ActualIncome, ImportedIncome, importedIncome(), incomeSourceOf(), isIncomeLine(), IncomeLinksTest
-
-### Community 175 - "ShellAndViewModelGuardsTest"
+### Community 163 - "HoursCalculatorTest.kt"
 Cohesion: 0.17
-Nodes (3): ShellAndViewModelGuardsTest, BaseViewModel, 5. ממשק משתמש ומערכת עיצוב (Design System & Cognitive Load)
+Nodes (12): CalendarDay, CalendarKind, CHOICE_DAY, CHOL_HAMOED, COLLECTIVE_VACATION, FAST, HOLIDAY_EVE, INFO (+4 more)
 
-### Community 176 - "UxRules"
-Cohesion: 0.29
-Nodes (3): FixedClock, Finding, UxRules
+### Community 164 - "pensionSnapshot"
+Cohesion: 0.36
+Nodes (6): exactFee(), fundSnapshot(), liquidOn(), pensionMoney(), pensionSnapshot(), PensionTest
 
-### Community 177 - "ARCHITECTURE.md"
-Cohesion: 0.26
-Nodes (3): הוראות לסוכנים, מפת הקוד (Graphify), Docs
+### Community 165 - "PensionView.kt"
+Cohesion: 0.19
+Nodes (15): amount(), buildFund(), fee(), FundDraft, fundDraftOf(), FundField, DEPOSITS, FEE_BALANCE (+7 more)
 
-### Community 183 - "Graph Report - 2B  (2026-12-25)"
-Cohesion: 0.14
-Nodes (12): Community Hubs (Navigation), Corpus Check, Graph Freshness, Graph Report - 2B  (2026-12-25), Import Cycles, Knowledge Gaps, Summary, Surprising Connections (you probably didn't know these) (+4 more)
+### Community 166 - "UpdateScreenshotTest.kt"
+Cohesion: 0.30
+Nodes (4): Changes, UpdatePlan, UpdateUi, UpdateScreenshotTest
 
-### Community 184 - "deploy_rules"
+### Community 172 - "monthSummary"
+Cohesion: 0.30
+Nodes (11): subtractMoney(), NetWorthChange, netWorthChange(), left(), monthSummary(), MonthSummaryView, percent(), SummaryClassRow (+3 more)
+
+### Community 173 - "MonthTaskInbox"
+Cohesion: 0.17
+Nodes (11): MoneyArea, CHARGING, INSURANCE, INVESTMENTS, MonthTaskInbox, Choose, Edit, Expand (+3 more)
+
+### Community 177 - ".save"
+Cohesion: 0.15
+Nodes (4): MoneyWriteSafetyTest, MoneyRepository, MoneyRepository, MoneyRepository
+
+### Community 179 - "CarView.kt"
+Cohesion: 0.23
+Nodes (11): CarCategoryCost, CarCurrent, carCurrent(), carEndMonth(), carProfile(), Included, INSURANCE, LICENSE (+3 more)
+
+### Community 181 - "MoneyPresentTest"
+Cohesion: 0.24
+Nodes (6): Less, More, Same, UsualGap, usualGap(), MoneyPresentTest
+
+### Community 182 - "PensionContent"
+Cohesion: 0.25
+Nodes (8): FundItem(), fundKindLabel(), PensionActions, PensionContent(), FundForm(), OpenedOn(), PensionOverlays(), PensionScreen()
+
+### Community 187 - "deploy_rules"
 Cohesion: 0.14
 Nodes (14): default, description, type, default, description, type, deploy_rules, dry_run (+6 more)
 
-### Community 185 - "ExportShare.kt"
-Cohesion: 0.28
-Nodes (4): openExportShare(), shareExport(), writeExportFile(), writeExportWorkbook()
+### Community 189 - "HoursWeeksTest.kt"
+Cohesion: 0.31
+Nodes (5): calendarRows(), hoursByWeek(), paceShare(), WeekHours, HoursWeeksTest
 
-### Community 191 - "file"
-Cohesion: 0.19
-Nodes (3): TodayGuardTest, PackageMatchesDirectoryTest, StructureGuardTest
+### Community 190 - "PlanLineStatus"
+Cohesion: 0.15
+Nodes (13): PlanLineStatus, CHANGED, DUPLICATE, NEW, NEW_CATEGORY, PERIODIC_IN_USE, SAME, SPLIT (+5 more)
 
-### Community 193 - "TodayProvider"
+### Community 198 - "Graph Report - 2B  (2026-12-25)"
+Cohesion: 0.15
+Nodes (11): Community Hubs (Navigation), Corpus Check, Graph Freshness, Graph Report - 2B  (2026-12-25), Import Cycles, Knowledge Gaps, Summary, מגבלות ידועות (+3 more)
+
+### Community 199 - "TodayProvider"
 Cohesion: 0.17
 Nodes (4): TodayProvider, TodayProvider, defaultToday(), TodayProvider
 
-### Community 195 - "ForWhom"
+### Community 201 - "ForWhom"
 Cohesion: 0.21
 Nodes (6): BadgeColorScheme, ColorTokens, ForWhom, BOTH, ME, PARTNER
 
-### Community 198 - "NewComponentsContrastTest.kt"
+### Community 203 - "yearSummary"
+Cohesion: 0.36
+Nodes (4): yearCloses(), YearSummary, yearSummary(), YearSummaryTest
+
+### Community 204 - "compareYears"
+Cohesion: 0.33
+Nodes (5): CategoryYearComparison, compareYears(), MonthlyComparison, YearComparison, YearSummaryComparisonTest
+
+### Community 207 - "NewComponentsContrastTest.kt"
 Cohesion: 0.32
 Nodes (6): channel(), compositeOver(), ContrastCase, contrastRatio(), NewComponentsContrastTest, relativeLuminance()
 
-### Community 202 - "Phase 2: Productivity, Energy & Smart Radar (מאופיין ונעול — LOCKED SPECIFICATION)"
+### Community 211 - "Phase 2: Productivity, Energy & Smart Radar (מאופיין ונעול — LOCKED SPECIFICATION)"
 Cohesion: 0.17
 Nodes (12): 1. מצב אנרגיה + לבצע עכשיו (Energy State + DO NOW), 2. כפתור "מעגל ההשפעה" (Anti-Freeze Circle of Influence), 2B — Roadmap, 3. עוגנים (Anchors), 4. רדאר חידוש מנויים וחשבונות (Subscription Renewal Radar), 5. מטריצת החלטות רב-קריטריונית (Generic Decision Matrix), 6. צ'ק-ליסט שבועי לקראת שבת וערבי חג (Friday & Holiday Eve Checklist), 7. מנגנון בקרת משמעת מסחר (Trading Guardrail — מיועד ל-Phase 3 Trading Journal) (+4 more)
 
-### Community 206 - "PaletteContrastTest"
-Cohesion: 0.33
-Nodes (3): PaletteContrastTest, TextPair, Community 163 - "UxRulesTest"
+### Community 213 - "MonthTask"
+Cohesion: 0.36
+Nodes (10): HomeMoney, PlanNoHistory, Assign, Close, MissingFile, MonthTask, monthTasks(), Tithe (+2 more)
 
-### Community 211 - "env"
+### Community 214 - "EditKind"
+Cohesion: 0.18
+Nodes (11): EditKind, ASSET, CARD, DEBT, FIXED, INCOME, INSTALLMENT, PERIODIC (+3 more)
+
+### Community 221 - "captureR2Screen"
+Cohesion: 0.27
+Nodes (5): captureR2FullWidth(), captureR2Screen(), captureR2Wrap(), captureTagged(), ProvideR2FontScale()
+
+### Community 222 - "env"
 Cohesion: 0.18
 Nodes (11): FIREBASE_APP_ID, FIREBASE_SERVICE_ACCOUNT, GITHUB_TOKEN, GOOGLE_SERVICES_JSON, KEY_ALIAS, KEY_PASSWORD, KEYSTORE_BASE64, KEYSTORE_PASSWORD (+3 more)
 
-### Community 213 - "sumMoney"
-Cohesion: 0.40
-Nodes (9): coverageOverlaps(), InsuranceSnapshot, KindCost, kindCosts(), Overlap, PersonCost, personCosts(), sumMoney() (+1 more)
-
-### Community 216 - "חוקי הפיתוח והארכיטקטורה (Development Rules) — 2B"
+### Community 223 - "Feature inventory (archived)"
 Cohesion: 0.20
-Nodes (10): 10. איך בונים (Builders and branches), 11. Account and household deletion (task 13), 1. כללי יסוד, 3. איכות קוד וחישובים, 4. מודל משק הבית והמרחבים (Space Model), 6. נתונים חיצוניים ממקורות רשמיים בלבד (External Verified Sources), 7. בניית מקומית (Local build), 8. התקנה והפצה (Install and distribution) (+2 more)
+Nodes (8): Catalog headers vs importer keys, Discrepancies, Feature inventory (archived), Gaps found, How state was assigned, Reachability, Room seed on first create, What each test file locks
 
-### Community 217 - "rules"
+### Community 224 - "AccountPhase"
+Cohesion: 0.20
+Nodes (10): AccountPhase, COMPLETE, CONFIRM, DELETED, FAILED, LOADING, READY, RUNNING (+2 more)
+
+### Community 225 - "ExportTablesHours.kt"
+Cohesion: 0.31
+Nodes (5): dayRows(), hourRow(), hoursCell(), punchMinutes(), ExportTablesHoursTest
+
+### Community 226 - "RowKind"
+Cohesion: 0.20
+Nodes (10): RowKind, CARD_TOTAL, CASH_WITHDRAWAL, EXPENSE, INCOME, OWN_TRANSFER, PORTFOLIO_DEPOSIT, STANDING_ORDER (+2 more)
+
+### Community 227 - "DraftField"
+Cohesion: 0.20
+Nodes (10): DraftField, AMOUNT, BILLING_DAY, NAME, PAYMENTS, REMAINING_PAYMENTS, EditResult, Invalid (+2 more)
+
+### Community 229 - "MoneyFactoriesTest"
+Cohesion: 0.20
+Nodes (3): MoneyFactoriesTest, Goldfish Annotated Review Report, Resolution (round 1)
+
+### Community 231 - "rules"
 Cohesion: 0.20
 Nodes (10): outputs, runs-on, jobs, guard, rules, changes, if, needs (+2 more)
 
-### Community 220 - "Feature inventory (archived)"
-Cohesion: 0.22
-Nodes (8): Catalog headers vs importer keys, Feature inventory (archived), Gaps found, How state was assigned, Money types at the boundary, Reachability, Room seed on first create, What each test file locks
+### Community 232 - "HomeViewModel"
+Cohesion: 0.31
+Nodes (4): HomeViewModel, Factory, HomeUiState, DayProgress
 
-### Community 221 - "AccountEventKind"
-Cohesion: 0.22
-Nodes (9): accountEventKindWord(), AccountEventKind, DIVIDEND, DIVIDEND_TAX, FEE_REFUND, INTEREST, SUBSCRIPTION_FEE, TAX_CREDIT (+1 more)
-
-### Community 222 - "ExportState"
-Cohesion: 0.22
-Nodes (6): Empty, ExportState, Failed, Idle, Ready, Working
-
-### Community 224 - "DayError"
-Cohesion: 0.22
-Nodes (9): DayError, CHANGED, EMPTY, LENGTH, OPEN, ORDER, OVERLAP, TIME (+1 more)
-
-### Community 225 - "Subscriptions.kt"
-Cohesion: 0.53
-Nodes (7): LastCharge, lastCharge(), nextRenewal(), SubscriptionRow, SubscriptionsView, subscriptionsView(), UnlistedCharge
-
-### Community 230 - "distribute"
+### Community 235 - "distribute"
 Cohesion: 0.22
 Nodes (9): env, if, needs, permissions, runs-on, ANDROID_HOME, distribute, permissions (+1 more)
 
-### Community 231 - "InsurancePolicy"
-Cohesion: 0.43
-Nodes (3): InsuranceDocuments, InsurancePolicyEntry, InsurancePolicy
-
-### Community 234 - "הפצה ל־Play: בדיקות פנימיות"
+### Community 240 - "הפצה ל־Play: בדיקות פנימיות"
 Cohesion: 0.25
 Nodes (7): איך מוציאים גרסה, גרסאות, הכנות לבודקים, העלאה ראשונה — ידנית, הפצה ל־Play: בדיקות פנימיות, חשבון שירות להפצות הבאות, תיקון גרסה
 
-### Community 235 - "distribute.yml"
+### Community 241 - "distribute.yml"
 Cohesion: 0.25
 Nodes (7): concurrency, cancel-in-progress, group, name, on, schedule, cron
 
-### Community 236 - "with"
+### Community 242 - "with"
 Cohesion: 0.25
 Nodes (8): with, cache-read-only, distribution, fetch-depth, java-version, key, path, restore-keys
 
-### Community 237 - "e2e.yml"
+### Community 243 - "e2e.yml"
 Cohesion: 0.25
 Nodes (7): concurrency, cancel-in-progress, group, jobs, name, permissions, contents
 
-### Community 238 - "on"
+### Community 244 - "on"
 Cohesion: 0.25
 Nodes (8): on, pull_request, push, schedule, branches, paths, branches, cron
 
-### Community 241 - "monthLeft"
-Cohesion: 0.43
-Nodes (3): MonthLeft, monthLeft(), NowViewTest
-
-### Community 244 - "ארכיטקטורה — 2B"
-Cohesion: 0.29
-Nodes (7): CI, ארכיטקטורה — 2B, בדיקות, הלשוניות והניווט, זרימת נתונים, מודול אחד, חבילה אחת, עמוד הכסף (`feature/money`)
-
-### Community 245 - "Money engine"
-Cohesion: 0.29
-Nodes (7): Money engine, Not included / Noticed, not changed, Now (`nowStatus`), Pension snapshot (CODEX-6), Plan calibration, Rounding, Year summary
-
-### Community 246 - "Stage 0 baseline"
+### Community 250 - "Stage 0 baseline"
 Cohesion: 0.29
 Nodes (6): Commands, Counts, Environment, Maestro, Main, Stage 0 baseline
 
-### Community 247 - "steps"
+### Community 251 - "steps"
 Cohesion: 0.43
 Nodes (7): steps, steps, id, if, name, run, uses
 
-### Community 248 - "e2e"
+### Community 252 - "e2e"
 Cohesion: 0.29
 Nodes (7): env, runs-on, timeout-minutes, ANDROID_HOME, ANDROID_SDK_ROOT, MAESTRO_TAGS, e2e
 
-### Community 249 - "ExportTablesHours.kt"
-Cohesion: 0.53
-Nodes (5): dayRows(), hourRow(), hoursCell(), punchMinutes(), dayTypeWord()
+### Community 254 - "UiState"
+Cohesion: 0.33
+Nodes (5): Content, Empty, Error, Loading, UiState
 
-### Community 252 - "tags"
+### Community 255 - "BankAccountField"
+Cohesion: 0.33
+Nodes (6): BankAccountField, BALANCE, CREDIT_LINE, CREDIT_RATE, NAME, OVERDRAFT_RATE
+
+### Community 257 - "Step 3b: "מעשרות" (maaser and chomesh), with the One Zero portfolio"
+Cohesion: 0.33
+Nodes (4): Behaviour, Golden changes, Step 3b: "מעשרות" (maaser and chomesh), with the One Zero portfolio, Task table
+
+### Community 259 - "tags"
 Cohesion: 0.33
 Nodes (6): tags, workflow_dispatch, default, description, required, inputs
 
-### Community 254 - "InsuranceField"
+### Community 261 - "categoryYear"
+Cohesion: 0.90
+Nodes (3): categoryTotals(), CategoryYear, categoryYear()
+
+### Community 262 - "SkipReason"
+Cohesion: 0.40
+Nodes (5): SkippedRow, SkipReason, BAD_AMOUNT, BAD_DATE, NO_AMOUNT
+
+### Community 263 - "InsuranceField"
 Cohesion: 0.40
 Nodes (5): InsuranceField, INSURED, INSURER, PREMIUM, RENEWS_ON
 
-### Community 256 - "steps"
+### Community 264 - "TxState"
+Cohesion: 0.40
+Nodes (5): TxState, EMPTY, ERROR, LINES, LOADING
+
+### Community 266 - "steps"
 Cohesion: 0.40
 Nodes (5): steps, if, name, run, uses
 
-### Community 262 - "01_sign_in_money_tab.yaml"
+### Community 276 - "01_sign_in_money_tab.yaml"
 Cohesion: 0.50
 Nodes (3): appId, name, tags
 
-### Community 263 - "02_import_same_file_twice.yaml"
+### Community 277 - "02_import_same_file_twice.yaml"
 Cohesion: 0.50
 Nodes (3): appId, name, tags
 
-### Community 264 - "03_month_navigation.yaml"
+### Community 278 - "03_month_navigation.yaml"
 Cohesion: 0.50
 Nodes (3): appId, name, tags
 
-### Community 265 - "10_story_new_month.yaml"
+### Community 279 - "10_story_new_month.yaml"
 Cohesion: 0.50
 Nodes (3): appId, name, tags
 
-### Community 266 - "11_story_mid_month.yaml"
+### Community 280 - "11_story_mid_month.yaml"
 Cohesion: 0.50
 Nodes (3): appId, name, tags
 
-### Community 267 - "12_story_close_month.yaml"
+### Community 281 - "12_story_close_month.yaml"
 Cohesion: 0.50
 Nodes (3): appId, name, tags
 
-### Community 268 - "13_story_retro_and_period.yaml"
+### Community 282 - "13_story_retro_and_period.yaml"
 Cohesion: 0.50
 Nodes (3): appId, name, tags
 
-### Community 269 - "14_story_states_gallery.yaml"
+### Community 283 - "14_story_states_gallery.yaml"
 Cohesion: 0.50
 Nodes (3): appId, name, tags
+
+### Community 286 - "GalleryPage"
+Cohesion: 0.67
+Nodes (3): GalleryPage, Design, Index
 
 ## Knowledge Gaps
-- **333 isolated node(s):** `NETWORK`, `REAUTHENTICATE`, `HOUSEHOLD`, `HOUSEHOLD_DATA`, `INVITES` (+328 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1421 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **181 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **356 isolated node(s):** `NETWORK`, `REAUTHENTICATE`, `HOUSEHOLD`, `HOUSEHOLD_DATA`, `INVITES` (+351 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1481 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **190 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Money` connect `Money` to `MoneyParts.kt`, `MoneyRepository`, `localdate`, `r`, `FakeTransactionRepository`, `CarScreenshotTest.kt`, `MonthSnapshot`, `MoneyViewModel`, `PrimaryButton`, `padding`, `ColumnChart.kt`, `FakeMoneyRepository`, `Text`, `toTransactions`, `MoneyChartsScreenshotTest.kt`, `PensionScreenshotTest.kt`, `FirestoreTransactionRepository`, `Category`, `FirestoreMoneyRepositoryTest.kt`, `ClosedMonth`, `planVsActual`, `MoneyScreenshotTest.kt`, `StatementSource`, `MonthCloseFlow.kt`, `Goal`, `ChargingScreenshotTest.kt`, `StoredTransaction`, `.parse`, `NowScreenshotTest.kt`, `.decode`, `ExportCell`, `Sheet`, `LiquidVessel.kt`, `.shekels`, `MoneyEntry`, `HomeMoneyHeroTest.kt`, `buildMoneyMonth`, `PlanFromHistoryTest`, `MoneyEngine2Test`, `ImportMemory`, `compareOptions`, `TitheScreenshotTest.kt`, `HoursCalculator`, `Usd`, `amountFor`, `nowStatus`, `LineSearchScope`, `suggestPlan`, `MoneyDoc`, `ExportViewModelTest`, `GreetingVisitStoreTest.kt`, `MoneyViewModelTest`, `Trade`, `Donation`, `captureR2Screen`, `ClosedMonthDocumentsTest`, `XlsxWriter.kt`, `ImportText.kt`, `MonthStatus`, `readWorkbook`, `.filled`, `.bytes`, `roundingmode`, `MonthCloseViewModelTest`, `InsuranceView.kt`, `InsuranceScreenshotTest.kt`, `ExportTablesTest`, `categoryTrend`, `PeriodicStatus`, `MeScreenExportTest.kt`, `InvestmentData`, `monthSummary`, `UpdateScreenshotTest.kt`, `MonthCloseSnapshotTest`, `NextStepCardTest.kt`, `insuranceSnapshot`, `buildGoal`, `ImportFile`, `ExportTablesTest.kt`, `averageMonthlyExpenses`, `yearSummary`, `exportSheets`, `MonthCloseFlowTest`, `PeriodScreenshotTest.kt`, `PlanImportScreenshotTest.kt`, `InsuranceKind`, `categoryBaseline`, `InvestmentsTest`, `MonthTasksTest`, `SubscriptionsScreenshotTest.kt`, `ActualIncome`, `MonthSummaryScreenshotTest.kt`, `UpdateFileTest.kt`, `Graph Report - 2B  (2026-12-25)`, `HomeMoneyScreenshotTest.kt`, `MonthStatusHeadlineTest.kt`, `InsuranceViewModel`, `.view`, `.fromShekels`, `carActualYearly`, `.portfolio`, `.planned`, `sumMoney`, `PaamonimPlanReaderTest`, `PaletteGuardTest.kt`, `BoiStalenessPolicy`, `Feature inventory (archived)`, `Subscriptions.kt`, `.waitsForDataAndOnlyShowsClosedMonth`, `.deletingExistingFundCallsRepositoryAndClosesEditor`, `InsurancePolicy`, `monthLeft`, `ארכיטקטורה — 2B`, `Money engine`?**
-  _High betweenness centrality (0.246) - this node is a cross-community bridge._
+- **Why does `Money` connect `Money` to `localdate`, `MoneyEntry`, `MoneyParts.kt`, `materialtheme`, `DataCard`, `MoneyEngine2Test`, `MoneyRepository`, `sumMoney`, `StoredTransaction`, `ClosedMonth`, `MoneyChartsContent.kt`, `AmountHistory`, `FirestoreMoneyRepositoryTest.kt`, `Usd`, `PlanImport.kt`, `createcomposerule`, `.parse`, `buildMoneyMonth`, `planVsActual`, `ChargingContent.kt`, `suggestPlan`, `ChargingScreenshotTest.kt`, `MoneyDocumentsTest`, `TransactionsContent.kt`, `.parse`, `nowStatus`, `ExportCell`, `NowContent.kt`, `CategoryTrend.kt`, `closeChecks`, `toTransactions`, `MonthCloseScreenshotTest.kt`, `TitheScreenshotTest.kt`, `CarProfile`, `ExportViewModelTest`, `MoneyViewModelTest`, `exportSheets`, `MoneyScreenshotTest`, `readWorkbook`, `HoursSettings`, `insuranceSnapshot`, `LineSearchScope`, `HomeMoneyHeroTest.kt`, `CarCompareDraft`, `ClosedMonthDocumentsTest`, `MonthRange`, `CarScreenshotTest.kt`, `InsurancePolicy`, `ImportTextTest`, `PensionScreenshotTest.kt`, `PeriodView.kt`, `MonthCloseViewModelTest`, `XlsxWriter.kt`, `Money engine`, `readPaamonimPlan`, `Subscriptions.kt`, `monthLines`, `InsuranceScreenshotTest.kt`, `MonthCloseSnapshotTest`, `carCompare`, `reviewImport`, `NextStepCardTest.kt`, `ImportCheck`, `ChargingViewModelTest`, `compareOptions`, `MoneyOverview.kt`, `PeriodScreenshotTest.kt`, `.filled`, `.error`, `PlanImportScreenshotTest.kt`, `pensionSnapshot`, `PensionView.kt`, `UpdateScreenshotTest.kt`, `MonthTasksTest`, `PlanImportViewModelTest`, `SubscriptionsScreenshotTest.kt`, `monthSummary`, `CarFinancingTest`, `.bytes`, `LineSearchTest`, `CarView.kt`, `MoneyPresentTest`, `CategoryTrendScreenshotTest.kt`, `MonthSummaryScreenshotTest.kt`, `PaletteGuardTest.kt`, `HomeMoneyScreenshotTest.kt`, `NowViewModelTest`, `yearSummary`, `compareYears`, `InsuranceViewModel`, `DayChangeTest`, `.fromShekels`, `MonthTask`, `.portfolio`, `.planned`, `Feature inventory (archived)`, `.close`, `HomeViewModel`, `MoneyScreenshotTest.kt`, `categoryYear`, `.policy`?**
+  _High betweenness centrality (0.290) - this node is a cross-community bridge._
 - **Are the 9 inferred relationships involving `Money` (e.g. with `עמוד הכסף (`feature/money`)` and `Discrepancies`) actually correct?**
   _`Money` has 9 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `NETWORK`, `REAUTHENTICATE`, `HOUSEHOLD` to the rest of the system?**
-  _333 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Communities (379 total, 193 thin omitted)` be split into smaller, more focused modules?**
+  _356 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `Communities (366 total, 181 thin omitted)` be split into smaller, more focused modules?**
   _Cohesion score 0.010869565217391304 - nodes in this community are weakly interconnected._
-- **Why does `Suggested Questions` connect `MoneyEntry` to `MoneyRepository`, `ShareBackTest.kt`, `CarScreenshotTest.kt`, `MonthCloseSnapshotTest`, `AppContainer`, `insuranceSnapshot`, `FakeMoneyRepository`, `ImportFile`, `toTransactions`, `MoneyChartsScreenshotTest.kt`, `averageMonthlyExpenses`, `Category`, `Money`, `ClosedMonth`, `planVsActual`, `exportSheets`, `StatementSource`, `MonthCloseFlowTest`, `MonthCloseFlow.kt`, `ChargingScreenshotTest.kt`, `StoredTransaction`, `.parse`, `.decode`, `MonthTasksTest`, `ExportCell`, `Sheet`, `UpdateFileTest.kt`, `HoursSettings`, `TransactionsViewModel`, `Graph Report - 2B  (2026-12-25)`, `buildMoneyMonth`, `HomeMoneyHeroTest.kt`, `PlanFromHistoryTest`, `MoneyEngine2Test`, `ImportMemory`, `compareOptions`, `ForWhom`, `Usd`, `amountFor`, `nowStatus`, `LineSearchScope`, `suggestPlan`, `MoneyCollection`, `sumMoney`, `PaamonimPlanReaderTest`, `MoneyViewModelTest`, `Donation`, `BoiStalenessPolicy`, `ClosedMonthDocumentsTest`, `InsurancePolicy`, `readWorkbook`, `MonthCloseViewModelTest`, `WorkDay`, `ExportTablesTest`?**
-  _High betweenness centrality (0.053) - this node is a cross-community bridge._
+- **Why does `Suggested Questions` connect `ClosedMonth` to `MoneyEntry`, `MonthCloseSnapshotTest`, `Money`, `MoneyEngine2Test`, `sumMoney`, `StoredTransaction`, `MyApplicationTheme`, `Usd`, `AppContainer`, `compareOptions`, `PlanImport.kt`, `.parse`, `buildMoneyMonth`, `FakeTransactionRepository`, `planVsActual`, `suggestPlan`, `MoneyCollection`, `MonthTasksTest`, `FirestoreTransactionRepository`, `monthSummary`, `WorkDay`, `nowStatus`, `ExportCell`, `CategoryTrend.kt`, `TransactionsViewModel`, `toTransactions`, `ImportFile`, `Graph Report - 2B  (2026-12-25)`, `ForWhom`, `HoursCalculator`, `yearSummary`, `ExternalDataRefreshTest.kt`, `InsuranceKind`, `InsuranceViewModel`, `ExportViewModelTest`, `MoneyViewModelTest`, `exportSheets`, `readWorkbook`, `HoursSettings`, `insuranceSnapshot`, `captureR2Screen`, `LineSearchScope`, `ClosedMonthDocumentsTest`, `InsurancePolicy`, `StatementSource`, `MonthCloseViewModelTest`, `readPaamonimPlan`, `MoneyViewModel`?**
+  _High betweenness centrality (0.070) - this node is a cross-community bridge._
 - **Are the 10 inferred relationships involving `StoredTransaction` (e.g. with `.ownAccountLineWithoutTransferWordingStaysOutOfTheBudget()` and `.stored()`) actually correct?**
   _`StoredTransaction` has 10 INFERRED edges - model-reasoned connections that need verification._
-- **Should `MoneyParts.kt` be split into smaller, more focused modules?**
-  _Cohesion score 0.03152709359605911 - nodes in this community are weakly interconnected._
+- **Should `localdate` be split into smaller, more focused modules?**
+  _Cohesion score 0.04335682092299879 - nodes in this community are weakly interconnected._
