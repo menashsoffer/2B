@@ -11,8 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
@@ -26,14 +24,30 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.material.icons.automirrored.outlined.Login
+import androidx.compose.material.icons.automirrored.outlined.Logout
+import androidx.compose.material.icons.outlined.EventBusy
+import androidx.compose.material.icons.outlined.MoreTime
+import androidx.compose.material.icons.outlined.Settings
+import com.menash.myself.core.designsystem.component.AreaLabel
+import com.menash.myself.core.designsystem.component.BigFigure
+import com.menash.myself.core.designsystem.component.DataCard
+import com.menash.myself.core.designsystem.component.GroupTitle
+import com.menash.myself.core.designsystem.component.KnowCard
+import com.menash.myself.core.designsystem.component.LevelBar
+import com.menash.myself.core.designsystem.component.RankedBar
+import com.menash.myself.core.designsystem.component.waterRings
+import com.menash.myself.core.designsystem.theme.AreaTone
+import com.menash.myself.feature.hours.domain.hoursByWeek
+import com.menash.myself.feature.hours.domain.paceShare
+import com.menash.myself.feature.money.ui.HeaderIcon
+import com.menash.myself.feature.money.ui.Quiet
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.menash.myself.R
 import com.menash.myself.core.designsystem.component.FloatingNavBarDefaults
-import com.menash.myself.core.designsystem.component.LiquidTube
-import com.menash.myself.core.designsystem.component.LiquidVessel
 import com.menash.myself.core.designsystem.component.PrimaryButton
 import com.menash.myself.core.designsystem.component.ScreenHeader
 import com.menash.myself.core.designsystem.theme.AppType
@@ -42,11 +56,9 @@ import com.menash.myself.core.designsystem.theme.appColors
 import com.menash.myself.feature.hours.ClaudeUpdate
 import com.menash.myself.feature.hours.HoursUi
 import com.menash.myself.feature.hours.data.HoursUpdate
-import com.menash.myself.feature.hours.domain.DayHours
 import com.menash.myself.feature.hours.domain.MonthHours
 import com.menash.myself.feature.money.ui.AmountRow
 import com.menash.myself.feature.money.ui.MoneySurface
-import com.menash.myself.feature.money.ui.RowAction
 import com.menash.myself.feature.money.ui.SectionTitle
 import com.menash.myself.feature.money.ui.hebrewMonthYear
 import java.time.LocalDate
@@ -60,7 +72,7 @@ data class HoursActions(
     val onSettings: () -> Unit = {},
 )
 
-/** "שעות" full screen: the month in a vessel that fills up to its target, the clock, and every day. */
+/** "שעות" full screen: how much is done and what is left, the clock, the month as a calendar, and its weeks. */
 @Composable
 fun HoursContent(ui: HoursUi, actions: HoursActions, modifier: Modifier = Modifier) {
     LazyColumn(
@@ -71,10 +83,15 @@ fun HoursContent(ui: HoursUi, actions: HoursActions, modifier: Modifier = Modifi
             .padding(horizontal = Spacing.s16)
             .testTag("hours_content"),
         contentPadding = FloatingNavBarDefaults.contentPadding(),
-        verticalArrangement = Arrangement.spacedBy(Spacing.s16),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        item("header") { ScreenHeader(title = stringResource(R.string.hours_title), subtitle = stringResource(R.string.hours_subtitle)) }
         val month = ui.month
+        item("header") {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                ScreenHeader(title = stringResource(R.string.hours_title), subtitle = stringResource(R.string.hours_subtitle), modifier = Modifier.weight(1f))
+                if (month != null) HeaderIcon(Icons.Outlined.Settings, R.string.hours_settings, "hours_settings", actions.onSettings)
+            }
+        }
         if (month == null) {
             item("waiting") {
                 Text(
@@ -85,36 +102,20 @@ fun HoursContent(ui: HoursUi, actions: HoursActions, modifier: Modifier = Modifi
             return@LazyColumn
         }
         item("month") { MonthPicker(month, actions.onMonth) }
-        item("vessel") { Vessel(month) }
-        if (ui.isCurrentMonth) item("clock") { Clock(ui, actions.onClock) }
-        item("numbers") { Numbers(month, ui.quotaMinutes) }
-        if (!month.verified) {
-            item("estimate") {
-                Text(stringResource(R.string.hours_estimate, month.month.year), style = AppType.caption, color = MaterialTheme.appColors.textSecondary)
-            }
-        }
-        item("chart") { Chart(month) }
-        if (ui.claude.isNotEmpty()) item("claude") { ClaudeUpdates(ui.claude, actions.onUndo) }
-        // Fridays, Saturdays and days before the start have nothing to show unless something was reported.
-        val shown = month.days.filter { it.target > 0 || it.report != null || (it.calendar != null && it.date.dayOfWeek.value !in 5..6) }
-        days(R.string.hours_until_today, shown.filter { it.date <= ui.today }.asReversed(), ui.today, actions.onDay)
-        days(R.string.hours_later, shown.filter { it.date > ui.today }, ui.today, actions.onDay)
-        item("settings") {
-            MoneySurface {
-                AmountRow(
-                    title = stringResource(R.string.hours_settings), amount = null, detail = stringResource(R.string.hours_settings_detail),
-                    action = RowAction.Open(actions.onSettings), testTag = "hours_settings",
+        item("answer") { Answer(ui, month, actions.onClock) }
+        month.unreported.firstOrNull()?.let { first ->
+            item("unreported") {
+                KnowCard(
+                    pluralStringResource(R.plurals.hours_unreported_days, month.unreported.size, month.unreported.size), Modifier.testTag("hours_unreported"),
+                    detail = stringResource(R.string.hours_unreported_first, dayTitle(first)), icon = Icons.Outlined.EventBusy, onClick = { actions.onDay(first) },
                 )
             }
         }
-    }
-}
-
-private fun LazyListScope.days(title: Int, days: List<DayHours>, today: LocalDate, onDay: (LocalDate) -> Unit) {
-    if (days.isEmpty()) return
-    item("title_$title") { SectionTitle(stringResource(title)) }
-    items(days, key = { it.date.toString() }) { day ->
-        MoneySurface(modifier = Modifier.animateItem()) { DayRow(day, today, onClick = { onDay(day.date) }) }
+        item("calendar") { HoursCalendar(month, ui.today, actions.onDay) }
+        if (!month.verified) item("estimate") { Quiet(stringResource(R.string.hours_estimate, month.month.year)) }
+        if (month.overtime > 0) item("overtime") { Overtime(month, ui.quotaMinutes) }
+        item("weeks") { Weeks(month) }
+        if (ui.claude.isNotEmpty()) item("claude") { ClaudeUpdates(ui.claude, actions.onUndo) }
     }
 }
 
@@ -135,87 +136,86 @@ private fun MonthPicker(month: MonthHours, onMonth: (Long) -> Unit) {
     }
 }
 
+/** The credited hours, how full the month is, and what is still needed a day. The clock is here because it changes them. */
 @Composable
-private fun Vessel(month: MonthHours) {
-    val target = hoursText(month.target)
-    val missing = month.missing.roundToInt()
-    LiquidVessel(
-        level = if (month.target > 0) (month.credited / month.target).toFloat() else 0f,
-        label = stringResource(R.string.hours_vessel_label),
-        value = hoursText(month.credited),
-        detail = when {
-            month.target <= 0 -> stringResource(R.string.hours_vessel_none)
-            missing > 0 -> stringResource(R.string.hours_vessel_missing, target, hoursText(month.missing))
-            missing == 0 -> stringResource(R.string.hours_vessel_done, target)
-            else -> stringResource(R.string.hours_vessel_extra, target, hoursText(-month.missing))
+private fun Answer(ui: HoursUi, month: MonthHours, onClock: () -> Unit) {
+    DataCard(Modifier.waterRings(ui.atWorkSince).testTag("hours_vessel")) {
+        Quiet(stringResource(R.string.hours_vessel_label))
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s8)) {
+            BigFigure(month.credited.roundToInt().toLong(), { hoursText(it.toDouble()) })
+            Quiet(if (month.target > 0) stringResource(R.string.home_hours_of, hoursText(month.target)) else stringResource(R.string.hours_vessel_none))
+        }
+        if (month.target > 0) {
+            LevelBar((month.credited / month.target).toFloat(), mark = if (ui.isCurrentMonth) paceShare(month) else null, splashKey = month.month to month.credited)
+            Text(leftText(month), style = AppType.body, color = MaterialTheme.appColors.textPrimary)
+            if (ui.isCurrentMonth) PaceLine(month)
+        }
+        if (ui.isCurrentMonth) Clock(ui, onClock)
+    }
+}
+
+/** Where the month stands against its pace; the mark on the bar shows the same thing. */
+@Composable
+internal fun PaceLine(month: MonthHours) {
+    val gap = month.balance.roundToInt()
+    val colors = MaterialTheme.appColors
+    Text(
+        when {
+            gap > 0 -> stringResource(R.string.home_hours_ahead, hoursText(month.balance))
+            gap < 0 -> stringResource(R.string.home_hours_behind, hoursText(-month.balance))
+            else -> stringResource(R.string.home_hours_on_pace)
         },
-        splashKey = month.month to month.credited,
-        modifier = Modifier.testTag("hours_vessel"),
+        style = AppType.caption, color = if (gap < 0) colors.warning else colors.textSecondary,
     )
+}
+
+@Composable
+private fun leftText(month: MonthHours): String {
+    val missing = month.missing.roundToInt()
+    val perDay = month.neededPerDay
+    return when {
+        missing < 0 -> stringResource(R.string.hours_left_extra, hoursText(-month.missing))
+        missing == 0 -> stringResource(R.string.hours_left_done)
+        perDay != null -> pluralStringResource(R.plurals.hours_left_days, month.daysLeft, hoursText(month.missing), month.daysLeft, hoursText(perDay))
+        else -> stringResource(R.string.hours_left_missing, hoursText(month.missing))
+    }
 }
 
 @Composable
 private fun Clock(ui: HoursUi, onClock: () -> Unit) {
     val since = ui.atWorkSince
-    Column(verticalArrangement = Arrangement.spacedBy(Spacing.s8)) {
-        PrimaryButton(
-            text = stringResource(if (since == null) R.string.hours_clock_in else R.string.hours_clock_out),
-            onClick = onClock,
-            isLoading = ui.clockBusy,
-            modifier = Modifier.fillMaxWidth().testTag("hours_clock"),
-        )
-        if (since != null) {
-            Text(
-                stringResource(R.string.hours_at_work, since.toString()), style = AppType.caption, color = MaterialTheme.appColors.textSecondary,
-                textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().testTag("hours_at_work"),
-            )
+    PrimaryButton(
+        text = stringResource(if (since == null) R.string.hours_clock_in else R.string.hours_clock_out),
+        onClick = onClock,
+        isLoading = ui.clockBusy,
+        icon = if (since == null) Icons.AutoMirrored.Outlined.Login else Icons.AutoMirrored.Outlined.Logout,
+        modifier = Modifier.fillMaxWidth().testTag("hours_clock"),
+    )
+    if (since != null) Quiet(stringResource(R.string.hours_at_work, since.toString()), Modifier.testTag("hours_at_work"))
+}
+
+@Composable
+private fun Overtime(month: MonthHours, quotaMinutes: Int) {
+    DataCard(Modifier.testTag("hours_overtime")) {
+        AreaLabel(Icons.Outlined.MoreTime, stringResource(R.string.hours_overtime), AreaTone.Amber)
+        BigFigure(month.overtime.roundToInt().toLong(), { hoursText(it.toDouble()) }, style = AppType.numberCompact)
+        if (quotaMinutes > 0) {
+            LevelBar((month.overtime / quotaMinutes).toFloat(), color = AreaTone.Amber.color, height = 10.dp)
+            Quiet(stringResource(R.string.hours_overtime_quota, hoursText(quotaMinutes.toDouble())))
         }
     }
 }
 
 @Composable
-private fun Numbers(month: MonthHours, quotaMinutes: Int) {
-    val colors = MaterialTheme.appColors
-    val balance = month.balance.roundToInt()
-    MoneySurface(testTag = "hours_numbers") {
-        AmountRow(
-            title = stringResource(R.string.hours_balance), amount = signedHours(month.balance),
-            amountColor = if (balance < 0) colors.danger else if (balance > 0) colors.success else null,
-        )
-        month.neededPerDay?.let { needed ->
-            AmountRow(title = stringResource(R.string.hours_needed), amount = hoursText(needed))
-            AmountRow(title = stringResource(R.string.hours_days_left), amount = month.daysLeft.toString())
-        }
-        AmountRow(
-            title = stringResource(R.string.hours_overtime), amount = hoursText(month.overtime),
-            detail = if (quotaMinutes > 0) stringResource(R.string.hours_overtime_quota, hoursText(quotaMinutes.toDouble())) else null,
-        )
-        if (month.unreported.isNotEmpty()) {
-            AmountRow(title = stringResource(R.string.hours_unreported), amount = month.unreported.size.toString(), amountColor = colors.warning)
-        }
-    }
-}
-
-/** A tube for every work day; the longest day sets the scale. */
-@Composable
-private fun Chart(month: MonthHours) {
-    val days = month.days.filter { it.target > 0 || (it.credit ?: 0.0) > 0 }
-    if (days.isEmpty()) return
-    val most = days.maxOf { maxOf(it.target, it.credit ?: 0.0) }
-    val spoken = stringResource(R.string.hours_chart_value, days.count { it.credit != null }, days.size)
+private fun Weeks(month: MonthHours) {
+    val weeks = hoursByWeek(month)
+    if (weeks.isEmpty()) return
+    val most = weeks.maxOf { it.credited }
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s8)) {
-        SectionTitle(stringResource(R.string.hours_chart))
-        MoneySurface(testTag = "hours_chart") {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = Spacing.s16, vertical = Spacing.s8)
-                    .clearAndSetSemantics { contentDescription = spoken },
-                horizontalArrangement = Arrangement.spacedBy(3.dp),
-            ) {
-                days.forEachIndexed { index, day ->
-                    LiquidTube(((day.credit ?: 0.0) / most).toFloat(), index, Modifier.weight(1f), height = 72.dp, stepMillis = 25)
-                }
+        GroupTitle(stringResource(R.string.hours_weeks))
+        DataCard(Modifier.testTag("hours_weeks")) {
+            weeks.forEach { week ->
+                RankedBar(stringResource(R.string.hours_week_range, week.from.dayOfMonth, week.to.dayOfMonth), hoursText(week.credited), (week.credited / most).toFloat())
             }
         }
     }
@@ -248,25 +248,4 @@ private fun ClaudeUpdates(updates: List<ClaudeUpdate>, onUndo: (HoursUpdate) -> 
             }
         }
     }
-}
-
-@Composable
-private fun DayRow(day: DayHours, today: LocalDate, onClick: () -> Unit) {
-    val colors = MaterialTheme.appColors
-    val report = day.report
-    val missing = day.credit == null && day.target > 0 && day.date < today
-    val detail = listOfNotNull(
-        day.calendar?.name,
-        report?.let { reportText(it) } ?: if (missing) stringResource(R.string.hours_not_reported) else null,
-        if (day.target > 0) stringResource(R.string.hours_target, hoursText(day.target)) else null,
-        report?.note?.ifBlank { null },
-    )
-    AmountRow(
-        title = dayTitle(day.date),
-        detail = detail.joinToString(" · ").ifEmpty { null },
-        amount = day.credit?.let(::hoursText) ?: "–",
-        amountColor = if (missing) colors.warning else null,
-        action = RowAction.Edit(onClick),
-        testTag = "hours_day",
-    )
 }

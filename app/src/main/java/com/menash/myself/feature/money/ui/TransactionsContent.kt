@@ -4,9 +4,6 @@ import com.menash.myself.core.designsystem.component.SearchField
 import com.menash.myself.feature.money.search.LineSearchScope
 import com.menash.myself.feature.money.search.SearchPeriod
 
-import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.tween
-import androidx.compose.runtime.key
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -17,15 +14,28 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ReceiptLong
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
+import com.menash.myself.core.designsystem.component.DataCard
+import com.menash.myself.core.designsystem.component.KnowCard
+import com.menash.myself.core.designsystem.component.MoneyFigure
+import com.menash.myself.feature.money.importer.LineDay
+import com.menash.myself.feature.money.importer.MonthLines
+import com.menash.myself.feature.money.importer.linesByDay
+import java.util.Locale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import com.menash.myself.R
@@ -35,7 +45,6 @@ import com.menash.myself.core.designsystem.component.ErrorState
 import com.menash.myself.core.designsystem.component.FloatingNavBarDefaults
 import com.menash.myself.core.designsystem.component.PillTabs
 import com.menash.myself.core.designsystem.theme.AppType
-import com.menash.myself.core.designsystem.theme.Motion
 import com.menash.myself.core.designsystem.theme.Spacing
 import com.menash.myself.core.designsystem.theme.appColors
 import com.menash.myself.core.domain.model.Money
@@ -70,101 +79,110 @@ fun TransactionsContent(ui: TransactionsUi, actions: TransactionsActions, modifi
     }
     val month = ui.query.month ?: return
     val lines = ui.lines
-    Column(
+    val state = when { ui.loadError -> TxState.ERROR; lines == null -> TxState.LOADING; lines.lines.isEmpty() -> TxState.EMPTY; else -> TxState.LINES }
+    val days = lines?.let { linesByDay(ui.shown ?: it.filtered(ui.query.filter)) }.orEmpty()
+    LazyColumn(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.appColors.background)
             .windowInsetsPadding(WindowInsets.statusBars)
-            .verticalScroll(rememberScrollState())
-            .padding(FloatingNavBarDefaults.contentPadding())
-            .padding(start = Spacing.s16, end = Spacing.s16, top = Spacing.s8)
+            .padding(horizontal = Spacing.s16)
             .testTag("tx_content"),
-        verticalArrangement = Arrangement.spacedBy(Spacing.s16),
+        contentPadding = FloatingNavBarDefaults.contentPadding(),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        MoneySubScreen(title = stringResource(R.string.tx_title), subtitle = hebrewMonthYear(month), onBack = actions.onClose)
-        Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
-            TextButton(onClick = { actions.onMonth(month.minusMonths(1)) }, modifier = Modifier.testTag("tx_previous")) {
-                Text(stringResource(R.string.tx_previous_month), style = AppType.body)
+        item("header") { MoneySubScreen(title = stringResource(R.string.tx_title), onBack = actions.onClose) }
+        item("month") { MonthSteps(month, actions.onMonth) }
+        when (state) {
+            TxState.ERROR -> item("error") {
+                ErrorState(message = stringResource(R.string.money_load_error), onRetry = actions.onRetry, retryLabel = stringResource(R.string.money_load_retry))
             }
-            TextButton(onClick = { actions.onMonth(month.plusMonths(1)) }, modifier = Modifier.testTag("tx_next")) {
-                Text(stringResource(R.string.tx_next_month), style = AppType.body)
+            TxState.LOADING -> item("loading") { LoadingState(testTag = "tx_loading") }
+            TxState.EMPTY -> item("empty") {
+                EmptyState(
+                    title = stringResource(R.string.tx_empty_title), description = stringResource(R.string.tx_empty_detail),
+                    icon = Icons.AutoMirrored.Outlined.ReceiptLong, testTag = "tx_empty",
+                )
             }
-        }
-        key(month) {
-            Crossfade(targetState = when { ui.loadError -> 0; lines == null -> 1; lines.lines.isEmpty() -> 2; else -> 3 },
-                animationSpec = tween(Motion.duration(Motion.medium), easing = Motion.easing), label = "transactions_load") { state ->
-                Column(verticalArrangement = Arrangement.spacedBy(Spacing.s16)) {
-                    if (state == 0) { ErrorState(message = stringResource(R.string.money_load_error), onRetry = actions.onRetry, retryLabel = stringResource(R.string.money_load_retry)) }
-                    else if (state == 1 || lines == null) { LoadingState(testTag = "tx_loading") }
-                    else if (state == 2) {
-                        EmptyState(
-                            title = stringResource(R.string.tx_empty_title),
-                            description = stringResource(R.string.tx_empty_detail),
-                            icon = Icons.AutoMirrored.Outlined.ReceiptLong,
-                            testTag = "tx_empty",
-                        )
-                    } else {
-                        MoneySurface(testTag = "tx_summary") {
-                            AmountRow(title = stringResource(R.string.tx_spent), amount = formatMoney(lines.spent))
-                            if (!lines.income.isZero()) AmountRow(title = stringResource(R.string.tx_income), amount = formatMoney(lines.income))
-                            if (lines.unassignedCount > 0) {
-                                AmountRow(
-                                    title = stringResource(R.string.tx_unassigned_count),
-                                    amount = lines.unassignedCount.toString(),
-                                    amountColor = MaterialTheme.appColors.warning,
-                                    action = RowAction.Open { actions.onFilter(LineFilter.UNASSIGNED) },
-                                    testTag = "tx_unassigned_count",
-                                )
-                            }
-                            if (lines.pendingCount > 0) {
-                                AmountRow(
-                                    title = stringResource(R.string.tx_pending_count),
-                                    amount = lines.pendingCount.toString(),
-                                    action = RowAction.Open { actions.onFilter(LineFilter.PENDING) },
-                                    testTag = "tx_pending_count",
-                                )
-                            }
-                        }
-                        PillTabs(
-                            options = listOf(
-                                stringResource(R.string.tx_filter_all),
-                                stringResource(R.string.tx_filter_unassigned),
-                                stringResource(R.string.tx_filter_pending),
-                            ),
-                            selectedIndex = filters.indexOf(ui.query.filter),
-                            onSelect = { actions.onFilter(filters[it]) },
-                            modifier = Modifier.testTag("tx_filters"),
-                        )
-                        SearchField(
-                            value = ui.query.text,
-                            onValueChange = actions.onText,
-                            placeholder = stringResource(R.string.search_in_month_placeholder),
-                            testTag = "tx_search",
-                        )
-                        val shown = ui.shown ?: lines.filtered(ui.query.filter)
-                        if (shown.isEmpty()) {
-                            Text(
-                                text = stringResource(R.string.tx_empty_filter),
-                                style = AppType.body,
-                                color = MaterialTheme.appColors.textSecondary,
-                                modifier = Modifier.padding(horizontal = Spacing.s8).testTag("tx_empty_filter"),
-                            )
-                        } else {
-                            MoneySurface(testTag = "tx_lines") {
-                                shown.forEach { line -> LineRow(line, ui, actions) }
-                            }
-                        }
-                    }
-                }
+            TxState.LINES -> {
+                item("summary") { lines?.let { Summary(it) } }
+                item("find") { lines?.let { Find(ui, it, actions) } }
+                if (days.isEmpty()) item("none") { Quiet(stringResource(R.string.tx_empty_filter), Modifier.padding(horizontal = Spacing.s4).testTag("tx_empty_filter")) }
+                items(days, key = { it.date.toString() }) { day -> DayLines(day, ui, actions) }
             }
         }
     }
 }
 
+private enum class TxState { ERROR, LOADING, EMPTY, LINES }
+
+@Composable
+private fun MonthSteps(month: YearMonth, onMonth: (YearMonth) -> Unit) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        HeaderIcon(Icons.AutoMirrored.Outlined.KeyboardArrowLeft, R.string.tx_previous_month, "tx_previous") { onMonth(month.minusMonths(1)) }
+        Text(
+            hebrewMonthYear(month), style = AppType.body, color = MaterialTheme.appColors.textPrimary,
+            textAlign = TextAlign.Center, modifier = Modifier.weight(1f),
+        )
+        HeaderIcon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, R.string.tx_next_month, "tx_next") { onMonth(month.plusMonths(1)) }
+    }
+}
+
+/** What went out, and what came in when something did. */
+@Composable
+private fun Summary(lines: MonthLines) {
+    DataCard(Modifier.testTag("tx_summary")) {
+        Quiet(stringResource(R.string.tx_spent))
+        MoneyFigure(lines.spent, style = AppType.number)
+        if (!lines.income.isZero()) InAndOut(lines.income, lines.spent)
+    }
+}
+
+/** Search, the three ways to look at the list with how many are in each, and one offer to sort what has no category. */
+@Composable
+private fun Find(ui: TransactionsUi, lines: MonthLines, actions: TransactionsActions) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        SearchField(ui.query.text, actions.onText, placeholder = stringResource(R.string.search_in_month_placeholder), testTag = "tx_search")
+        PillTabs(
+            options = listOf(
+                stringResource(R.string.tx_filter_all),
+                counted(R.string.tx_filter_unassigned, lines.unassignedCount),
+                counted(R.string.tx_filter_pending, lines.pendingCount),
+            ),
+            selectedIndex = filters.indexOf(ui.query.filter),
+            onSelect = { actions.onFilter(filters[it]) },
+            modifier = Modifier.testTag("tx_filters"),
+        )
+        if (lines.unassignedCount > 0 && ui.query.filter != LineFilter.UNASSIGNED) {
+            KnowCard(
+                stringResource(R.string.tx_sort, lines.unassignedCount), Modifier.testTag("tx_unassigned_count"),
+                detail = stringResource(R.string.month_unassigned_know_detail), onClick = { actions.onFilter(LineFilter.UNASSIGNED) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun counted(label: Int, count: Int): String =
+    if (count > 0) stringResource(R.string.tx_filter_counted, stringResource(label), count) else stringResource(label)
+
+/** A day, what it cost, and its lines. */
+@Composable
+private fun DayLines(day: LineDay, ui: TransactionsUi, actions: TransactionsActions) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.s4)) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = Spacing.s4).semantics(mergeDescendants = true) { heading() }) {
+            Quiet(day.date.format(dayTitle), Modifier.weight(1f))
+            if (day.spent.isPositive()) Quiet(formatMoney(day.spent))
+        }
+        MoneySurface(testTag = "tx_lines") { day.lines.forEach { line -> LineRow(line, ui, actions, dated = false) } }
+    }
+}
+
+private val dayTitle: DateTimeFormatter = DateTimeFormatter.ofPattern("EEEE d.M", Locale.forLanguageTag("he"))
 private val dayFormat: DateTimeFormatter = DateTimeFormatter.ofPattern("d.M")
 
 @Composable
-internal fun LineRow(line: MonthLine, ui: TransactionsUi, actions: TransactionsActions) {
+internal fun LineRow(line: MonthLine, ui: TransactionsUi, actions: TransactionsActions, dated: Boolean = true) {
     val colors = MaterialTheme.appColors
     val row = line.row
     val state = when {
@@ -186,10 +204,12 @@ internal fun LineRow(line: MonthLine, ui: TransactionsUi, actions: TransactionsA
     AmountRow(
         title = ui.memory.displayName(row.description),
         amount = amount,
-        detail = stringResource(R.string.tx_line_detail, row.date.format(dayFormat), sourceLabel(row.source), state),
+        detail = if (dated) stringResource(R.string.tx_line_detail, row.date.format(dayFormat), sourceLabel(row.source), state)
+        else stringResource(R.string.tx_line_detail_short, state, sourceLabel(row.source)),
+        detailColor = if (line.unassigned) colors.warning else null,
         amountColor = when {
-            line.unassigned -> colors.warning
-            line.counted -> null
+            line.income -> colors.success
+            line.unassigned || line.counted -> null
             else -> colors.textSecondary
         },
         action = if (line.canCategorise || line.removable || line.income) RowAction.Edit { actions.onLine(line) } else null,

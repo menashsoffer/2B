@@ -150,6 +150,7 @@ fun MoneyScreen(modifier: Modifier = Modifier) {
     }
     OpenTaskFromInbox(appContainer.monthTaskInbox, transactionsViewModel, closeViewModel, titheViewModel, listOf(importViewModel::close, transactionsViewModel::close, trendViewModel::close, summaryViewModel::close, goalsViewModel::close, titheViewModel::close, carViewModel::close, chargingViewModel::close, nowViewModel::close, investViewModel::close, pensionViewModel::close, insuranceViewModel::close, closeViewModel::close, subsViewModel::close, periodViewModel::close))
     val navVms = MoneyNavVms(transactionsViewModel, closeViewModel, summaryViewModel, trendViewModel, goalsViewModel, titheViewModel, carViewModel, pensionViewModel, subsViewModel, periodViewModel, importViewModel, chargingViewModel, nowViewModel, investViewModel, insuranceViewModel)
+    OpenAreaFromInbox(appContainer.monthTaskInbox, navVms)
     val blocked = { shareBlocked(viewModel, goalsViewModel, titheViewModel, pensionViewModel, carViewModel, closeViewModel, importViewModel, chargingViewModel, nowViewModel) }
     SharedImportEffect(appContainer.importInbox, blocked, navVms::closeAll, viewModel::dismissEditor, ::importUris, remember { shareBlockedFlow(viewModel, goalsViewModel, titheViewModel, pensionViewModel, carViewModel, closeViewModel, importViewModel, chargingViewModel, nowViewModel) })
 

@@ -56,14 +56,13 @@
     <string name="month_unassigned_know_detail">כל שיוך מלמד את האפליקציה לפעם הבאה</string>
     <string name="month_plan">התוכנית</string>
     <string name="month_import">ייבוא קובץ</string>
-    <string name="home_no_lines_detail">מה שמוצג כאן הוא %1$s, החודש האחרון עם נתונים</string>
+    <string name="home_no_lines_detail">המספרים כאן הם של %1$s, החודש האחרון עם נתונים</string>
     <string name="home_money_in">הכסף ב%1$s</string>
     <string name="home_hours_in">העבודה ב%1$s</string>
     <string name="home_hours_of">מתוך %1$s שעות</string>
-    <string name="home_hours_ahead">%1$s שעות יותר מהקצב הדרוש. הקו מסמן איפה היית אמור להיות היום.</string>
-    <string name="home_hours_behind">%1$s שעות פחות מהקצב הדרוש. הקו מסמן איפה היית אמור להיות היום.</string>
+    <string name="home_hours_ahead">%1$s שעות מעל הקצב. הקו מסמן איפה כדאי להיות היום.</string>
+    <string name="home_hours_behind">%1$s שעות מתחת לקצב. הקו מסמן איפה כדאי להיות היום.</string>
     <string name="home_hours_on_pace">בדיוק בקצב הדרוש</string>
-    <string name="home_car">הרכב</string>
+    <string name="home_learning_count">%1$d מתוך %2$d</string>
     <string name="home_learning_note">סרטונים היום</string>
-    <string name="home_search">חיפוש</string>
 </resources>
