@@ -20,6 +20,7 @@ import androidx.compose.material.icons.automirrored.outlined.Login
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.Group
 import androidx.compose.material.icons.outlined.ManageAccounts
+import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -53,6 +54,7 @@ data class MeState(
     val email: String? = null,
     val versionName: String = "",
     val versionCode: Int = 0,
+    val exportWorking: Boolean = false,
 )
 
 class MeActions(
@@ -61,6 +63,7 @@ class MeActions(
     val onPreferences: () -> Unit = {},
     val onManageAccount: () -> Unit = {},
     val onSignOut: () -> Unit = {},
+    val onExport: () -> Unit = {},
     /** Debug only: long press on the version line opens the hidden gallery. */
     val onVersionLongPress: (() -> Unit)? = null,
 )
@@ -98,6 +101,15 @@ fun MeContent(state: MeState, actions: MeActions, modifier: Modifier = Modifier)
         MeSection(stringResource(R.string.me_section_app)) {
             MeRow(stringResource(R.string.me_preferences), Icons.Outlined.Tune, "account_settings",
                 actions.onPreferences, subtitle = stringResource(R.string.me_preferences_detail))
+            if (state.signedIn) {
+                MeRow(
+                    stringResource(R.string.export_row),
+                    Icons.Outlined.Share,
+                    "me_export",
+                    { if (!state.exportWorking) actions.onExport() },
+                    subtitle = stringResource(if (state.exportWorking) R.string.export_working else R.string.export_row_detail),
+                )
+            }
         }
         if (state.signedIn) {
             MeSection(stringResource(R.string.me_section_account)) {

@@ -15,6 +15,8 @@ sealed interface UiEvent {
     data class CategoryAssigned(val name: String) : UiEvent
     data class SaveError(val message: String, val retry: () -> Unit) : UiEvent
     data class MonthClosed(val month: java.time.YearMonth) : UiEvent
+    data object ExportEmpty : UiEvent
+    data object ExportFailed : UiEvent
 }
 
 class UiEvents {
