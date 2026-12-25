@@ -22,7 +22,6 @@ import com.menash.myself.R
 import com.menash.myself.core.designsystem.component.LoadingState
 import com.menash.myself.core.designsystem.component.ErrorState
 import com.menash.myself.core.designsystem.component.FloatingNavBarDefaults
-import com.menash.myself.core.designsystem.component.ScreenHeader
 import com.menash.myself.core.designsystem.theme.AppType
 import com.menash.myself.core.designsystem.theme.Motion
 import com.menash.myself.core.designsystem.theme.Spacing

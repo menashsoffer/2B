@@ -16,7 +16,6 @@ import com.menash.myself.feature.money.importer.ImportFile
 import com.menash.myself.feature.money.importer.ImportMemory
 import com.menash.myself.feature.money.importer.ImportReview
 import com.menash.myself.feature.money.importer.MerchantDecision
-import com.menash.myself.feature.money.importer.StoredTransaction
 import com.menash.myself.feature.money.importer.applyDecisions
 import com.menash.myself.feature.money.importer.reviewImport
 import kotlinx.coroutines.CoroutineDispatcher

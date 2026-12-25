@@ -16,10 +16,8 @@ import com.menash.myself.R
 import com.menash.myself.feature.home.ui.combinedGreeting
 import com.menash.myself.feature.home.ui.greetingFor
 import com.menash.myself.feature.home.ui.hebrewDateLine
-import com.menash.myself.shell.PlaceholderTab
 import com.menash.myself.shell.ShellRoute
 import com.menash.myself.shell.ShellTab
-import com.menash.myself.shell.placeholderTabs
 import com.menash.myself.shell.shellTabs
 
 /** The only sample name used by R2 tests and screenshots. */
@@ -62,13 +60,12 @@ fun dateLineText(context: Context): String {
 
 @Composable
 fun HomeContentAtFixedClock(
-    dreamsActive: Int?,
     onOpenRoute: (String) -> Unit = {},
     onOpenAccount: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     HomeContent(
-        state = HomeUiState(firstName = SampleName, dreamsActive = dreamsActive),
+        state = HomeUiState(firstName = SampleName),
         epochMillis = FixedClock.epochMillis,
         onOpenRoute = onOpenRoute,
         onOpenAccount = onOpenAccount,
@@ -94,20 +91,9 @@ fun r2NavBar(
 }
 
 @Composable
-fun r2Placeholder(route: String) {
-    val tab = placeholderTabs.first { item -> item.route == route }
-    PlaceholderTab(
-        title = stringResource(tab.labelRes),
-        icon = tab.icon,
-        route = tab.route,
-    )
-}
-
-@Composable
-fun r2HomeShell(dreamsActive: Int?) {
+fun r2HomeShell() {
     Box(modifier = Modifier.fillMaxSize()) {
         HomeContentAtFixedClock(
-            dreamsActive = dreamsActive,
             modifier = Modifier.fillMaxSize(),
         )
         r2NavBar()

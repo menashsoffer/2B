@@ -188,7 +188,7 @@ private fun backScreens(reselect: MoneyReselectBus): ShellScreens = ShellScreens
             }
         }
     },
-    me = { _, _, onSignedOut, _, _ ->
+    me = { _, _, onSignedOut, _ ->
         TabRootBack()
         Column {
             Text("אני", modifier = Modifier.testTag("screen_me"))

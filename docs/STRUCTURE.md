@@ -3,16 +3,16 @@
 ```text
 com.menash.myself
 ├── MainActivity.kt, MyselfApp.kt
-├── shell/                     AppShell, AppNavHost, ShellTab, GalleryIndex, PlaceholderTab, MainViewModel
+├── shell/                     AppShell, AppNavHost, ShellTab, GalleryIndex, MainViewModel
 ├── core/
-│   ├── auth/  calendar/  crash/  di/  time/  ui/
+│   ├── auth/  crash/  di/  time/  ui/
 │   ├── designsystem/          theme/, component/, gallery/
 │   ├── domain/                model/, search/, util/
 │   ├── external/              boi/, hebcal/
-│   └── data/                  account/, mapper/, model/, repository/(impl/), session/, legacy/
+│   └── data/                  account/, mapper/, repository/(impl/), session/, legacy/
 ├── feature/
 │   ├── money/                 state + ViewModels; ui/, domain/, importer/, data/, search/
-│   └── account, home, me, life, more, settings, tasks, dreams, inbox, fitness, household, calendar, importcatalog
+│   └── account, home, me, settings, household
 │                              ViewModel(s) at the root (when present) + ui/
 └── e2e/stories/               סיפורים בדיוניים לבניית e2e ולבדיקות
 ```

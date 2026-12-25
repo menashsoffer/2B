@@ -21,7 +21,6 @@
     <string name="summary_periodic">קרנות תקופתיות</string>
     <string name="summary_periodic_detail">נצבר %1$s · יצא %2$s</string>
     <string name="summary_periodic_ahead">יצא %1$s לפני שנצבר</string>
-    <string name="summary_periodic_left">נשאר לשנה</string>
     <string name="summary_net_worth">שווי נקי בסוף החודש</string>
     <string name="summary_net_worth_unknown">היתרות של החודש הזה לא ידועות, אז אין כאן שווי נקי</string>
     <string name="summary_plan">להתאים את התוכנית?</string>
