@@ -7,15 +7,12 @@ import com.menash.myself.core.external.boi.BoiRateStore
 import com.menash.myself.core.external.boi.BoiStalenessPolicy
 import com.menash.myself.core.external.boi.BoiSyncWorker
 import com.menash.myself.core.external.boi.boiDataStore
-import com.menash.myself.core.external.hebcal.HebcalCalendarItem
-import com.menash.myself.core.external.hebcal.HebcalData
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -95,21 +92,6 @@ class ExternalDataRefreshTest {
         assertTrue(BoiStalenessPolicy.isStale(thursday, fetchedThursday, friday1300))
     }
 
-    @Test
-    fun testHebcalCurrentHebrewDateMatching() {
-        val today = LocalDate.now(ZoneId.of("Asia/Jerusalem"))
-        val todayStr = today.format(java.time.format.DateTimeFormatter.ISO_LOCAL_DATE)
-
-        val items = listOf(
-            HebcalCalendarItem(title = "Day 1", date = "${todayStr}T00:00:00+02:00", category = "day", hebrew = "י".repeat(3) + " תשרי")
-        )
-
-        val hebcalData = HebcalData(cityName = "Tel Aviv", geonameid = 293397, items = items, fetchedAt = Instant.now())
-        assertEquals("י".repeat(3) + " תשרי", hebcalData.currentHebrewDate)
-
-        val emptyHebcalData = HebcalData(cityName = "Tel Aviv", geonameid = 293397, items = emptyList(), fetchedAt = Instant.now())
-        assertNull(emptyHebcalData.currentHebrewDate)
-    }
     @Test
     fun testWorkerDelay() {
         val israelZone = ZoneId.of("Asia/Jerusalem")

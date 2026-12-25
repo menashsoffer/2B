@@ -8,7 +8,7 @@ com.menash.myself
 │   ├── auth/  crash/  di/  time/  ui/
 │   ├── designsystem/          theme/, component/, gallery/
 │   ├── domain/                model/, search/, util/
-│   ├── external/              boi/, hebcal/
+│   ├── external/              boi/
 │   └── data/                  account/, mapper/, repository/(impl/), session/, legacy/
 ├── feature/
 │   ├── money/                 state + ViewModels; ui/, domain/, importer/, data/, search/
