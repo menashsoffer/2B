@@ -131,6 +131,8 @@ class FirestoreMoneyRepository(
                 reportError("observeMoney:${collection.path}", error)
                 // The charging log never blocks the rest of the money, e.g. before its rules are deployed.
                 if (collection == MoneyCollection.CHARGES) trySend(emptyList())
+                // Bank accounts never block the rest of the money, e.g. before its rules are deployed.
+                else if (collection == MoneyCollection.BANK_ACCOUNTS) trySend(emptyList())
                 else if (failOnError) close(error)
                 return@addSnapshotListener
             }
