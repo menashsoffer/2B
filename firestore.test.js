@@ -333,7 +333,7 @@ const FIXTURES_DIR = path.join(__dirname, "firestore-fixtures", "money");
 const MONEY_COLLECTIONS = [
   "cards", "incomes", "fixedExpenses", "subscriptions", "variableBudgets",
   "installments", "periodicBudgets", "debts", "savings", "assets", "categories",
-  "transactions", "merchantMemory", "sourceClosures", "goals", "donations", "tithe", "averagesSettings", "closedMonths", "pensionFunds", "car", "charges",
+  "transactions", "merchantMemory", "sourceClosures", "goals", "donations", "tithe", "averagesSettings", "closedMonths", "pensionFunds", "car", "charges", "bankAccounts",
 ];
 
 function fixtures(collection) {
@@ -404,7 +404,7 @@ const REQUIRED = {
   cards: "name", incomes: "titheRate", fixedExpenses: "klass", subscriptions: "renewalDate", variableBudgets: "amounts",
   installments: "total", periodicBudgets: "categoryId", debts: "creditor", savings: "accumulated", assets: "liquid",
   categories: "klass", goals: "allocated", donations: "submittedForTaxRefund", tithe: "startMonth", closedMonths: "closedOn",
-  car: "fields", pensionFunds: "feeOnBalance", transactions: "status", merchantMemory: "key", sourceClosures: "closedFrom", charges: "kwh",
+  car: "fields", pensionFunds: "feeOnBalance", transactions: "status", merchantMemory: "key", sourceClosures: "closedFrom", charges: "kwh", bankAccounts: "asOf",
 };
 // A number field, pushed past its allowed range (agorot beyond ±₪100M, or a day / count / horizon too big).
 const OUT_OF_RANGE = {
@@ -416,7 +416,7 @@ const OUT_OF_RANGE = {
 const MONTH_OR_DATE = {
   installments: "firstMonth", periodicBudgets: "yearStartMonth", savings: "maturity", goals: "targetMonth", tithe: "startMonth",
   subscriptions: "renewalDate", debts: "asOf", assets: "lastUpdated", donations: "date", closedMonths: "closedOn",
-  averagesSettings: "averagesFrom", pensionFunds: "lastUpdated", transactions: "date", sourceClosures: "closedFrom", charges: "date",
+  averagesSettings: "averagesFrom", pensionFunds: "lastUpdated", transactions: "date", sourceClosures: "closedFrom", charges: "date", bankAccounts: "asOf",
 };
 // An enum field and a value the app never writes.
 const ENUM = {
@@ -464,6 +464,19 @@ test("Money charges: no negative or unreadable amounts, and the date stays in it
   await assertFails(ref.set({ ...base, pricePerKwh: "1e5" }));
   await assertFails(ref.set({ ...base, parking: -100 }));
   await assertFails(ref.set({ ...base, year: base.year + 1 }));
+});
+
+test("Money bankAccounts: rejects a bad rate string, a non-integer balance and a missing asOf", async () => {
+  await setupHousehold();
+  const ref = moneyDb().collection("bankAccounts").doc("acct-1");
+  const base = fixtures("bankAccounts")[0].doc;
+  await assertFails(ref.set({ ...base, creditRatePercent: "6.25000" }));
+  await assertFails(ref.set({ ...base, overdraftRatePercent: "101" }));
+  await assertFails(ref.set({ ...base, balance: 1.5 }));
+  await assertFails(ref.set({ ...base, balance: 100000000001 }));
+  await assertFails(ref.set({ ...base, creditLine: -1 }));
+  const { asOf, ...missingAsOf } = base;
+  await assertFails(ref.set(missingAsOf));
 });
 
 test("Money: settings documents and closed months only under their own ids", async () => {

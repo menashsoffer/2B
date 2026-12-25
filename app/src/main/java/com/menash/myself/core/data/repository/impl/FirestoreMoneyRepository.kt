@@ -182,6 +182,7 @@ class FirestoreMoneyRepository(
             car = entries.filterIsInstance<MoneyEntry.CarEntry>().firstOrNull()?.value,
             pensionFunds = entries.filterIsInstance<MoneyEntry.PensionFundEntry>().map { it.value },
             charges = entries.filterIsInstance<MoneyEntry.ChargeEntry>().map { it.value },
+            bankAccounts = entries.filterIsInstance<MoneyEntry.BankAccountEntry>().map { it.value },
         )
     }
 }
