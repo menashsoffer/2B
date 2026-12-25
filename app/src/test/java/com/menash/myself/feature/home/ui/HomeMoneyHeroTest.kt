@@ -129,7 +129,7 @@ class HomeMoneyHeroTest {
     fun hoursAppearOnlyAfterADayWasReported_andNeverHoldTheMoneyBack() {
         val hours = kotlinx.coroutines.flow.MutableSharedFlow<HoursData>(replay = 1)
         val repo = object : HoursRepository {
-            override fun observe(): Flow<HoursData> = hours
+            override fun observe(): kotlinx.coroutines.flow.Flow<HoursData> = hours
             override suspend fun write(update: HoursUpdate) = Unit
             override suspend fun saveSettings(settings: HoursSettings) = Unit
             override suspend fun undo(plan: UndoPlan.Restore) = Unit
