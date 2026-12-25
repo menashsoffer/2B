@@ -39,7 +39,6 @@
     <string name="tithe_submitted">הוגש לזיכוי</string>
     <string name="tithe_no_organisation">תרומה</string>
     <string name="tithe_settings">הגדרות החישוב</string>
-    <string name="tithe_back">חזרה</string>
     <string name="tithe_donation_new">תרומה חדשה</string>
     <string name="tithe_donation_edit">עריכת תרומה</string>
     <string name="tithe_field_amount">סכום</string>

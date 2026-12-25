@@ -12,7 +12,6 @@ import com.menash.myself.feature.money.SourceFreshness
  */
 data class HomeUiState(
     val firstName: String? = null,
-    val dreamsActive: Int? = null,
     val moneySurplus: Money? = null,
     val moneyLeftForCurrent: Money? = null,
     /** The budget [moneyLeftForCurrent] is left of; it sets how full the money vessel is. */

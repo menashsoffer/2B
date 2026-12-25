@@ -24,7 +24,6 @@
     <string name="pension_stale">לא עודכן מעל 4 חודשים</string>
     <string name="pension_liquid">נזילה</string>
     <string name="pension_liquid_on">נזילה מ-%1$s</string>
-    <string name="pension_back">חזרה</string>
     <string name="pension_form_new">קרן חדשה</string>
     <string name="pension_form_edit">עדכון קרן</string>
     <string name="pension_field_provider">שם הקרן או החברה</string>

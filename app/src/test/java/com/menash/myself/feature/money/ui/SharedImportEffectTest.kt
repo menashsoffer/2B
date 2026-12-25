@@ -9,7 +9,6 @@ import com.menash.myself.core.data.session.DefaultErrorReporter
 import com.menash.myself.core.designsystem.theme.MyApplicationTheme
 import com.menash.myself.feature.money.CarViewModel
 import com.menash.myself.feature.money.ChargingViewModel
-import com.menash.myself.feature.money.CategoryTrendViewModel
 import com.menash.myself.feature.money.FakeMoneyRepository
 import com.menash.myself.feature.money.FakeTransactionRepository
 import com.menash.myself.feature.money.GoalsViewModel
@@ -20,19 +19,15 @@ import com.menash.myself.feature.money.MoneySamples
 import com.menash.myself.feature.money.MoneyViewModel
 import com.menash.myself.feature.money.MonthCloseUi
 import com.menash.myself.feature.money.MonthCloseViewModel
-import com.menash.myself.feature.money.MonthSummaryViewModel
 import com.menash.myself.feature.money.PensionViewModel
-import com.menash.myself.feature.money.PeriodViewModel
 import com.menash.myself.feature.money.PlanBasis
 import com.menash.myself.feature.money.PlanImportDraft
 import com.menash.myself.feature.money.StatementSource
-import com.menash.myself.feature.money.SubscriptionsViewModel
 import com.menash.myself.feature.money.TitheViewModel
 import com.menash.myself.feature.money.importer.ImportPlan
 import com.menash.myself.feature.money.importer.ImportReview
 import com.menash.myself.feature.money.importer.MerchantDecision
 import com.menash.myself.feature.money.importer.Source
-import java.math.BigDecimal
 import java.time.Month
 import java.time.YearMonth
 import kotlinx.coroutines.flow.MutableStateFlow

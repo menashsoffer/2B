@@ -212,7 +212,7 @@ private fun harnessScreens(
             ) { Text("עריכה") }
         }
     },
-    me = { current, onSignIn, _, _, _ ->
+    me = { current, onSignIn, _, _ ->
         RequireSignInEffect(navController) { resumed.value = true }
         var saved by rememberSaveable { mutableStateOf("ריק") }
         Column {

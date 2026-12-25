@@ -21,7 +21,6 @@ class ShellScreens(
         onRequestSignIn: () -> Unit,
         onSignedOut: () -> Unit,
         onOpenHousehold: () -> Unit,
-        onOpenRoute: (String) -> Unit,
     ) -> Unit,
     val signIn: @Composable (onSuccess: () -> Unit, onClose: () -> Unit) -> Unit,
     val hours: @Composable () -> Unit = { HoursScreen() },
@@ -36,13 +35,12 @@ fun defaultShellScreens(): ShellScreens = ShellScreens(
         )
     },
     money = { MoneyScreen() },
-    me = { session, onRequestSignIn, onSignedOut, onOpenHousehold, onOpenRoute ->
+    me = { session, onRequestSignIn, onSignedOut, onOpenHousehold ->
         MeScreen(
             session = session,
             onRequestSignIn = onRequestSignIn,
             onSignedOut = onSignedOut,
             onOpenHousehold = onOpenHousehold,
-            onOpenRoute = onOpenRoute,
         )
     },
     signIn = { onSuccess, onClose ->

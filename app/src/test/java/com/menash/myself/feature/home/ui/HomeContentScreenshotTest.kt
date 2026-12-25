@@ -25,56 +25,22 @@ class HomeContentScreenshotTest {
     val composeRule = createComposeRule()
 
     @Test
-    fun homeEmpty_light_font10() = capture(darkTheme = false, fontScale = 1.0f, dreamsActive = null)
+    fun homeEmpty_light_font10() = capture(darkTheme = false, fontScale = 1.0f)
 
     @Test
-    fun homeEmpty_light_font13() = capture(darkTheme = false, fontScale = 1.3f, dreamsActive = null)
-
-    @Test
-    @Config(sdk = [36], qualifiers = DarkQualifiers)
-    fun homeEmpty_dark_font10() = capture(darkTheme = true, fontScale = 1.0f, dreamsActive = null)
+    fun homeEmpty_light_font13() = capture(darkTheme = false, fontScale = 1.3f)
 
     @Test
     @Config(sdk = [36], qualifiers = DarkQualifiers)
-    fun homeEmpty_dark_font13() = capture(darkTheme = true, fontScale = 1.3f, dreamsActive = null)
-
-    @Test
-    fun homeDreams4_light_font10() = capture(darkTheme = false, fontScale = 1.0f, dreamsActive = 4)
-
-    @Test
-    fun homeDreams4_light_font13() = capture(darkTheme = false, fontScale = 1.3f, dreamsActive = 4)
+    fun homeEmpty_dark_font10() = capture(darkTheme = true, fontScale = 1.0f)
 
     @Test
     @Config(sdk = [36], qualifiers = DarkQualifiers)
-    fun homeDreams4_dark_font10() = capture(darkTheme = true, fontScale = 1.0f, dreamsActive = 4)
+    fun homeEmpty_dark_font13() = capture(darkTheme = true, fontScale = 1.3f)
 
-    @Test
-    @Config(sdk = [36], qualifiers = DarkQualifiers)
-    fun homeDreams4_dark_font13() = capture(darkTheme = true, fontScale = 1.3f, dreamsActive = 4)
-
-    @Test
-    fun homeDreams128_light_font13() = capture(darkTheme = false, fontScale = 1.3f, dreamsActive = 128)
-
-    @Test
-    @Config(sdk = [36], qualifiers = DarkQualifiers)
-    fun homeDreams128_dark_font13() = capture(darkTheme = true, fontScale = 1.3f, dreamsActive = 128)
-
-    @Test
-    fun homeRelease_light_font10() {
-        org.junit.Assert.assertEquals(listOf("home", "money", "hours", "me"),
-            com.menash.myself.shell.shellTabsFor(false).map { it.route })
-        composeRule.captureR2Screen(darkTheme = false, fontScale = 1.0f) {
-            HomeContent(
-                state = HomeUiState(firstName = com.menash.myself.testing.SampleName),
-                epochMillis = com.menash.myself.testing.FixedClock.epochMillis,
-                onOpenRoute = {}, onOpenAccount = {}, debug = false,
-            )
-        }
-    }
-
-    private fun capture(darkTheme: Boolean, fontScale: Float, dreamsActive: Int?) {
+    private fun capture(darkTheme: Boolean, fontScale: Float) {
         composeRule.captureR2Screen(darkTheme = darkTheme, fontScale = fontScale) {
-            HomeContentAtFixedClock(dreamsActive = dreamsActive)
+            HomeContentAtFixedClock()
         }
     }
 }

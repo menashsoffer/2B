@@ -144,61 +144,21 @@ class PaletteGuardTest {
     )
 
     private val colorAllowList = setOf(
-        "java/com/menash/myself/feature/calendar/ui/CalendarScreen.kt",
-        "java/com/menash/myself/feature/importcatalog/ui/FileCatalogScreen.kt",
-        "java/com/menash/myself/feature/dreams/ui/DreamCardComponents.kt",
-        "java/com/menash/myself/feature/fitness/ui/FitnessScreen.kt",
-        "java/com/menash/myself/feature/home/ui/LifeHomeCards.kt",
-        "java/com/menash/myself/feature/home/ui/LifeHomeScreen.kt",
-        "java/com/menash/myself/feature/home/ui/LifeHomeSections.kt",
         "java/com/menash/myself/feature/household/ui/HouseholdCardComponents.kt",
-        "java/com/menash/myself/feature/inbox/ui/InboxTriageScreen.kt",
-        "java/com/menash/myself/feature/tasks/ui/TaskCardComponents.kt",
-        "java/com/menash/myself/feature/tasks/ui/TaskDialogs.kt",
     )
 
     private val legacyChromeAllowList = setOf(
         "java/com/menash/myself/core/auth/SignInScreen.kt",
-        "java/com/menash/myself/feature/calendar/ui/CalendarScreen.kt",
-        "java/com/menash/myself/feature/importcatalog/ui/FileCatalogScreen.kt",
-        "java/com/menash/myself/feature/importcatalog/ui/CsvMappingDialog.kt",
-        "java/com/menash/myself/feature/dreams/ui/DreamCardComponents.kt",
-        "java/com/menash/myself/feature/dreams/ui/DreamsScreen.kt",
-        "java/com/menash/myself/feature/fitness/ui/FitnessScreen.kt",
-        "java/com/menash/myself/feature/home/ui/HomeHebcalCard.kt",
-        "java/com/menash/myself/feature/home/ui/LifeHomeCards.kt",
-        "java/com/menash/myself/feature/home/ui/LifeHomeScreen.kt",
-        "java/com/menash/myself/feature/home/ui/LifeHomeSections.kt",
         "java/com/menash/myself/feature/household/ui/HouseholdCardComponents.kt",
         "java/com/menash/myself/feature/household/ui/HouseholdScreen.kt",
-        "java/com/menash/myself/feature/inbox/ui/InboxTriageScreen.kt",
-        "java/com/menash/myself/feature/more/ui/MoreScreen.kt",
         "java/com/menash/myself/feature/settings/ui/CityPickerDialog.kt",
         "java/com/menash/myself/feature/settings/ui/SettingsDialog.kt",
-        "java/com/menash/myself/feature/tasks/ui/TaskCardComponents.kt",
-        "java/com/menash/myself/feature/tasks/ui/TasksScreen.kt",
     )
 
     private val fontSizeAllowList = setOf(
         "java/com/menash/myself/core/auth/SignInScreen.kt",
-        "java/com/menash/myself/feature/calendar/ui/CalendarScreen.kt",
-        "java/com/menash/myself/feature/importcatalog/ui/FileCatalogScreen.kt",
-        "java/com/menash/myself/feature/importcatalog/ui/CsvMappingDialog.kt",
-        "java/com/menash/myself/feature/dreams/ui/DreamCardComponents.kt",
-        "java/com/menash/myself/feature/dreams/ui/DreamDialogs.kt",
-        "java/com/menash/myself/feature/dreams/ui/DreamsScreen.kt",
-        "java/com/menash/myself/feature/fitness/ui/FitnessScreen.kt",
-        "java/com/menash/myself/feature/home/ui/HomeHebcalCard.kt",
-        "java/com/menash/myself/feature/home/ui/LifeHomeCards.kt",
-        "java/com/menash/myself/feature/home/ui/LifeHomeScreen.kt",
-        "java/com/menash/myself/feature/home/ui/LifeHomeSections.kt",
         "java/com/menash/myself/feature/household/ui/HouseholdCardComponents.kt",
-        "java/com/menash/myself/feature/inbox/ui/InboxTriageScreen.kt",
-        "java/com/menash/myself/feature/more/ui/MoreScreen.kt",
         "java/com/menash/myself/feature/settings/ui/CityPickerDialog.kt",
         "java/com/menash/myself/feature/settings/ui/SettingsDialog.kt",
-        "java/com/menash/myself/feature/tasks/ui/TaskCardComponents.kt",
-        "java/com/menash/myself/feature/tasks/ui/TaskDialogs.kt",
-        "java/com/menash/myself/feature/tasks/ui/TasksScreen.kt",
     )
 }

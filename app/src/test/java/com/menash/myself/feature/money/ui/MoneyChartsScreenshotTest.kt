@@ -41,7 +41,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import java.time.YearMonth
 
 /**
  * The money charts with full data: classes and top categories in an imported month, and in the big

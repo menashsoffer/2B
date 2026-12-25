@@ -4,21 +4,13 @@ import android.content.Context
 import androidx.compose.runtime.compositionLocalWithComputedDefaultOf
 import androidx.compose.ui.platform.LocalContext
 import com.menash.myself.MyselfApp
-import com.menash.myself.core.data.repository.DreamRepository
 import com.menash.myself.core.data.repository.ExchangeRateRepository
-import com.menash.myself.core.data.repository.FitnessRepository
 import com.menash.myself.core.data.repository.HebcalRepository
 import com.menash.myself.core.data.repository.HouseholdRepositoryInterface
-import com.menash.myself.core.data.repository.InboxRepository
 import com.menash.myself.core.data.repository.SettingsRepository
-import com.menash.myself.core.data.repository.TaskRepository
 import com.menash.myself.core.data.repository.impl.BoiExchangeRateRepository
-import com.menash.myself.core.data.repository.impl.FirestoreDreamRepository
-import com.menash.myself.core.data.repository.impl.FirestoreFitnessRepository
 import com.menash.myself.core.data.repository.impl.FirestoreHoursRepository
 import com.menash.myself.core.data.repository.impl.FirestoreHouseholdRepository
-import com.menash.myself.core.data.repository.impl.FirestoreInboxRepository
-import com.menash.myself.core.data.repository.impl.FirestoreTaskRepository
 import com.menash.myself.core.data.repository.impl.HebcalRepositoryImpl
 import com.menash.myself.core.data.repository.impl.RoomSettingsRepository
 import com.menash.myself.core.data.session.DefaultErrorReporter
@@ -34,7 +26,6 @@ import com.menash.myself.core.external.hebcal.hebcalDataStore
 import com.menash.myself.core.data.legacy.AppDatabase
 import com.menash.myself.core.data.legacy.firestore.FirestoreManager
 import com.menash.myself.core.data.legacy.firestore.HouseholdRepository
-import com.menash.myself.core.data.legacy.firestore.LifeHubRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -77,7 +68,6 @@ class AppContainer(private val context: Context) {
     private val appDao by lazy { appDatabase.appDao() }
 
     private val firestore by lazy { FirestoreManager.get(context) }
-    private val rawLifeHubRepository by lazy { LifeHubRepository(firestore) }
     private val rawHouseholdRepository by lazy { HouseholdRepository(firestore) { accountDeletionPending.uid.value } }
 
     // Single source of truth for active household (survives Activity recreation)
@@ -105,11 +95,6 @@ class AppContainer(private val context: Context) {
     // Room repository for local settings (offline data)
     val settingsRepository: SettingsRepository by lazy { RoomSettingsRepository(appDao) }
 
-    // Firestore repositories for shared household items
-    val taskRepository: TaskRepository by lazy { FirestoreTaskRepository(rawLifeHubRepository, householdSession) }
-    val dreamRepository: DreamRepository by lazy { FirestoreDreamRepository(rawLifeHubRepository, householdSession) }
-    val inboxRepository: InboxRepository by lazy { FirestoreInboxRepository(rawLifeHubRepository, householdSession) }
-    val fitnessRepository: FitnessRepository by lazy { FirestoreFitnessRepository(rawLifeHubRepository) }
     val householdRepository: HouseholdRepositoryInterface by lazy { FirestoreHouseholdRepository(rawHouseholdRepository, householdSession) }
 
     // Money pillar: household-shared Firestore documents read by the money engine
@@ -135,18 +120,16 @@ class AppContainer(private val context: Context) {
     val errorFlow: Flow<String?> by lazy {
         combine(
             errorReporter.errorState,
-            rawLifeHubRepository.errorFlow,
             rawHouseholdRepository.errorFlow,
             firestoreMoneyRepository.errorFlow,
             firestoreTransactionRepository.errorFlow,
-        ) { vmErr, lifeErr, hhErr, moneyErr, importErr ->
-            vmErr ?: lifeErr ?: hhErr ?: moneyErr ?: importErr
+        ) { vmErr, hhErr, moneyErr, importErr ->
+            vmErr ?: hhErr ?: moneyErr ?: importErr
         }.combine(firestoreHoursRepository.errorFlow) { others, hoursErr -> others ?: hoursErr }
     }
 
     fun clearErrors() {
         errorReporter.clearError()
-        rawLifeHubRepository.clearError()
         rawHouseholdRepository.clearError()
         firestoreMoneyRepository.clearError()
         firestoreTransactionRepository.clearError()

@@ -1,7 +1,6 @@
 package com.menash.myself.core.designsystem
 
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
 import com.menash.myself.core.designsystem.component.MoneyFormatter
 import com.menash.myself.core.designsystem.theme.ColorTokens
 import com.menash.myself.core.domain.model.ForWhom

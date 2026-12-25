@@ -48,7 +48,7 @@ class HomeChromeTest {
         val context = ApplicationProvider.getApplicationContext<Context>()
         composeRule.setContent {
             MyApplicationTheme {
-                r2HomeShell(dreamsActive = null)
+                r2HomeShell()
             }
         }
         val root = composeRule.onRoot().fetchSemanticsNode()

@@ -9,10 +9,7 @@ import com.menash.myself.R
 import com.menash.myself.core.data.session.DefaultErrorReporter
 import com.menash.myself.core.designsystem.component.MoneyFormatter
 import com.menash.myself.core.designsystem.theme.MyApplicationTheme
-import com.menash.myself.core.data.repository.DreamRepository
-import com.menash.myself.core.domain.model.Dream
 import com.menash.myself.core.domain.model.Money
-import com.menash.myself.core.domain.model.VisibilityFilter
 import com.menash.myself.feature.home.HomeViewModel
 import com.menash.myself.feature.hours.data.HoursData
 import com.menash.myself.feature.hours.data.HoursRepository
@@ -31,9 +28,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
@@ -68,17 +63,7 @@ class HomeMoneyHeroTest {
         Dispatchers.resetMain()
     }
 
-    private val noDreams = object : DreamRepository {
-        override fun observeDreams(listFilter: String?, filter: VisibilityFilter): Flow<List<Dream>> = flowOf(emptyList())
-        override suspend fun createDream(dream: Dream) = Unit
-        override suspend fun updateDreamStatus(dreamId: String, status: String, isPrivate: Boolean) = Unit
-        override suspend fun updateDreamSavings(dreamId: String, savedAmount: Money, isPrivate: Boolean) = Unit
-        override suspend fun updateDreamAppIdea(dreamId: String, questions: Map<String, String>, nextAction: String, isPrivate: Boolean) = Unit
-        override suspend fun deleteDream(dreamId: String, isPrivate: Boolean) = Unit
-    }
-
     private fun viewModel(repository: FakeMoneyRepository) = HomeViewModel(
-        dreamRepository = noDreams,
         errorReporter = DefaultErrorReporter(),
         moneyRepository = repository,
         usdRates = MutableStateFlow(MoneySamples.rate),
@@ -128,7 +113,7 @@ class HomeMoneyHeroTest {
                 categoryId = null,
             ),
         )
-        val vm = HomeViewModel(noDreams, DefaultErrorReporter(), FakeMoneyRepository(MoneySamples.filled),
+        val vm = HomeViewModel(DefaultErrorReporter(), FakeMoneyRepository(MoneySamples.filled),
             MutableStateFlow(MoneySamples.rate), { MoneySamples.today }, stored)
         val collected = mutableListOf<HomeUiState>()
         val job = CoroutineScope(Dispatchers.Main).launch { vm.uiState.collect { collected += it } }
@@ -149,7 +134,7 @@ class HomeMoneyHeroTest {
             override suspend fun saveSettings(settings: HoursSettings) = Unit
             override suspend fun undo(plan: UndoPlan.Restore) = Unit
         }
-        val vm = HomeViewModel(noDreams, DefaultErrorReporter(), FakeMoneyRepository(MoneySamples.filled),
+        val vm = HomeViewModel(DefaultErrorReporter(), FakeMoneyRepository(MoneySamples.filled),
             MutableStateFlow(MoneySamples.rate), { MoneySamples.today }, hours = repo)
         val collected = mutableListOf<HomeUiState>()
         val job = CoroutineScope(Dispatchers.Main).launch { vm.uiState.collect { collected += it } }
@@ -160,6 +145,13 @@ class HomeMoneyHeroTest {
         hours.tryEmit(HoursData(ready = true, days = mapOf(day.date to day)))
         assertEquals(60.0, collected.last().hours!!.credited, 0.001)
         job.cancel()
+    }
+
+    @Test
+    fun factory_createsTheHomeViewModel() {
+        val vm = HomeViewModel.factory(DefaultErrorReporter(), FakeMoneyRepository(MoneySamples.filled),
+            MutableStateFlow(MoneySamples.rate), { MoneySamples.today }).create(HomeViewModel::class.java)
+        org.junit.Assert.assertNotNull(vm.uiState)
     }
 
     @Test
