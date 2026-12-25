@@ -93,7 +93,7 @@ class MoneyNavVms(
     val period: PeriodViewModel,
     val import: ImportViewModel,
     val charging: ChargingViewModel,
-    val now: NowViewModel,
+    val now: NowViewModel? = null,
 ) {
     fun closeAll() {
         import.close()
@@ -104,7 +104,7 @@ class MoneyNavVms(
         tithe.close()
         car.close()
         charging.close()
-        now.close()
+        now?.close()
         pension.close()
         close.close()
         subscriptions.close()
@@ -118,7 +118,7 @@ class MoneyNavVms(
             MoneyPlace.Tithe -> tithe.open()
             MoneyPlace.Car -> car.open()
             MoneyPlace.Charging -> charging.open()
-            MoneyPlace.Now -> now.open()
+            MoneyPlace.Now -> now?.open()
             MoneyPlace.Pension -> pension.open()
             MoneyPlace.Subscriptions -> subscriptions.open()
             MoneyPlace.Period -> period.open()
