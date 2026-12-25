@@ -9,6 +9,7 @@ import com.menash.myself.feature.money.domain.insuranceSnapshot
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
+import java.time.format.ResolverStyle
 
 /** "ביטוחים": [snapshot] is null while no policy is stored. [policies] are grouped by kind (enum order), then insurer. */
 data class InsuranceView(val policies: List<InsurancePolicy>, val snapshot: InsuranceSnapshot?)
@@ -36,7 +37,7 @@ data class InsuranceDraft(
 
 enum class InsuranceField { INSURER, INSURED, PREMIUM, RENEWS_ON }
 
-val insuranceDateFormat: DateTimeFormatter = DateTimeFormatter.ofPattern("d.M.yyyy")
+val insuranceDateFormat: DateTimeFormatter = DateTimeFormatter.ofPattern("d.M.uuuu").withResolverStyle(ResolverStyle.STRICT)
 
 fun insuranceDraftOf(policy: InsurancePolicy) = InsuranceDraft(
     policy.id, policy.kind, policy.insurer, policy.name, policy.insured.joinToString(", "),
