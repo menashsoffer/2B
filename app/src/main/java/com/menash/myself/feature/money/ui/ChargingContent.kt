@@ -1,17 +1,12 @@
 package com.menash.myself.feature.money.ui
 
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -20,30 +15,20 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.unit.dp
 import com.menash.myself.R
 import com.menash.myself.core.designsystem.component.FloatingNavBarDefaults
+import com.menash.myself.core.designsystem.component.LiquidTube
 import com.menash.myself.core.designsystem.component.LiquidVessel
 import com.menash.myself.core.designsystem.component.MoneyFormatter
 import com.menash.myself.core.designsystem.component.PillTabs
 import com.menash.myself.core.designsystem.component.PrimaryButton
-import com.menash.myself.core.designsystem.theme.AppShapes
 import com.menash.myself.core.designsystem.theme.AppType
-import com.menash.myself.core.designsystem.theme.LiquidColors
-import com.menash.myself.core.designsystem.theme.Motion
 import com.menash.myself.core.designsystem.theme.Spacing
 import com.menash.myself.core.designsystem.theme.appColors
 import com.menash.myself.core.domain.model.Money
@@ -188,36 +173,12 @@ private fun Months(months: List<ChargeMonth>) {
             ) {
                 months.forEachIndexed { index, month ->
                     Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Tube(month.total.agorot / most.toFloat(), index)
+                        LiquidTube(month.total.agorot / most.toFloat(), index)
                         Text(month.month.monthValue.toString(), style = AppType.caption, color = colors.textSecondary)
                     }
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun Tube(share: Float, index: Int) {
-    var poured by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { poured = true }
-    val duration = Motion.duration(Motion.medium)
-    val level by animateFloatAsState(
-        targetValue = if (poured) share else 0f,
-        animationSpec = tween(duration * 3, delayMillis = if (duration == 0) 0 else index * 45, easing = Motion.easing),
-        label = "charging_month",
-    )
-    Box(
-        modifier = Modifier.fillMaxWidth().height(96.dp).clip(AppShapes.pill).background(LiquidColors.emptyBar),
-        contentAlignment = Alignment.BottomCenter,
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .fillMaxHeight(level.coerceIn(0f, 1f))
-                .clip(AppShapes.pill)
-                .background(Brush.verticalGradient(listOf(LiquidColors.top, LiquidColors.middle, LiquidColors.bottom))),
-        )
     }
 }
 

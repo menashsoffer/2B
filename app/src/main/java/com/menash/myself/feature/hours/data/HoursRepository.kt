@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.Flow
 import java.time.LocalDate
 
 data class HoursData(
+    val signedIn: Boolean = true,
     /** False until the signed-in user's days were read. */
     val ready: Boolean = false,
     val days: Map<LocalDate, WorkDay> = emptyMap(),
@@ -21,7 +22,8 @@ interface HoursRepository {
     /** Writes the update's day and the update itself together, so the log can never miss a write. */
     suspend fun write(update: HoursUpdate)
 
-    suspend fun saveSettings(settings: HoursSettings)
+    /** Puts the day back and marks the update undone, in one write. */
+    suspend fun undo(plan: UndoPlan.Restore)
 }
 
 sealed interface UndoPlan {

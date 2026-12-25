@@ -15,6 +15,7 @@ import com.menash.myself.core.data.repository.TaskRepository
 import com.menash.myself.core.data.repository.impl.BoiExchangeRateRepository
 import com.menash.myself.core.data.repository.impl.FirestoreDreamRepository
 import com.menash.myself.core.data.repository.impl.FirestoreFitnessRepository
+import com.menash.myself.core.data.repository.impl.FirestoreHoursRepository
 import com.menash.myself.core.data.repository.impl.FirestoreHouseholdRepository
 import com.menash.myself.core.data.repository.impl.FirestoreInboxRepository
 import com.menash.myself.core.data.repository.impl.FirestoreTaskRepository
@@ -43,6 +44,7 @@ import kotlinx.coroutines.flow.map
 import java.math.BigDecimal
 import com.menash.myself.core.data.repository.impl.FirestoreMoneyRepository
 import com.menash.myself.core.data.repository.impl.FirestoreTransactionRepository
+import com.menash.myself.feature.hours.data.HoursRepository
 import com.menash.myself.feature.money.data.MoneyRepository
 import com.menash.myself.feature.money.data.TransactionRepository
 import com.menash.myself.feature.money.ImportInbox
@@ -118,6 +120,10 @@ class AppContainer(private val context: Context) {
     private val firestoreTransactionRepository by lazy { FirestoreTransactionRepository({ firestore }, householdSession) }
     val transactionRepository: TransactionRepository get() = firestoreTransactionRepository
 
+    // Work hours: private to the signed-in person, never in the household
+    private val firestoreHoursRepository by lazy { FirestoreHoursRepository({ firestore }) }
+    val hoursRepository: HoursRepository get() = firestoreHoursRepository
+
     /** Files shared into the app, waiting for the money tab's import. */
     val importInbox = ImportInbox()
     val monthTaskInbox = com.menash.myself.feature.money.MonthTaskInbox()
@@ -135,7 +141,7 @@ class AppContainer(private val context: Context) {
             firestoreTransactionRepository.errorFlow,
         ) { vmErr, lifeErr, hhErr, moneyErr, importErr ->
             vmErr ?: lifeErr ?: hhErr ?: moneyErr ?: importErr
-        }
+        }.combine(firestoreHoursRepository.errorFlow) { others, hoursErr -> others ?: hoursErr }
     }
 
     fun clearErrors() {
@@ -144,5 +150,6 @@ class AppContainer(private val context: Context) {
         rawHouseholdRepository.clearError()
         firestoreMoneyRepository.clearError()
         firestoreTransactionRepository.clearError()
+        firestoreHoursRepository.clearError()
     }
 }

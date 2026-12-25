@@ -23,7 +23,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Spec order, right to left: בית, כסף, חלומות, קניות, מעקב. Only home is selected.
+ * Spec order, right to left: בית, כסף, שעות, חיים, אני. Only home is selected.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -34,11 +34,12 @@ class FloatingNavBarStructureTest {
     val composeRule = createComposeRule()
 
     @Test
-    fun nav_hasFourDebugTabsInSpecOrder_andOnlyHomeIsSelected() {
+    fun nav_hasFiveDebugTabsInSpecOrder_andOnlyHomeIsSelected() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val expected = listOf(
             "בית" to R.string.nav_home,
             "כסף" to R.string.nav_money,
+            "שעות" to R.string.nav_hours,
             "חיים" to R.string.nav_life,
             "אני" to R.string.nav_me,
         )
@@ -55,7 +56,7 @@ class FloatingNavBarStructureTest {
         val tabs = bar.children.filter { node ->
             node.config.getOrNull(SemanticsProperties.Role) == Role.Tab
         }
-        assertEquals(4, tabs.size)
+        assertEquals(5, tabs.size)
         tabs.forEachIndexed { index, tab ->
             assertEquals(expected[index].first, tab.collectTexts().single())
             val selected = tab.config.getOrNull(SemanticsProperties.Selected) == true
@@ -65,9 +66,9 @@ class FloatingNavBarStructureTest {
     }
 
     @Test
-    fun releaseBar_isHomeMoneyMe() {
+    fun releaseBar_isHomeMoneyHoursMe() {
         assertEquals(
-            listOf(ShellRoute.Home, ShellRoute.Money, ShellRoute.Me),
+            listOf(ShellRoute.Home, ShellRoute.Money, ShellRoute.Hours, ShellRoute.Me),
             com.menash.myself.shell.shellTabsFor(false).map { tab -> tab.route },
         )
     }
