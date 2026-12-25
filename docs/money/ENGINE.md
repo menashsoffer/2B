@@ -91,7 +91,7 @@ Current values only, no projection (Menash's decision).
 - `balance` is the signed sum of account balances and `oldestAsOf` the earliest `asOf`. `overdraft` = Σ max(0, −balance). `creditLeft` = Σ max(0, `creditLine` + min(balance, 0)). `overLimit` holds the ids of accounts whose −balance exceeds `creditLine`, in input order.
 - `expectedEnd = balance + incomeLeft − outLeft`, null when either input is null.
 - `RateLine(source, id, name, balance, annualPercent, monthly)`, where `balance` is the unsigned amount the rate applies to. `OVERDRAFT`: an account below zero, on −balance at `overdraftRatePercent` (a cost). `CREDIT_BALANCE`: an account above zero with `creditRatePercent > 0` (earned, negative `monthly`). `DEBT`: every `Debt` with balance > 0 at `annualInterestPercent`, name = `creditor`. An account at exactly zero gives no line.
-- An overdraft at 0% still gives a line with `monthly` 0 so the screen can show it. A 0% debt with a positive balance also gives a line.
+- An overdraft at 0% still gives a line with `monthly` 0 so the screen can show it. A 0% debt with a positive balance also gives a line. The Now screen hides the 0% lines that are not an overdraft.
 - `monthly` = `BigDecimal` of the agorot × percent ÷ 1200 (÷ 100 ÷ 12), rounded once to agorot, HALF_UP, never through `Double`. `rates` are sorted by `monthly` descending, ties by `name`; `monthlyInterest` is their sum, so earnings reduce it.
 - Sums and differences use `Math.addExact` / `subtractExact`; a `monthly` that does not fit in a `Long` throws.
 - The month screen adds bank balances, with their sign, to the liquid net worth.
